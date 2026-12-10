@@ -9,10 +9,13 @@
  *   3. Сервер дээр git pull + Laravel cache clear автоматаар ажиллана
  *
  * Тохиргоо:
- *   - Token-ийг КОДОНД БИЧИХГҮЙ. Серверийн .env файлд:
- *       DEPLOY_SECRET=<32+ тэмдэгттэй санамсаргүй утга>
- *     (үүсгэх: php -r "echo bin2hex(random_bytes(24));")
- *     DEPLOY_SECRET байхгүй эсвэл 32 тэмдэгтээс богино бол deploy ажиллахгүй.
+ *   - Token-ийг КОДОНД БИЧИХГҮЙ. Хоёр аргын аль нэг:
+ *     a) GitHub repo → Settings → Secrets → Actions-д DEPLOY_SECRET хадгалж,
+ *        түүний SHA-256 hash-ийг доорх DEPLOY_SECRET_SHA256-д бичнэ (hash нь нууц биш).
+ *        hash гаргах: printf %s 'SECRET' | shasum -a 256
+ *     b) Серверийн .env-д DEPLOY_SECRET=<32+ тэмдэгт> — байвал (a)-г дарж хэрэглэнэ.
+ *     (secret үүсгэх: php -r "echo bin2hex(random_bytes(24));")
+ *   - .github/workflows/deploy.yml нь main руу push хийх бүрт үүнийг дуудна.
  *   - SSH key: сервер дээр GitHub-руу ssh key бүртгэсэн байх (git pull ажиллахын тулд)
  *   - Файлын эрх: www-data/apache хэрэглэгч git pull хийх эрхтэй байх
  */
@@ -27,6 +30,9 @@ function deploy_env(string $key, string $envFile): string {
     }
     return '';
 }
+
+// GitHub secret DEPLOY_SECRET-ийн SHA-256 hash (нууц биш, 192-bit санамсаргүй утгын hash)
+const DEPLOY_SECRET_SHA256 = 'e0ab767acca8f5cbe49d68ae3e69975e5315b059a5ba8cbe315da06e5cae66fd';
 
 // ============================================================
 // CONFIG — энд тохируулна
@@ -47,13 +53,16 @@ $secret = $config['secret_token'];
 
 header('Content-Type: application/json; charset=utf-8');
 
-if (strlen($secret) < 32) {
+// .env-д хангалттай урт secret байвал түүнийг, үгүй бол суулгасан hash-ийг ашиглана
+$expectedHash = strlen($secret) >= 32 ? hash('sha256', $secret) : DEPLOY_SECRET_SHA256;
+
+if (!preg_match('/^[0-9a-f]{64}$/', $expectedHash)) {
     http_response_code(503);
     echo json_encode(['status' => 'error', 'message' => 'Deploy disabled: DEPLOY_SECRET not configured']);
     exit;
 }
 
-if ($token === '' || !hash_equals($secret, $token)) {
+if ($token === '' || !hash_equals($expectedHash, hash('sha256', $token))) {
     usleep(500000); // brute-force-ыг удаашруулах
     http_response_code(403);
     echo json_encode(['status' => 'error', 'message' => 'Invalid token']);

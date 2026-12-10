@@ -1,0 +1,37 @@
+name: Deploy bloodcenter.mn
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # GitHub → Actions → "Run workflow" товчоор гараар ажиллуулах
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trigger deploy.php
+        env:
+          DEPLOY_SECRET: ${{ secrets.DEPLOY_SECRET }}
+        run: |
+          if [ -z "$DEPLOY_SECRET" ]; then
+            echo "::error::Repo Settings → Secrets and variables → Actions дотор DEPLOY_SECRET тохируулаагүй байна"
+            exit 1
+          fi
+
+          code=$(curl -sS -o response.json -w '%{http_code}' --max-time 300 \
+            -H "X-Deploy-Token: $DEPLOY_SECRET" \
+            https://bloodcenter.mn/deploy.php)
+
+          jq . response.json || cat response.json
+          echo "HTTP $code"
+
+          status=$(jq -r '.status // empty' response.json 2>/dev/null)
+          if [ "$code" != "200" ] || [ "$status" != "success" ]; then
+            echo "::error::Deploy амжилтгүй (HTTP $code, status=$status)"
+            exit 1
+          fi

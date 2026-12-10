@@ -28,18 +28,27 @@ Seeder нь role/permission үүсгэнэ. Харин `test@example.com` тур
 
 ## Deploy
 
-1. `main` branch руу push хийнэ.
-2. Сервер дээр `public/deploy.php`-г дуудна:
-   ```bash
-   curl -H "X-Deploy-Token: $DEPLOY_SECRET" https://bloodcenter.mn/deploy.php
-   ```
-   Энэ нь `git pull`, `composer install --no-dev`, cache цэвэрлэх, `migrate --force`, `config:cache`, `route:cache` алхмуудыг ажиллуулна. Лог нь `storage/logs/deploy.log` файлд бичигдэнэ.
+`main` руу push хийхэд deploy автоматаар ажиллана. GitHub Actions-ийн [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) нь `https://bloodcenter.mn/deploy.php`-г `X-Deploy-Token` header-тэйгээр дуудна. Гараар ажиллуулах бол GitHub дээр **Actions → Deploy bloodcenter.mn → Run workflow** товчийг дарна.
 
-`DEPLOY_SECRET`-ийг **зөвхөн серверийн `.env` файлд** хадгална. Хамгийн багадаа 32 тэмдэгт байх ёстой, эс бөгөөс deploy идэвхгүй болно:
+`deploy.php` нь `git pull`, `composer install --no-dev`, cache цэвэрлэх, `migrate --force`, `config:cache`, `route:cache` алхмуудыг ажиллуулна. Лог нь `storage/logs/deploy.log` файлд бичигдэнэ.
+
+### Token
+
+- Нууц утга нь GitHub repo-гийн **Settings → Secrets and variables → Actions → `DEPLOY_SECRET`** дотор хадгалагдана.
+- `public/deploy.php` дотор түүний зөвхөн SHA-256 hash (`DEPLOY_SECRET_SHA256`) бичигдсэн. Hash нь нууц биш.
+- Серверийн `.env`-д 32+ тэмдэгттэй `DEPLOY_SECRET` байвал hash-ийн оронд түүнийг ашиглана.
+
+Token солих дараалал:
 
 ```bash
-php -r "echo bin2hex(random_bytes(24));"
+php -r "echo bin2hex(random_bytes(24));"          # шинэ secret
+printf %s '<шинэ secret>' | shasum -a 256         # hash
 ```
+
+1. GitHub secret-ийг шинэ утгаар солино.
+2. `deploy.php` дахь `DEPLOY_SECRET_SHA256`-г шинэ hash-аар солиод push хийнэ.
+
+Шинэ `deploy.php` хуучин secret-ээр deploy хийгдэх тул GitHub secret-ийг deploy дууссаны **дараа** солино.
 
 ## Аюулгүй байдлын дүрэм
 
