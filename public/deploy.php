@@ -5,18 +5,34 @@
  * Хэрэглээ:
  *   1. git commit & push хийсний дараа
  *   2. https://yourdomain/deploy.php?token=YOUR_SECRET дуудна
+ *      (эсвэл "X-Deploy-Token: YOUR_SECRET" header-ээр)
  *   3. Сервер дээр git pull + Laravel cache clear автоматаар ажиллана
  *
  * Тохиргоо:
+ *   - Token-ийг КОДОНД БИЧИХГҮЙ. Серверийн .env файлд:
+ *       DEPLOY_SECRET=<32+ тэмдэгттэй санамсаргүй утга>
+ *     (үүсгэх: php -r "echo bin2hex(random_bytes(24));")
+ *     DEPLOY_SECRET байхгүй эсвэл 32 тэмдэгтээс богино бол deploy ажиллахгүй.
  *   - SSH key: сервер дээр GitHub-руу ssh key бүртгэсэн байх (git pull ажиллахын тулд)
  *   - Файлын эрх: www-data/apache хэрэглэгч git pull хийх эрхтэй байх
  */
+
+// .env-ээс нэг утга унших (Laravel ачаалахгүйгээр)
+function deploy_env(string $key, string $envFile): string {
+    if (!is_readable($envFile)) return '';
+    foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        if (preg_match('/^\s*' . preg_quote($key, '/') . '\s*=\s*(.*)$/', $line, $m)) {
+            return trim($m[1], " \t\"'");
+        }
+    }
+    return '';
+}
 
 // ============================================================
 // CONFIG — энд тохируулна
 // ============================================================
 $config = [
-    'secret_token'  => 'es2026deploy',                        // URL-д ?token=xxx гэж дамжуулна
+    'secret_token'  => deploy_env('DEPLOY_SECRET', __DIR__ . '/../.env'),
     'repo_path'     => '/opt/sites/bloodcenter.mn',           // Сервер дээрх project зам
     'branch'        => 'main',                                // Git branch
     'php_binary'    => 'php',                                 // php binary зам (жнь: /usr/bin/php)
@@ -26,9 +42,19 @@ $config = [
 // ============================================================
 // AUTH CHECK
 // ============================================================
-$token = $_GET['token'] ?? $_SERVER['HTTP_X_DEPLOY_TOKEN'] ?? '';
+$token = (string) ($_SERVER['HTTP_X_DEPLOY_TOKEN'] ?? $_GET['token'] ?? '');
+$secret = $config['secret_token'];
 
-if ($token !== $config['secret_token']) {
+header('Content-Type: application/json; charset=utf-8');
+
+if (strlen($secret) < 32) {
+    http_response_code(503);
+    echo json_encode(['status' => 'error', 'message' => 'Deploy disabled: DEPLOY_SECRET not configured']);
+    exit;
+}
+
+if ($token === '' || !hash_equals($secret, $token)) {
+    usleep(500000); // brute-force-ыг удаашруулах
     http_response_code(403);
     echo json_encode(['status' => 'error', 'message' => 'Invalid token']);
     exit;

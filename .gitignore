@@ -22,3 +22,12 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Нууц болон локал өгөгдөл — repo-д оруулахгүй
+env.exam
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+/eruulmend2027
+/public.zip

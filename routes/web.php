@@ -43,10 +43,6 @@ use Illuminate\Support\Facades\Route;
 //     phpinfo();
 // });
 
-Route::get('/test-role', function () {
-    return Auth::user()->role;
-})->middleware(['auth','checkRole:admin']);
-
 Route::get('/', [HomeController::class, 'index']);
 Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
 Route::post('/authenticate', [AuthenticatedSessionController::class, 'store'])->name('authenticate');

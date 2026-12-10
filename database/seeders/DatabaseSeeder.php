@@ -49,10 +49,12 @@ class DatabaseSeeder extends Seeder
         // --------------------------
         // User үүсгэх
         // --------------------------
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-            'password' => bcrypt('password'), // заавал password хийж өгөх
-        ]);
+        // Туршилтын хэрэглэгчийг зөвхөн локал орчинд үүсгэнэ (production-д сул нууц үгтэй хэрэглэгч үлдээхгүй)
+        if (app()->environment('local', 'testing')) {
+            User::firstOrCreate(
+                ['email' => 'test@example.com'],
+                ['name' => 'Test User', 'password' => bcrypt('password')]
+            );
+        }
     }
 }
