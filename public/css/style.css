@@ -4911,7 +4911,7 @@ em i {
   align-items: stretch;
   background-color: #fff;
   border: 1px solid var(--borderGrayColor);
-  border-left: 4px solid var(--secondColor);
+  border-left: 4px solid var(--primaryColor);
   border-radius: 10px;
   overflow: hidden;
   color: var(--baseColor);
@@ -4940,7 +4940,7 @@ em i {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #fff;
-  background-color: var(--secondColor);
+  background-color: var(--primaryColor);
 }
 .thanks_corner .tc_body h2 {
   font-size: 24px;
@@ -4967,7 +4967,7 @@ em i {
 }
 .thanks_corner .tc_meta li i {
   margin-right: 6px;
-  color: var(--secondColor);
+  color: var(--primaryColor);
 }
 .thanks_corner .tc_more {
   display: inline-block;
@@ -4976,11 +4976,11 @@ em i {
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  background-color: var(--secondColor);
+  background-color: var(--primaryColor);
   transition: background-color 0.2s ease;
 }
 .thanks_corner:hover .tc_more {
-  background-color: var(--secondHoverColor);
+  background-color: var(--primaryHoverColor);
 }
 
 /* Талархлын өдөр — дэлгэрэнгүй хуудас */
@@ -5020,8 +5020,8 @@ em i {
   height: 44px;
   margin-right: 14px;
   border-radius: 50%;
-  color: var(--secondColor);
-  background-color: rgba(209, 15, 27, 0.08);
+  color: var(--primaryColor);
+  background-color: rgba(0, 59, 255, 0.08);
 }
 .thanks_page .tp_meta_item em {
   display: block;
@@ -5041,7 +5041,7 @@ em i {
   color: var(--lgrayText);
   padding: 20px 25px;
   margin-bottom: 30px;
-  border-left: 3px solid var(--secondColor);
+  border-left: 3px solid var(--primaryColor);
   background-color: var(--boxBg);
 }
 .thanks_page .tp_content {
@@ -5066,7 +5066,7 @@ em i {
   bottom: -1px;
   width: 70px;
   height: 2px;
-  background-color: var(--secondColor);
+  background-color: var(--primaryColor);
 }
 .thanks_page .tp_program li {
   display: flex;
@@ -5080,7 +5080,7 @@ em i {
   flex: 0 0 120px;
   font-size: 16px;
   font-weight: 700;
-  color: var(--secondColor);
+  color: var(--primaryColor);
 }
 .thanks_page .tp_program .tpp_body h4 {
   font-size: 18px;
@@ -5124,7 +5124,7 @@ em i {
   display: block;
   font-style: normal;
   font-size: 14px;
-  color: var(--secondColor);
+  color: var(--primaryColor);
   margin-bottom: 8px;
 }
 .thanks_page .tp_honoree .tph_body p {
@@ -5228,7 +5228,7 @@ em i {
   height: 20px;
   margin-right: 10px;
   border-radius: 2px;
-  background-color: var(--secondColor);
+  background-color: var(--primaryColor);
 }
 .thanks_page .tp_videos {
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -5264,7 +5264,7 @@ em i {
   border-radius: 50%;
   font-size: 16px;
   color: #fff;
-  background-color: rgba(209, 15, 27, 0.9);
+  background-color: rgba(0, 59, 255, 0.9);
 }
 .thanks_page .tpv_body {
   padding: 12px 14px;
