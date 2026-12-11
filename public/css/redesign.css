@@ -221,7 +221,11 @@ h1.title{
 
 /* ── Санал хүсэлтийн маягт ── */
 .form_input,
+.form_select,
 .form_textarea,
+.form_item input,
+.form_item select,
+.form_item textarea,
 input[type="text"],
 input[type="email"],
 textarea,
