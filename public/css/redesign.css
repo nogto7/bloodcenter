@@ -72,7 +72,18 @@ h1.title{
 .black_bg h2,
 .black_bg h3,
 .black_bg p,
-.black_bg a{ color:var(--rd-ink) }
+.black_bg a,
+.black_bg .y_item_title{ color:var(--rd-ink) }
+.black_bg .y_item_title{
+    margin-top:10px;
+    font-size:15px;
+    font-weight:500;
+    line-height:1.4;
+}
+.black_bg .img_block,
+.black_bg .img_block img,
+.black_bg .y_item,
+.black_bg iframe{ border-radius:0 }
 
 /* ── Товч ── */
 .__btn.btn_primary,
@@ -552,3 +563,16 @@ select{ border-radius:0 }
     color:var(--rd-muted);
 }
 .news_content .news_item:hover h3{ color:var(--primaryColor) }
+
+/* ── Талархлын өдрийн хуудас: дугуйралтгүй (дугуй icon, play товч хэвээр) ── */
+.thanks_page .tp_banner,
+.thanks_page .tp_banner img,
+.thanks_page .tp_meta_item,
+.thanks_page .tp_honoree,
+.thanks_page .tp_video,
+.thanks_page .tpv_shot,
+.thanks_page .tpv_shot img{ border-radius:0 }
+
+/* Видеоны гарчиг: цагаанаас бараан руу.
+   .video_container .slide_item .y_item_title-ээс өндөр жинтэй байх ёстой */
+.black_bg .video_container .slide_item .y_item_title{ color:var(--rd-ink) }
