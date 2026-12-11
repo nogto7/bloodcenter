@@ -7,6 +7,7 @@ use App\Models\SiteSetting;
 use App\Models\Slider;
 use App\Models\Video;
 use App\Models\Faq;
+use App\Support\Home as HomeContent;
 use App\Support\Thanksgiving;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,6 +28,9 @@ class HomeController extends Controller
 
     public function index()
     {
+        $hero = HomeContent::hero();
+        $tiles = HomeContent::tiles();
+
         // dd(Auth::check(), Auth::user());
         $sliderNews = Slider::where('active', 1)
             ->latest()
@@ -65,6 +69,6 @@ class HomeController extends Controller
         // Талархлын өдрийн булан (админ идэвхжүүлээгүй бол null)
         $thanksgiving = Thanksgiving::homeCard();
 
-        return view('index', compact('sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
+        return view('index', compact('hero', 'tiles', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
     }
 }

@@ -46,6 +46,8 @@
                         {{-- <li><a href="/admin/users">Admin</a></li> --}}
                         @if(auth()->check() && auth()->user()->role === 'admin')
                         <li><a href="/admin/menus" class="icon_sidebar icon_menu"><span></span><i>Цэс</i></a></li>
+                        <li><a href="/admin/home" class="icon_sidebar icon_slider"><span></span><i>Нүүр хуудас</i></a></li>
+                        <li><a href="/admin/donor" class="icon_sidebar icon_slider"><span></span><i>Донорын булан</i></a></li>
                         <li><a href="/admin/department" class="icon_sidebar icon_news"><span></span><i>Алба</i></a></li>
                         <li><a href="/admin/groups" class="icon_sidebar icon_news"><span></span><i>Шил ажиллагаа</i></a></li>
                         @endif

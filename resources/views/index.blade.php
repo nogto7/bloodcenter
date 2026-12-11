@@ -1,34 +1,45 @@
 @extends('layout')
 @section('content')
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<div class="main_slider_container">
-    <div class="dg menu_slide">
-        <div class="slide_wrap">
-            <div class="swiper-container" id="sps">
-                <div class="swiper-wrapper">
-                    @foreach ($sliderNews as $slider)
-                    <div class="swiper-slide slide_item {{ $slider->title ? 'is_content' : '' }}">
-                        @if($slider->title)
-                        <div class="slider_content">
-                            <h1>{{ $slider->title }}</h1>
-                            <p>{{ $slider->desc }}</p>
-                            <a href="/{{ $slider->url }}" class="__btn btn_danger">Дэлгэрэнгүй</a>
-                        </div>
-                        @endif
-                        <div class="img_block">
-                            <img src="{{ $slider->highlight_image }}" alt="{{ $slider->title }}" />
-                        </div>
-                    </div>
-                    @endforeach
+<section class="home_hero">
+    <div class="section_container">
+        <div class="hh_grid dg">
+            <div class="hh_text">
+                <h1>{{ $hero['title'] }}</h1>
+                @if($hero['lede'])<p class="hh_lede">{{ $hero['lede'] }}</p>@endif
+                @if($hero['cta'] && $hero['cta_url'])
+                <div class="hh_cta">
+                    <a href="{{ $hero['cta_url'] }}" class="__btn btn_primary">{{ $hero['cta'] }}</a>
                 </div>
-                <div class="swiper-counter"></div>
-                <div class="swiper-pagination"></div>
-                <div class="swiper-button-next sbemt_slide_btn"></div>
-                <div class="swiper-button-prev sbemt_slide_btn"></div>
+                @endif
             </div>
+            @if($hero['image'])
+            <figure class="hh_shot">
+                <img src="{{ asset($hero['image']) }}" alt="{{ $hero['title'] }}">
+            </figure>
+            @endif
         </div>
     </div>
-</div>
+</section>
+
+@if(count($tiles))
+<section class="home_tasks">
+    <div class="section_container">
+        <div class="ht_grid dg">
+            @foreach($tiles as $tile)
+            <div class="ht_card">
+                <h3>{{ $tile['title'] }}</h3>
+                @if($tile['desc'])<p>{{ $tile['desc'] }}</p>@endif
+                @if($tile['label'] && $tile['url'])
+                <a href="{{ $tile['url'] }}">{{ $tile['label'] }}</a>
+                @endif
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <section class="pb6">
     <div class="section_container">
         <h1 class="title">Мэдээ</h1>
@@ -99,6 +110,7 @@
         </div>
     </div>
 </section>
+@if($faqs->count())
 <section class="bg_gray pb6 bb1">
     <div class="section_container">
         <h1 class="title">Түгээмэл асуулт хариулт</h1>
@@ -116,6 +128,7 @@
         </div>
     </div>
 </section>
+@endif
 <section class="pb6">
     <div class="section_container">
         @include('feedback.index')

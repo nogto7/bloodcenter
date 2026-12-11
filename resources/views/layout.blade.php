@@ -9,6 +9,8 @@
     <link href="/images/favicon.png" rel="shortcut icon" type="image/png" />
     <link rel="stylesheet" type="text/css" href="/css/swiper.min.css" />
     <link rel="stylesheet" type="text/css" href="/css/style.css" />
+    {{-- Шинэ дүр төрх. Буцаахдаа энэ мөрийг хасна. --}}
+    <link rel="stylesheet" type="text/css" href="/css/redesign.css?v={{ filemtime(public_path('css/redesign.css')) }}" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
     <script type="text/javascript" src="/js/jquery.min.js"></script>
 </head>

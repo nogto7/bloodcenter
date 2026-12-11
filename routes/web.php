@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminFeedbackController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminSliderController;
 use App\Http\Controllers\Admin\AdminDonorController;
+use App\Http\Controllers\Admin\AdminHomeController;
 use App\Http\Controllers\Admin\AdminThanksgivingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminVideoController;
@@ -166,6 +167,9 @@ Route::prefix('admin')
     Route::post('settings/contact', [SiteSettingController::class, 'update'])->name('settings.contact.update');
 
     // Талархлын өдөр
+    Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
+    Route::post('home', [AdminHomeController::class, 'update'])->name('home.update');
+
     Route::get('donor', [AdminDonorController::class, 'index'])->name('donor.index');
     Route::post('donor', [AdminDonorController::class, 'update'])->name('donor.update');
 

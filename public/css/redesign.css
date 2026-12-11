@@ -1,0 +1,248 @@
+/* ═══════════════════════════════════════════════════════════
+   Шинэ дүр төрх.
+
+   style.css-ийн ДАРАА ачаалагдаж, дээр нь давхарлана.
+   Хуучин дүрмийг устгаагүй тул буцаах нь амархан:
+   layout.blade.php-ээс энэ файлын <link> мөрийг хасахад
+   сайт яг хуучнаараа эргэж ирнэ.
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+    --rd-ink:#1C1F24;
+    --rd-muted:#6B7280;
+    --rd-line:#E3E6EA;
+    --rd-wash:#F5F6F8;
+    --rd-red:#D10F1B;
+    --rd-redHover:#B60C17;
+}
+
+body{ color:var(--rd-ink) }
+
+/* ── Дээд мөр: хөх градиентийг авч, нимгэн зураасаар тусгаарлана ── */
+.header_wrap .header_topbar{
+    background:#fff;
+    border-bottom:1px solid var(--rd-line);
+}
+.header_wrap .header_topbar .ht_item,
+.header_wrap .socials a{ color:var(--rd-muted) }
+.header_wrap .socials a:hover{ color:var(--rd-ink) }
+
+/* ── Толгой: сүүдрийн оронд зураас ── */
+.header_wrap{ border-bottom:1px solid var(--rd-line) }
+.fixed .header_wrap .header_main{
+    box-shadow:none;
+    border-bottom:1px solid var(--rd-line);
+}
+
+/* ── Цэс: том үсгээс татгалзана ── */
+.menu_wrap > ul > li > a{
+    text-transform:none;
+    font-size:15px;
+    font-weight:500;
+    color:var(--rd-ink);
+}
+.menu_wrap > ul > li > a:hover{ color:var(--rd-red) }
+
+/* ── Хэсгийн гарчиг ── */
+.title,
+h1.title{
+    text-transform:none;
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--rd-ink);
+}
+
+/* ── Хуудасны толгой: хөх блокийг зураасаар солино ── */
+.page_header{
+    background:#fff;
+    border-bottom:1px solid var(--rd-line);
+    padding:34px 0;
+}
+.page_header h2{
+    color:var(--rd-ink);
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    text-transform:none;
+}
+.page_header .back_btn{
+    border:1px solid var(--rd-line);
+    background:#fff;
+}
+.page_header .back_btn span{ filter:invert(1) }
+
+/* ── Видео хэсэг: хөх градиентийг саарал болгоно ── */
+.black_bg{
+    background:var(--rd-wash);
+}
+.black_bg .title,
+.black_bg h1,
+.black_bg h2,
+.black_bg h3,
+.black_bg p,
+.black_bg a{ color:var(--rd-ink) }
+
+/* ── Товч ── */
+.__btn.btn_primary,
+.btn_primary{
+    background:var(--rd-red);
+    border-color:var(--rd-red);
+    border-radius:0;
+    font-weight:600;
+}
+.__btn.btn_primary:hover,
+.btn_primary:hover{
+    background:var(--rd-redHover);
+    border-color:var(--rd-redHover);
+}
+
+/* ── Карт: сүүдрийг зураасаар солино ── */
+.news_item,
+.home_news > a,
+.home_news > div,
+.video_item,
+.faq_item,
+.box_shadow{
+    box-shadow:none;
+}
+.news_item,
+.video_item{
+    border:1px solid var(--rd-line);
+}
+
+/* ── Хөл ── */
+.footer_wrap{
+    background:#fff;
+    border-top:1px solid var(--rd-line);
+}
+.footer_wrap p,
+.footer_wrap a{ color:var(--rd-muted) }
+.footer_wrap a:hover{ color:var(--rd-ink) }
+
+/* ── Нүүрний нээлт ── */
+.home_hero{ padding:72px 0; border-bottom:1px solid var(--rd-line) }
+.home_hero .hh_grid{ grid-template-columns:1fr 520px; gap:64px; align-items:center }
+.home_hero h1{
+    font-size:54px;
+    line-height:1.06;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    max-width:14ch;
+}
+.home_hero .hh_lede{
+    margin-top:20px;
+    font-size:17px;
+    line-height:1.6;
+    color:var(--rd-muted);
+    max-width:46ch;
+}
+.home_hero .hh_cta{ margin-top:34px }
+.home_hero .hh_cta .__btn{ padding:15px 32px; font-size:16px }
+.home_hero .hh_shot{ margin:0 }
+.home_hero .hh_shot img{ width:100%; aspect-ratio:1000/628; object-fit:cover }
+
+/* ── Гурван хурдан холбоос ── */
+.home_tasks{ border-bottom:1px solid var(--rd-line) }
+.home_tasks .ht_grid{ grid-template-columns:repeat(3,1fr) }
+.home_tasks .ht_card{ padding:36px 32px 36px 0; border-right:1px solid var(--rd-line) }
+.home_tasks .ht_card:last-child{ border-right:0; padding-right:0 }
+.home_tasks .ht_card:not(:first-child){ padding-left:32px }
+.home_tasks .ht_card h3{ font-size:19px; font-weight:600; margin-bottom:8px }
+.home_tasks .ht_card p{ font-size:15px; color:var(--rd-muted); margin-bottom:14px }
+.home_tasks .ht_card a{
+    font-size:14px;
+    font-weight:600;
+    color:var(--primaryColor);
+    border-bottom:1px solid var(--primaryColor);
+    padding-bottom:1px;
+}
+
+@media (max-width:980px){
+    .home_hero{ padding:48px 0 }
+    .home_hero .hh_grid{ grid-template-columns:1fr; gap:36px }
+    .home_hero h1{ font-size:38px }
+    .home_tasks .ht_grid{ grid-template-columns:1fr }
+    .home_tasks .ht_card{ padding:28px 0; border-right:0; border-bottom:1px solid var(--rd-line) }
+    .home_tasks .ht_card:not(:first-child){ padding-left:0 }
+    .home_tasks .ht_card:last-child{ border-bottom:0 }
+}
+@media (max-width:560px){
+    .home_hero h1{ font-size:31px }
+    .home_hero .hh_cta .__btn{ display:block; width:100%; text-align:center }
+}
+
+/* ── Идэвхтэй цэс: улаан блокийг доогуур зураасаар солино ── */
+.menu_wrap li a.active,
+.menu_wrap li a.active:hover{
+    background:transparent;
+    color:var(--rd-ink);
+}
+.menu_wrap > ul > li > a.active{
+    border-bottom:2px solid var(--rd-red);
+    border-radius:0;
+}
+.menu_wrap li a::before,
+.menu_wrap li a.active::before,
+.menu_wrap li a.active:hover::before{ display:none }
+
+/* ── Унждаг дэд цэс ── */
+.menu_wrap li.is_sub .sub_menu ul,
+.menu_wrap li.is_sub .sub_sub_menu ul{
+    border:1px solid var(--rd-line);
+    box-shadow:none;
+    border-radius:0;
+}
+.menu_wrap li.is_sub .sub_menu li a,
+.menu_wrap li.is_sub .sub_sub_menu li a{
+    text-transform:none;
+    font-size:14px;
+}
+.menu_wrap li.is_sub .sub_menu li:hover > a,
+.menu_wrap li.is_sub .sub_sub_menu li:hover > a{
+    background:var(--rd-wash);
+    color:var(--rd-red);
+}
+
+/* ── Мэдээний карт ── */
+.news_item,
+.news_list .news_item,
+.n_item{
+    box-shadow:none;
+    border:1px solid var(--rd-line);
+    border-radius:0;
+}
+.news_item:hover,
+.n_item:hover{ border-color:var(--rd-ink) }
+.news_item h2,
+.news_item h3,
+.n_item h2,
+.n_item h3{ font-weight:600 }
+
+/* ── Хажуугийн багана ── */
+.sidebar_wrap,
+.side_news,
+.other_news{
+    border:1px solid var(--rd-line);
+    box-shadow:none;
+    border-radius:0;
+}
+
+/* ── Санал хүсэлтийн маягт ── */
+.form_input,
+.form_textarea,
+input[type="text"],
+input[type="email"],
+textarea,
+select{ border-radius:0 }
+
+/* ── Нийтлэлийн бие ── */
+.news_content,
+.main_content_wrap{ font-size:16px; line-height:1.75 }
+.news_content h1,
+.news_content h2,
+.news_content h3{ font-weight:600; letter-spacing:-0.01em }
+
+/* ── Хөл: харанхуйгаас цагаан ── */
+.footer_wrap .footer_top,
+.footer_wrap .footer_bottom{ border-color:var(--rd-line) }
