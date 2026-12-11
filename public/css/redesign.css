@@ -18,15 +18,6 @@
 
 body{ color:var(--rd-ink) }
 
-/* ── Дээд мөр: хөх градиентийг авч, нимгэн зураасаар тусгаарлана ── */
-.header_wrap .header_topbar{
-    background:#fff;
-    border-bottom:1px solid var(--rd-line);
-}
-.header_wrap .header_topbar .ht_item,
-.header_wrap .socials a{ color:var(--rd-muted) }
-.header_wrap .socials a:hover{ color:var(--rd-ink) }
-
 /* ── Толгой: сүүдрийн оронд зураас ── */
 .header_wrap{ border-bottom:1px solid var(--rd-line) }
 .fixed .header_wrap .header_main{
@@ -143,7 +134,7 @@ h1.title{
 .home_hero .hh_shot img{ width:100%; aspect-ratio:1000/628; object-fit:cover }
 
 /* ── Гурван хурдан холбоос ── */
-.home_tasks{ border-bottom:1px solid var(--rd-line) }
+.home_tasks{ padding-top:0; border-bottom:1px solid var(--rd-line) }
 .home_tasks .ht_grid{ grid-template-columns:repeat(3,1fr) }
 .home_tasks .ht_card{ padding:36px 32px 36px 0; border-right:1px solid var(--rd-line) }
 .home_tasks .ht_card:last-child{ border-right:0; padding-right:0 }
