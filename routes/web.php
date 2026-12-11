@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AdminFeedbackController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminSliderController;
+use App\Http\Controllers\Admin\AdminThanksgivingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminVideoController;
 use App\Http\Controllers\Admin\DepartmentController;
@@ -20,6 +20,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ThanksgivingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -53,11 +54,13 @@ Route::get('/feedback', function () {
 
 Route::post('/send-feedback', [FeedbackController::class, 'store'])->name('feedback.send');
 
-Route::get('/about', [AboutController::class, 'about']);
 Route::get('/news/{slug}', [NewsController::class, 'show'])->name('news.detail');
 Route::get('/file/{id}', [PageController::class, 'fileShow'])->name('file.show');
 Route::get('/department/{id}', [PageController::class, 'departmentShow'])
     ->name('department.show');
+
+// Талархлын өдөр (дэлгэрэнгүй хуудас)
+Route::get('/talarkhal', [ThanksgivingController::class, 'show'])->name('thanksgiving.show');
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
 
@@ -86,14 +89,14 @@ Route::prefix('admin')
     ->group(function () {
 
     // Feedback
-    Route::resource('feedback', AdminFeedbackController::class);
+    Route::resource('feedback', AdminFeedbackController::class)->only(['index', 'destroy']);
     // Route::delete('feedback/{id}', [AdminFeedbackController::class, 'destroy'])->name('feedback.destroy');
 
     // Menus
-    Route::resource('menus', MenuController::class);
+    Route::resource('menus', MenuController::class)->except(['show']);
 
     // Department
-    Route::resource('department', DepartmentController::class);
+    Route::resource('department', DepartmentController::class)->except(['show']);
     Route::post('department/upload', [DepartmentController::class, 'upload'])->name('department.upload');
     Route::get('department/{id}/json', [DepartmentController::class, 'json'])->name('department.json');
 
@@ -104,7 +107,7 @@ Route::prefix('admin')
     Route::delete('employee/{employee}', [DepartmentController::class, 'employeeDestroy'])->name('employee.destroy');
 
     // Video
-    Route::resource('video', AdminVideoController::class);
+    Route::resource('video', AdminVideoController::class)->except(['show']);
 
     // FAQ
     Route::get('faq', [FaqController::class, 'index']);
@@ -115,7 +118,7 @@ Route::prefix('admin')
     Route::get('faq/{faq}/json', [FaqController::class, 'show']);
 
     // Slider
-    Route::resource('slider', AdminSliderController::class);
+    Route::resource('slider', AdminSliderController::class)->except(['show']);
     Route::post('slider/upload', [AdminSliderController::class, 'upload'])->name('slider.upload');
 
     // File Manager
@@ -124,33 +127,40 @@ Route::prefix('admin')
     Route::delete('folders/{folder}', [FolderController::class, 'destroy'])->name('folders.destroy');
     
     Route::resource('files', FileManagerController::class)
-    ->only(['index','create','store','show','edit','update','destroy']);
+    ->only(['index','create','store','show','update','destroy']);
     Route::patch('files/{file}/move', [FileManagerController::class, 'moveFile'])->name('files.move');
     // Route::patch('files/{file}/move', [FileManagerController::class, 'moveFile']);
 
     Route::get('folders/{folder}/files', [FolderController::class, 'files'])->name('folders.files');
 
     // Group
-    Route::resource('groups', GroupController::class);
+    Route::resource('groups', GroupController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::get('groups/{group}/json', [GroupController::class, 'getGroup']);
     Route::get('files', [FolderController::class, 'allFiles']); // бүх файлын жагсаалт
 
     // Group Items
-    Route::get('group-items/create/{group}', [GroupController::class, 'createItem'])->name('group-items.create');
     Route::post('group-items', [GroupController::class, 'storeItem'])->name('group-items.store');
     Route::get('group-items/{groupItem}/json', [GroupController::class, 'getItem']);
-    Route::get('group-items/{groupItem}/edit', [GroupController::class, 'editItem'])->name('group-items.edit');
     Route::put('group-items/{groupItem}', [GroupController::class, 'updateItem'])->name('group-items.update');
     Route::delete('group-items/{groupItem}', [GroupController::class, 'destroyItem'])->name('group-items.destroy');
 
     // sort
     Route::post('group-items/sort', [GroupController::class, 'sort'])->name('group-items.sort');
 
-    Route::resource('users', AdminUserController::class);
+    Route::resource('users', AdminUserController::class)->except(['show']);
 
     // Site settings (Холбоо барих)
     Route::get('settings/contact', [SiteSettingController::class, 'edit'])->name('settings.contact');
     Route::post('settings/contact', [SiteSettingController::class, 'update'])->name('settings.contact.update');
+
+    // Талархлын өдөр
+    Route::get('thanksgiving', [AdminThanksgivingController::class, 'index'])->name('thanksgiving.index');
+    Route::post('thanksgiving', [AdminThanksgivingController::class, 'update'])->name('thanksgiving.update');
+    Route::post('thanksgiving/upload', [AdminThanksgivingController::class, 'upload'])->name('thanksgiving.upload');
+    Route::post('thanksgiving/items', [AdminThanksgivingController::class, 'storeItem'])->name('thanksgiving.items.store');
+    Route::get('thanksgiving/items/{item}/edit', [AdminThanksgivingController::class, 'editItem'])->name('thanksgiving.items.edit');
+    Route::put('thanksgiving/items/{item}', [AdminThanksgivingController::class, 'updateItem'])->name('thanksgiving.items.update');
+    Route::delete('thanksgiving/items/{item}', [AdminThanksgivingController::class, 'destroyItem'])->name('thanksgiving.items.destroy');
 
 });
 
@@ -160,7 +170,7 @@ Route::prefix('admin')
     ->group(function () {
 
      // News
-     Route::resource('news', AdminNewsController::class);
+     Route::resource('news', AdminNewsController::class)->except(['show']);
      Route::post('news/upload', [AdminNewsController::class, 'upload'])->name('news.upload');
      Route::post('news/{news}/publish', [AdminNewsController::class, 'publish'])->name('news.publish');
      Route::post('news/{news}/submit', [AdminNewsController::class,'submit'])->name('news.submit');

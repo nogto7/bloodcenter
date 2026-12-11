@@ -6,6 +6,7 @@ use App\Models\News;
 use App\Models\Slider;
 use App\Models\Video;
 use App\Models\Faq;
+use App\Support\Thanksgiving;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -48,6 +49,9 @@ class HomeController extends Controller
 
         $slideVideo = Video::where('is_active', 1)->get();
 
-        return view('index', compact('sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo'));
+        // Талархлын өдрийн булан (админ идэвхжүүлээгүй бол null)
+        $thanksgiving = Thanksgiving::homeCard();
+
+        return view('index', compact('sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
     }
 }

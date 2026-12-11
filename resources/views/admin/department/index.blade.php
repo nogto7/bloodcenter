@@ -21,12 +21,6 @@
 </div>
 <div class="admin_file_wrap">
     <div class="file_content">
-        @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
         <h2>Алба</h2>
         <div class="table_wrap">
             <table class="table_content">

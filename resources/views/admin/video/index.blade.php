@@ -82,7 +82,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Youtube-n URL id</label>
-                        <input name="url" class="form_input" placeholder="Мэдээний линк">
+                        <input name="url" class="form_input" placeholder="YouTube линк эсвэл ID">
                     </div>
                 </div>
                 <div class="modal_footer">

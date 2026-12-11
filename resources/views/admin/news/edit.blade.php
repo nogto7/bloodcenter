@@ -4,9 +4,6 @@
     <div class="section_line">
         <div class="admin_form">
             <h1 class="title">Мэдээллийг засах</h1>
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
             @if($errors->any())
                 <div class="alert alert-danger">
                     <ul>

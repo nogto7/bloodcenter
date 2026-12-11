@@ -4905,4 +4905,534 @@ em i {
   margin: 8px 0;
 }
 
+/* Талархлын өдөр — нүүр хуудасны булан */
+.thanks_corner {
+  grid-template-columns: 260px 1fr;
+  align-items: stretch;
+  background-color: #fff;
+  border: 1px solid var(--borderGrayColor);
+  border-left: 4px solid var(--secondColor);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--baseColor);
+  transition: box-shadow 0.25s ease;
+}
+.thanks_corner:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+.thanks_corner .tc_img {
+  min-height: 180px;
+  background-color: var(--lgrayColor);
+}
+.thanks_corner .tc_body {
+  padding: 24px 30px;
+}
+.thanks_corner .tc_body:only-child {
+  grid-column: 1/-1;
+}
+.thanks_corner .tc_badge {
+  display: inline-block;
+  padding: 5px 12px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background-color: var(--secondColor);
+}
+.thanks_corner .tc_body h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.thanks_corner .tc_body p {
+  color: var(--textColor);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.thanks_corner .tc_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+}
+.thanks_corner .tc_meta li {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--grayText);
+}
+.thanks_corner .tc_meta li i {
+  margin-right: 6px;
+  color: var(--secondColor);
+}
+.thanks_corner .tc_more {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--secondColor);
+  transition: background-color 0.2s ease;
+}
+.thanks_corner:hover .tc_more {
+  background-color: var(--secondHoverColor);
+}
+
+/* Талархлын өдөр — дэлгэрэнгүй хуудас */
+.thanks_page {
+  padding: 50px 0 70px;
+}
+.thanks_page .tp_banner {
+  height: 420px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.thanks_page .tp_meta {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.thanks_page .tp_meta_item {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 10px;
+  background-color: #fff;
+}
+.thanks_page .tp_meta_item > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin-right: 14px;
+  border-radius: 50%;
+  color: var(--secondColor);
+  background-color: rgba(209, 15, 27, 0.08);
+}
+.thanks_page .tp_meta_item em {
+  display: block;
+  font-size: 12px;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--grayText);
+}
+.thanks_page .tp_meta_item p {
+  font-size: 16px;
+  font-weight: 600;
+}
+.thanks_page .tp_lead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--lgrayText);
+  padding: 20px 25px;
+  margin-bottom: 30px;
+  border-left: 3px solid var(--secondColor);
+  background-color: var(--boxBg);
+}
+.thanks_page .tp_content {
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+.thanks_page .tp_block {
+  margin-bottom: 50px;
+}
+.thanks_page .tp_block_title {
+  position: relative;
+  font-size: 24px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--borderGrayColor);
+}
+.thanks_page .tp_block_title::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: -1px;
+  width: 70px;
+  height: 2px;
+  background-color: var(--secondColor);
+}
+.thanks_page .tp_program li {
+  display: flex;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--borderColor);
+}
+.thanks_page .tp_program li:last-child {
+  border-bottom: 0;
+}
+.thanks_page .tp_program .tpp_time {
+  flex: 0 0 120px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secondColor);
+}
+.thanks_page .tp_program .tpp_body h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.thanks_page .tp_program .tpp_body p {
+  color: var(--textColor);
+  line-height: 1.6;
+}
+.thanks_page .tp_program .tpp_link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primaryColor);
+}
+.thanks_page .tp_honorees {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+.thanks_page .tp_honoree {
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+}
+.thanks_page .tp_honoree .tph_img {
+  height: 240px;
+  background-color: var(--lgrayColor);
+}
+.thanks_page .tp_honoree .tph_body {
+  padding: 16px 18px;
+}
+.thanks_page .tp_honoree .tph_body h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.thanks_page .tp_honoree .tph_body em {
+  display: block;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--secondColor);
+  margin-bottom: 8px;
+}
+.thanks_page .tp_honoree .tph_body p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--textColor);
+}
+.thanks_page .tp_gallery {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.thanks_page .tp_photo {
+  position: relative;
+  display: block;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.thanks_page .tp_photo img {
+  transition: transform 0.3s ease;
+}
+.thanks_page .tp_photo:hover img {
+  transform: scale(1.05);
+}
+.thanks_page .tp_photo span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 12px 10px;
+  font-size: 13px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+}
+.thanks_page .tp_empty {
+  padding: 50px 0;
+  text-align: center;
+  color: var(--grayText);
+}
+
+/* Талархлын өдөр — админ хэсгийн жижиг загварууд */
+.admin_thumb {
+  width: 220px;
+  height: 130px;
+  margin-bottom: 10px;
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.tp_admin_subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .thanks_corner {
+    grid-template-columns: 1fr;
+  }
+  .thanks_corner .tc_img {
+    min-height: 200px;
+  }
+  .thanks_corner .tc_body {
+    padding: 20px 20px;
+  }
+  .thanks_page .tp_banner {
+    height: 220px;
+  }
+  .thanks_page .tp_program li {
+    display: block;
+  }
+  .thanks_page .tp_program .tpp_time {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+
+/* Талархлын өдөр — видео (байгууллага тус бүрээр) */
+.thanks_page .tp_vid_group {
+  margin-bottom: 36px;
+}
+.thanks_page .tp_vid_group:last-child {
+  margin-bottom: 0;
+}
+.thanks_page .tp_org_title {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--primaryBaseColor);
+}
+.thanks_page .tp_org_title::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background-color: var(--secondColor);
+}
+.thanks_page .tp_videos {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.thanks_page .tp_video {
+  display: block;
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  color: var(--baseColor);
+  transition: box-shadow 0.25s ease;
+}
+.thanks_page .tp_video:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+.thanks_page .tpv_img {
+  position: relative;
+  height: 150px;
+  background-color: var(--lgrayColor);
+}
+.thanks_page .tpv_play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #fff;
+  background-color: rgba(209, 15, 27, 0.9);
+}
+.thanks_page .tpv_body {
+  padding: 12px 14px;
+}
+.thanks_page .tpv_body h5 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.thanks_page .tpv_body em {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--grayText);
+  margin-top: 4px;
+}
+.thanks_page .tpv_body p {
+  font-size: 13px;
+  color: var(--textColor);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.thanks_page .tph_org {
+  display: block;
+  font-size: 13px;
+  color: var(--grayText);
+  margin-bottom: 8px;
+}
+.thanks_page .tpp_org {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--grayText);
+  margin-bottom: 4px;
+}
+
+/* ===== Админ панелийн layout, зай, харагдах байдлын сайжруулалт ===== */
+
+/* Толгой ба хажуугийн цэсний зай */
+.adminpanel .admin_header {
+  padding: 0 24px;
+}
+.adminpanel .ad_sidebar {
+  padding: 12px 10px;
+}
+.adminpanel .ad_sidebar ul li + li {
+  margin-top: 2px;
+}
+.adminpanel .ad_sidebar ul li a {
+  padding: 11px 12px;
+  font-size: 14px;
+  color: var(--primaryBaseColor);
+}
+.adminpanel .ad_sidebar ul li a:hover {
+  background-color: var(--lightGrayColor);
+}
+.adminpanel .ad_sidebar ul li a.active,
+.adminpanel .ad_sidebar ul li a.active:hover {
+  color: #fff;
+  background-color: var(--primaryColor);
+}
+
+/* Breadcrumb мөр ба контентын хажуугийн зай */
+.adminpanel .folder_header {
+  padding: 10px 24px;
+}
+.adminpanel .file_content {
+  padding: 24px 24px 50px;
+}
+.adminpanel .file_content h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borderGrayColor);
+}
+.adminpanel .section_line {
+  padding: 24px 24px 40px;
+}
+
+/* Хүснэгт */
+.adminpanel .table_wrap {
+  background-color: #fff;
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.adminpanel .table_wrap + .table_wrap {
+  margin-top: 24px;
+}
+.adminpanel .table_content thead tr th {
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--grayText);
+  vertical-align: middle;
+  border-left: none;
+  border-bottom: 1px solid var(--borderGrayColor);
+}
+.adminpanel .table_content tbody tr td {
+  padding: 12px 14px;
+  vertical-align: middle;
+  border-left: none;
+  border-top: 1px solid var(--borderGrayColor);
+}
+.adminpanel .table_content tbody tr:first-child td {
+  border-top: none;
+}
+
+/* Формын хайрцаг */
+.adminpanel .admin_form {
+  max-width: 980px;
+  padding: 36px 40px 40px;
+  background-color: #fff;
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+.adminpanel .admin_form .title {
+  font-size: 24px;
+  padding-bottom: 16px;
+}
+.adminpanel .admin_form .title.mt4 {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borderGrayColor);
+}
+.adminpanel .admin_form > p {
+  color: var(--grayText);
+  margin-bottom: 24px;
+}
+.adminpanel .form_item {
+  margin-bottom: 20px;
+}
+.adminpanel .form_label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primaryBaseColor);
+}
+.adminpanel .__text_desc {
+  margin-top: 5px;
+  color: var(--grayText);
+}
+
+/* Үйлдлийн товчнууд */
+.adminpanel .f_f_button {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  border-color: var(--borderGrayColor);
+}
+.adminpanel .f_f_button:hover {
+  background-color: var(--lgrayColor);
+}
+.adminpanel .fline_header .f_f_button + .f_f_button {
+  margin-left: 6px;
+}
+
+/* Хадгалсан/устгасан мэдэгдэл — баруун дээд буланд гарч, автоматаар арилна */
+.admin_flash {
+  position: fixed;
+  top: 64px;
+  right: 24px;
+  z-index: 20;
+  max-width: 420px;
+}
+.admin_flash .alert {
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+}
+.admin_flash .alert + .alert {
+  margin-top: 8px;
+}
+
+/* Зургийн урьдчилсан харагдац */
+.admin_thumb .img_block {
+  height: 100%;
+}
+
 /*# sourceMappingURL=style.css.map */

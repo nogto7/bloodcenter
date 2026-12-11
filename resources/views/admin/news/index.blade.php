@@ -29,12 +29,6 @@
 </div>
 <div class="admin_file_wrap">
     <div class="file_content">
-        @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
         <h2>
             Мэдээ мэдээлэл
             <small class="news_count">({{ $newsList->total() }})</small>

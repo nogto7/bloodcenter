@@ -5,9 +5,6 @@
         <div class="admin_form">
             <h1 class="title">Холбоо барих мэдээлэл</h1>
             <p class="mb2">Нүүр хуудасны "Санал, хүсэлт" хэсгийн зүүн талд харагдана.</p>
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
             @if($errors->any())
                 <div class="alert alert-danger">
                     <ul>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Support\Youtube;
 
 class AdminVideoController extends Controller
 {
@@ -27,7 +28,10 @@ class AdminVideoController extends Controller
             'url' => 'required',
             'is_active' => 'boolean',
         ]);
-    
+
+        // Бүтэн YouTube линк оруулсан бол ID болгон хадгална
+        $validated['url'] = Youtube::id($validated['url']) ?? $validated['url'];
+
         $video = Video::create($validated);
 
         return response()->json([
@@ -49,6 +53,9 @@ class AdminVideoController extends Controller
             'url' => 'required',
             'is_active' => 'boolean'
         ]);
+
+        // Бүтэн YouTube линк оруулсан бол ID болгон хадгална
+        $data['url'] = Youtube::id($data['url']) ?? $data['url'];
 
         $video->update($data);
 

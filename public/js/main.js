@@ -312,16 +312,25 @@ function folderView(el, folderId) {
             console.error('AJAX алдаа:', err);
         });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const activeId = localStorage.getItem('activeFolder');
-            if(!activeId) return;
-            const btn = document.querySelector(`.folder_item[onclick*="(${activeId})"]`);
-            if(btn) folderView(btn, activeId);
-        
-            // Parent li-уудыг автоматаар open
-            let li = btn.closest('li');
-            while(li) { li.classList.add('open'); li = li.parentElement.closest('li'); }
-        });
+}
+
+// Хуудас дахин ачаалагдсаны дараа сүүлд нээсэн хавтсыг сэргээнэ.
+// (Өмнө нь энэ код folderView дотор байсан тул хэзээ ч ажиллахгүй байв)
+function restoreActiveFolder() {
+    const activeId = localStorage.getItem('activeFolder');
+    if (!activeId) return;
+
+    const btn = document.querySelector(`.folder_item[onclick*="(${activeId})"]`);
+    if (!btn) return;
+
+    folderView(btn, activeId);
+
+    // Parent li-уудыг автоматаар open
+    let li = btn.closest('li');
+    while (li) {
+        li.classList.add('open');
+        li = li.parentElement ? li.parentElement.closest('li') : null;
+    }
 }
 
 function previewFile(fileId) {
@@ -575,6 +584,11 @@ $(document).ready(function(){
         }
     });
 
+    // Файлын удирдлага: сүүлд нээсэн хавтсыг сэргээх
+    if (document.querySelector('.admin_page_sidebar_cont')) {
+        restoreActiveFolder();
+    }
+
     const folderForm = document.getElementById('folderForm'),
     menusForm = document.getElementById('menusForm'),
     departmentForm = document.getElementById('departmentForm'),
@@ -638,6 +652,9 @@ $(document).ready(function(){
                 ).hide();
 
                 this.reset();
+
+                // Хадгалсан мэдээлэл жагсаалтад шууд харагдана
+                location.reload();
             })
             .catch(err => {
                 console.error('Slider save error:', err);
@@ -668,6 +685,9 @@ $(document).ready(function(){
                 ).hide();
 
                 this.reset();
+
+                // Хадгалсан мэдээлэл жагсаалтад шууд харагдана
+                location.reload();
             })
             .catch(err => {
                 console.error('Video save error:', err);
@@ -732,8 +752,8 @@ $(document).ready(function(){
 
                 this.reset();
 
-                // 🔥 Sidebar шинэчлэх
-                if (data && data.files) reloadFolderTree(data.files);
+                // Шинэ файл идэвхтэй хавтсанд шууд харагдана
+                location.reload();
             })
             .catch(err => {
                 console.error('Files save error:', err);
@@ -795,6 +815,9 @@ $(document).ready(function(){
                 ).hide();
 
                 this.reset();
+
+                // Хадгалсан мэдээлэл жагсаалтад шууд харагдана
+                location.reload();
             })
             .catch(err => {
                 console.error('Menus save error:', err);
@@ -881,6 +904,9 @@ $(document).ready(function(){
 
                 this.reset();
                 alert((data && data.message) || 'Амжилттай');
+
+                // Шинэ хэрэглэгч жагсаалтад шууд харагдана
+                location.reload();
             } catch (err) {
                 console.error('User save error:', err);
                 alert(err.message || 'Алдаа гарлаа');
@@ -908,6 +934,9 @@ $(document).ready(function(){
                 alert('Ажилтан амжилттай нэмэгдлээ');
                 this.reset();
                 bootstrap.Modal.getInstance(document.getElementById('addEmployee')).hide();
+
+                // Шинэ ажилтан жагсаалтад шууд харагдана
+                location.reload();
             })
             .catch(err => {
                 console.error('Employee save error:', err);

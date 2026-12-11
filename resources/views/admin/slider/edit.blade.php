@@ -4,9 +4,6 @@
     <div class="section_line">
         <div class="admin_form">
             <h1 class="title">Слайдер засах</h1>
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
             <form action="{{ route('admin.slider.update', $slider) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PATCH')

@@ -66,6 +66,7 @@
         </div>
     </div>
 </section>
+@include('components.thanksgiving_home')
 <!-- <section class="">
     <div class="section_container">
         <h1>Статистик</h1>
@@ -82,9 +83,12 @@
         <div class="swiper-container" id="youtubeIds">
             <div class="swiper-wrapper">
                 @forelse($slideVideo ?? [] as $item)
-                    <a href="https://www.youtube.com/watch?v={{ $item->url }}" class="swiper-slide slide_item" target="_blank">
+                    {{-- Админ бүтэн линк эсвэл зөвхөн ID оруулсан ч ажиллана --}}
+                    <a href="{{ $item->youtube_watch_url ?? $item->url }}" class="swiper-slide slide_item" target="_blank" rel="noopener">
                         <div class="img_block">
-                            <img src="https://img.youtube.com/vi/{{ $item->url }}/hqdefault.jpg" alt="">
+                            @if($item->youtube_thumbnail)
+                            <img src="{{ $item->youtube_thumbnail }}" alt="{{ $item->title }}">
+                            @endif
                         </div>
                         <div class="y_item_title">{{ $item->title }}</div>
                     </a>

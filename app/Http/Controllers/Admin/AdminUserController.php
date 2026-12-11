@@ -20,7 +20,8 @@ class AdminUserController extends Controller
     }
 
     public function create() {
-        return view('admin.users.create');
+        $departments = Department::all(); // хэвлэлийн эрхтэй хэрэглэгчид алба сонгогдоно
+        return view('admin.users.create', compact('departments'));
     }
 
     public function store(Request $request)
