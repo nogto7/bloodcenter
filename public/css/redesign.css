@@ -500,7 +500,10 @@ select{ border-radius:0 }
 }
 .sidebar_item .sidebar_content ul li a:hover{ color:var(--primaryColor) }
 
-/* ── Талархлын өдрийн булан: дугуйралтгүй ── */
+/* ── Талархлын өдрийн булан ── */
+.thanks_corner .tc_body{ padding:24px }
+
+/* дугуйралтгүй */
 .thanks_corner,
 .thanks_corner .tc_badge,
 .thanks_corner .tc_more,
