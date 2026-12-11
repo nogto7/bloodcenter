@@ -590,3 +590,11 @@ select{ border-radius:0 }
 /* Видеоны гарчиг: цагаанаас бараан руу.
    .video_container .slide_item .y_item_title-ээс өндөр жинтэй байх ёстой */
 .black_bg .video_container .slide_item .y_item_title{ color:var(--rd-ink) }
+
+/* ── Толгой эхнээсээ товч: гүйлгэхэд жижгэрдэг байсан хэмжээсийг анхны болгоно ── */
+.header_wrap .logo{ margin:8px 0 }
+.header_wrap .logo .grid_logo{ grid-template-columns:35px 1fr; gap:10px }
+.header_wrap .logo span{ height:55px; width:35px }
+.header_wrap .logo .slogan p{ font-size:15px }
+.header_wrap .menu_wrap li a{ padding-top:28px; padding-bottom:28px }
+.header_wrap .menu_navigation .header_banner img{ height:44px }
