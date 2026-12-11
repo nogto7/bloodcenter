@@ -86,20 +86,54 @@ closeFilter = function(){
     $('.filter_wrap, .order_wrap').removeClass('show');
 }
 
+// Толгой хэсэг fixed болохдоо урсгалаас гарч, баримтын өндөр богиносдог.
+// Богино хуудсанд энэ нь гүйлгэлтийг буцаан, хуудас анивчсан мэт харагдуулдаг.
+// Иймд: (1) алдагдсан өндрийг яг хэмжиж нөхнө, (2) нэмэх/хасах босгыг зөрүүлнэ.
+var headerReserve = null;
+
 headerFixed = function(){
-    if(window.scrollY > 34) {
-        $('body').addClass('fixed');
+    var $wrap = $('.header_wrap');
+    var isFixed = $('body').hasClass('fixed');
+    var y = window.scrollY;
+
+    if(!isFixed && y > 34){
+        if(headerReserve === null){
+            var before = document.documentElement.scrollHeight;
+            $('body').addClass('fixed');
+            headerReserve = Math.max(0, before - document.documentElement.scrollHeight);
+        } else {
+            $('body').addClass('fixed');
+        }
+        if(headerReserve > 0){
+            $wrap.css('padding-bottom', 'calc(' + ($wrap.data('padBase') || '0px') + ' + ' + headerReserve + 'px)');
+        }
         topTo.addClass('show');
-    } else {
+    } else if(isFixed && y < 8){
+        // Буцаах босго нь нэмэх босгоос доогуур — ингэснээр хоёр төлөв хооронд үсрэхгүй
         $('body').removeClass('fixed');
+        $wrap.css('padding-bottom', '');
         topTo.removeClass('show');
     }
 }
+
 
 $(window).resize(function(){
     mobileMenu();
     closeMenu();
     sliderHeight();
+    // Өргөн өөрчлөгдөхөд толгойн өндөр өөрчлөгдөж болзошгүй тул нөөцийг дахин бодно
+    // Өргөн өөрчлөгдвөл толгойн өндөр өөрчлөгдөж болзошгүй тул нөөцийг дахин бодуулна
+    if($('body').hasClass('fixed')){
+        $('body').removeClass('fixed');
+        $('.header_wrap').css('padding-bottom', '');
+        headerReserve = null;
+        headerFixed();
+    }
+});
+
+$(function(){
+    var $wrap = $('.header_wrap');
+    $wrap.data('padBase', getComputedStyle($wrap[0] || document.body).paddingBottom || '0px');
 });
 
 $(window).scroll(function(){
