@@ -312,7 +312,7 @@ select{ border-radius:0 }
     display:flex;
     gap:16px;
     padding:16px;
-    align-items:center;
+    align-items:flex-start;
 }
 /* Онцлох тэмдэг: дугуйралтгүй */
 .home_news .popular_news .item_img span,
