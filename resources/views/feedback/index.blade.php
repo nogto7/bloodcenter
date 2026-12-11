@@ -119,7 +119,7 @@
                         </div>
                     @endif
                 </div>
-                <button type="submit" class="__btn btn_primary mt4 w10">Санал илгээх</button>
+                <button type="submit" class="__btn btn_primary mt4">Санал илгээх</button>
             </div>
         </form>
     </div>

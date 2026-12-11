@@ -246,3 +246,219 @@ select{ border-radius:0 }
 /* ── Хөл: харанхуйгаас цагаан ── */
 .footer_wrap .footer_top,
 .footer_wrap .footer_bottom{ border-color:var(--rd-line) }
+
+/* ── Нүүрний мэдээ: нэг хүрээтэй, дунд нь зураасаар хуваасан блок ── */
+.home_news.dg{
+    gap:0;
+    border:1px solid var(--rd-line);
+    align-items:stretch;
+}
+.home_news .popular_news{
+    display:block;
+    padding:28px;
+    border-right:1px solid var(--rd-line);
+}
+.home_news .item_img,
+.home_news .img_block,
+.home_news .item_img img,
+.home_news .img_block img{ border-radius:0 }
+.home_news .popular_news .item_desc{ padding-top:20px }
+.home_news .popular_news h2{
+    font-size:22px;
+    font-weight:600;
+    line-height:1.3;
+    letter-spacing:-0.01em;
+}
+.home_news .popular_news p{
+    margin-top:10px;
+    font-size:15px;
+    line-height:1.6;
+    color:var(--rd-muted);
+}
+.home_news .popular_news em{
+    display:inline-block;
+    margin-top:14px;
+    font-size:13px;
+    font-style:normal;
+    color:var(--rd-muted);
+}
+.home_news .other_news{
+    border:0;
+    padding:0;
+}
+/* Grid/flex нүдний min-width:auto зургийг жинхэнэ өргөнд нь тэлэхээс сэргийлнэ */
+.home_news .popular_news,
+.home_news .other_news,
+.home_news .other_news .o_item_img,
+.home_news .other_news .item_desc{ min-width:0 }
+.home_news .other_news .o_item_img .item_img,
+.home_news .other_news .o_item_img .img_block{ width:100% }
+.home_news .other_news .o_item_img img{ max-width:100% }
+/* Баруун жагсаалт зүүн баганын өндөрт жигд хуваагдана */
+.home_news .other_news ul{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+.home_news .other_news li{
+    flex:1 1 0;
+    display:flex;
+    border-bottom:1px solid var(--rd-line);
+}
+.home_news .other_news .o_news_item{ width:100% }
+.home_news .other_news li:last-child{ border-bottom:0 }
+.home_news .other_news .o_news_item{
+    display:flex;
+    gap:16px;
+    padding:20px 28px;
+    align-items:center;
+}
+/* Онцлох тэмдэг: дугуйралтгүй */
+.home_news .popular_news .item_img span,
+.home_news .popular_news .highlight_badge,
+.home_news .popular_news [class*="badge"]{ border-radius:0 }
+.home_news .other_news .o_item_img{ flex:0 0 120px }
+.home_news .other_news .o_item_img .img_block{ border-radius:0; aspect-ratio:16/10 }
+.home_news .other_news .o_item_img .img_block img{ width:100%; height:100%; object-fit:cover }
+.home_news .other_news h3{
+    font-size:16px;
+    font-weight:600;
+    line-height:1.35;
+}
+.home_news .other_news p{
+    margin-top:6px;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--rd-muted);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+.home_news .other_news em{
+    display:inline-block;
+    margin-top:8px;
+    font-size:13px;
+    font-style:normal;
+    color:var(--rd-muted);
+}
+.home_news .popular_news:hover h2,
+.home_news .other_news .o_news_item:hover h3{ color:var(--primaryColor) }
+
+@media (max-width:980px){
+    .home_news.dg{ grid-template-columns:1fr }
+    .home_news .popular_news{
+        border-right:0;
+        border-bottom:1px solid var(--rd-line);
+        padding:20px;
+    }
+    .home_news .other_news ul{ display:block; height:auto }
+    .home_news .other_news li{ display:block }
+    .home_news .other_news .o_news_item{ padding:16px 20px }
+    .home_news .other_news .o_item_img{ flex:0 0 92px }
+}
+
+/* ── Албаны хуудас: хөвөгч цагаан хайрцгийг татгалзав ── */
+.show_page_wrap .show_content{
+    position:static;
+    left:auto;
+    top:auto;
+    width:100%;
+    max-width:none;
+    transform:none;
+    padding:36px 0 0;
+    background:transparent;
+    border-radius:0;
+}
+.show_page_wrap .show_content h1{
+    font-family:'Inter',sans-serif;
+    font-size:32px;
+    font-weight:700;
+    line-height:1.2;
+    letter-spacing:-0.02em;
+    text-align:left;
+    color:var(--rd-ink);
+}
+.show_page_wrap .show_text{
+    text-align:left;
+    margin-top:16px;
+    max-width:70ch;
+}
+.show_page_wrap .show_text p{ line-height:1.75 }
+.page_wrap.department > .img_block{ border-radius:0 }
+.page_wrap.department > .img_block img{
+    width:100%;
+    aspect-ratio:16/7;
+    object-fit:cover;
+}
+
+/* Ажилтны жагсаалт */
+.employees{ margin-top:36px }
+.employee_list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:16px;
+}
+.employee_item{
+    border:1px solid var(--rd-line);
+    border-radius:0;
+    box-shadow:none;
+    padding:18px 20px;
+}
+.employee_item.is_chief{ border-color:var(--rd-ink) }
+
+/* ── Холбоо барих ── */
+.contact_page{ padding:40px 0 60px }
+.contact_info h2,
+.feedback_form h2{
+    font-size:20px;
+    font-weight:600;
+    text-transform:none;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+}
+.contact_info ul li{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    padding:16px 0;
+    border-bottom:1px solid var(--rd-line);
+}
+.contact_info ul li:first-child{ border-top:1px solid var(--rd-line) }
+.contact_info .contact_icon{
+    flex:0 0 40px;
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:rgba(0,59,255,.08);
+    color:var(--primaryColor);
+    font-size:15px;
+}
+.contact_text strong,
+.contact_text b{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:3px;
+}
+.contact_text p{
+    font-size:15px;
+    line-height:1.55;
+    color:var(--rd-muted);
+}
+.feedback_form .form_label{ font-size:14px; font-weight:500 }
+.feedback_form .__btn{
+    min-width:200px;
+    padding-left:32px;
+    padding-right:32px;
+}
+
+@media (max-width:980px){
+    .contact_page .dg.g2{ grid-template-columns:1fr }
+    .show_page_wrap .show_content{ padding-top:24px }
+    .show_page_wrap .show_content h1{ font-size:26px }
+    .feedback_form .__btn{ width:100%; min-width:0 }
+}
