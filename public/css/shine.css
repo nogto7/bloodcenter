@@ -53,8 +53,8 @@ img{max-width:100%;display:block}
 
 /* ── Нүүр дэлгэц ── */
 .sh_hero{border-bottom:1px solid var(--line)}
-.sh_hero .shell{display:grid;grid-template-columns:1fr 420px;gap:64px;padding-top:72px;padding-bottom:72px;align-items:start}
-.sh_hero h1{font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-0.02em;max-width:15ch}
+.sh_hero .shell{display:grid;grid-template-columns:1fr 520px;gap:64px;padding-top:80px;padding-bottom:80px;align-items:center}
+.sh_hero h1{font-size:54px;line-height:1.06;font-weight:700;letter-spacing:-0.02em;max-width:14ch}
 .sh_hero .lede{margin-top:20px;font-size:17px;line-height:1.6;color:var(--muted);max-width:46ch}
 .sh_cta{display:flex;align-items:center;gap:16px;margin-top:36px}
 .sh_btn{display:inline-block;padding:14px 30px;font-size:16px;font-weight:600;background:var(--red);color:#fff}
@@ -63,21 +63,9 @@ img{max-width:100%;display:block}
 .sh_hero .reach{margin-top:28px;font-size:14px;color:var(--muted)}
 .sh_hero .reach b{color:var(--ink);font-weight:600}
 
-/* ── Цусны нөөцийн самбар ── */
-.sh_stock{border:1px solid var(--line);padding:24px}
-.sh_stock header{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.sh_stock h2{font-size:17px;font-weight:600}
-.sh_stock time{font-size:13px;color:var(--muted)}
-.sh_rows{margin-top:6px}
-.sh_row{display:grid;grid-template-columns:42px 1fr 86px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
-.sh_row:last-child{border-bottom:0}
-.sh_grp{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.sh_bar{height:6px;background:var(--wash)}
-.sh_bar i{display:block;height:100%;background:var(--ink)}
-.sh_row.low i{background:var(--red)}
-.sh_lvl{font-size:13px;color:var(--muted);text-align:right}
-.sh_row.low .sh_lvl{color:var(--red);font-weight:600}
-.sh_stock footer{padding-top:14px;margin-top:4px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+/* ── Нүүрний зураг ── */
+.sh_shot{overflow:hidden}
+.sh_shot img{width:100%;height:100%;aspect-ratio:1000/628;object-fit:cover}
 
 /* ── Гурван ажил ── */
 .sh_tasks{border-bottom:1px solid var(--line)}

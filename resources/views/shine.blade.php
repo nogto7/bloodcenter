@@ -44,22 +44,9 @@
             <p class="reach">Утас <b>70112857</b> · Даваа – Баасан</p>
         </div>
 
-        <aside class="sh_stock">
-            <header>
-                <h2>Цусны нөөц</h2>
-                <time>{{ now()->format('m/d H:i') }}</time>
-            </header>
-            <div class="sh_rows">
-                @foreach($stock as $row)
-                <div class="sh_row {{ $row['level'] === 'low' ? 'low' : '' }}">
-                    <span class="sh_grp">{{ $row['group'] }}</span>
-                    <span class="sh_bar"><i style="width: {{ $row['pct'] }}%"></i></span>
-                    <span class="sh_lvl">{{ $row['label'] }}</span>
-                </div>
-                @endforeach
-            </div>
-            <footer>Нөөц багасмагц тухайн бүлгийн донорт мэдэгдэнэ.</footer>
-        </aside>
+        <figure class="sh_shot">
+            <img src="{{ asset('images/hero-donor.jpg') }}" alt="Цус сэлбэлтийн тасагт донороос цус авч байгаа нь" width="1000" height="628">
+        </figure>
     </div>
 </section>
 

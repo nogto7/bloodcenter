@@ -53,22 +53,9 @@ Route::get('/donor', [DonorController::class, 'index'])->name('donor');
 
 // Нүүр хуудасны шинэ загварын туршилт. Үндсэн сайтад нөлөөлөхгүй, индексжихгүй.
 Route::get('/shine', function () {
-    // Цусны нөөц: Blood System-ийн GET /api/v1/partner/stock нь partner key шаарддаг.
-    // Түлхүүр гармагц энэ массивыг тэр дуудлагаар солино.
-    $stock = [
-        ['group' => 'O−',  'pct' => 18, 'level' => 'low',  'label' => 'Дутагдалтай'],
-        ['group' => 'O+',  'pct' => 74, 'level' => 'ok',   'label' => 'Хүрэлцээтэй'],
-        ['group' => 'A−',  'pct' => 31, 'level' => 'low',  'label' => 'Дутагдалтай'],
-        ['group' => 'A+',  'pct' => 68, 'level' => 'ok',   'label' => 'Хүрэлцээтэй'],
-        ['group' => 'B−',  'pct' => 44, 'level' => 'ok',   'label' => 'Дунд'],
-        ['group' => 'B+',  'pct' => 81, 'level' => 'ok',   'label' => 'Хүрэлцээтэй'],
-        ['group' => 'AB−', 'pct' => 22, 'level' => 'low',  'label' => 'Дутагдалтай'],
-        ['group' => 'AB+', 'pct' => 57, 'level' => 'ok',   'label' => 'Дунд'],
-    ];
-
     $news = \App\Models\News::where('is_active', 1)->latest()->take(4)->get();
 
-    return view('shine', compact('stock', 'news'));
+    return view('shine', compact('news'));
 });
 Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
 Route::post('/authenticate', [AuthenticatedSessionController::class, 'store'])->name('authenticate');
