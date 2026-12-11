@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\GroupItemController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\DonorController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
@@ -44,7 +45,10 @@ use Illuminate\Support\Facades\Route;
 //     phpinfo();
 // });
 
-Route::get('/', [HomeController::class, 'index']);
+// Үүд хуудас — бүх зочин эндээс дамжина
+Route::get('/', [HomeController::class, 'gateway'])->name('gateway');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/donor', [DonorController::class, 'index'])->name('donor');
 Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
 Route::post('/authenticate', [AuthenticatedSessionController::class, 'store'])->name('authenticate');
 

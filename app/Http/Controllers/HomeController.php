@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\News;
+use App\Models\SiteSetting;
 use App\Models\Slider;
 use App\Models\Video;
 use App\Models\Faq;
@@ -12,6 +13,18 @@ use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
+    /**
+     * Сайтын үүд хуудас — хэрэглэгч эндээс хэрэгтэй хэсэг рүүгээ сална.
+     */
+    public function gateway()
+    {
+        // Шилэн дансны хаягийг админаас солих боломжтой; тохируулаагүй бол анхны утга
+        $shilenDans = SiteSetting::get('shilen_dans_url')
+            ?: 'https://shilendans.gov.mn/organization/12784';
+
+        return view('gateway', compact('shilenDans'));
+    }
+
     public function index()
     {
         // dd(Auth::check(), Auth::user());

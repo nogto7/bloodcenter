@@ -33,7 +33,7 @@
                 <div class="dcsb">
                     <div class="dfc header_lm">
                         <div class="logo">
-                            <a href="/" class="dg grid_logo"><span></span><div class="slogan"><p>Цус сэлбэлт судлалын <br>үндэсний төв</p></div></a>
+                            <a href="/home" class="dg grid_logo"><span></span><div class="slogan"><p>Цус сэлбэлт судлалын <br>үндэсний төв</p></div></a>
                         </div>
                     </div>
                     <div class="menu_navigation dcsb">

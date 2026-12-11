@@ -4908,8 +4908,8 @@ em{
 .thanks_page .tpv_org{
     display: flex;
     align-items: center;
-    gap: $s0_8;
-    margin-bottom: $s0_8;
+    gap: $s_8;
+    margin-bottom: $s_8;
 }
 .thanks_page .tpv_logo{
     flex: 0 0 auto;
@@ -5166,4 +5166,97 @@ em{
 /* Зургийн урьдчилсан харагдац */
 .admin_thumb .img_block{
     height: 100%;
+}
+
+/* Донорын булан */
+.donor_page{
+    padding-bottom: $s6;
+}
+.donor_page .dn_block{
+    margin-bottom: $s4;
+}
+.donor_page .dn_block:last-child{
+    margin-bottom: 0;
+}
+.donor_page .dn_block_title{
+    position: relative;
+    font-size: $s2_4;
+    font-weight: 600;
+    padding-bottom: $s1_2;
+    margin-bottom: $s2;
+    border-bottom: 1px solid var(--borderGrayColor);
+}
+.donor_page .dn_block_title::after{
+    position: absolute;
+    content: '';
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 70px;
+    background-color: var(--secondColor);
+}
+.donor_page .dn_points{
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $s1_6;
+}
+.donor_page .dn_point{
+    padding: $s2;
+    border: 1px solid var(--borderGrayColor);
+}
+.donor_page .dn_point h4{
+    font-size: $s1_7;
+    font-weight: 600;
+    margin-bottom: $s_8;
+}
+.donor_page .dnp_location{
+    font-size: $s1_4;
+    line-height: 1.5;
+}
+.donor_page .dnp_date{
+    margin-top: $s_4;
+    font-size: $s1_3;
+    color: var(--grayText);
+}
+.donor_page .dnp_map{
+    display: inline-block;
+    margin-top: $s1_2;
+    font-size: $s1_3;
+    font-weight: 600;
+    color: var(--primaryColor);
+}
+.donor_page .dn_news{
+    border-top: 1px solid var(--borderGrayColor);
+}
+.donor_page .dn_news li{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $s2;
+    padding: $s1_6 0;
+    border-bottom: 1px solid var(--borderGrayColor);
+}
+.donor_page .dn_news li a{
+    font-size: $s1_6;
+    font-weight: 500;
+}
+.donor_page .dn_news li span{
+    flex: 0 0 auto;
+    font-size: $s1_3;
+    color: var(--grayText);
+}
+.donor_page .dn_empty{
+    padding: $s3;
+    text-align: center;
+    font-size: $s1_4;
+    color: var(--grayText);
+    border: 1px dashed var(--borderGrayColor);
+}
+@media (max-width: 768px) {
+    .donor_page .dn_points{
+        gap: $s1_2;
+    }
+    .donor_page .dn_news li{
+        flex-direction: column;
+        gap: $s_4;
+    }
 }

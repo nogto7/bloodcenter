@@ -4,7 +4,7 @@
 <div class="page_header">
     <div class="section_container">
         <div class="dg page_h_grid">
-            <a href="/" class="back_btn"><span></span></a>
+            <a href="/home" class="back_btn"><span></span></a>
             <h2>{{ $page['title'] }}</h2>
         </div>
     </div>
