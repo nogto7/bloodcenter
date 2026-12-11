@@ -32,7 +32,7 @@ function deploy_env(string $key, string $envFile): string {
 }
 
 // GitHub secret DEPLOY_SECRET-ийн SHA-256 hash (нууц биш, 192-bit санамсаргүй утгын hash)
-const DEPLOY_SECRET_SHA256 = 'e0ab767acca8f5cbe49d68ae3e69975e5315b059a5ba8cbe315da06e5cae66fd';
+const DEPLOY_SECRET_SHA256 = 'd2a447c50a25c99fc91b6eea4afa69067925effad8ebf05e9659f10f113702eb';
 
 // ============================================================
 // CONFIG — энд тохируулна
