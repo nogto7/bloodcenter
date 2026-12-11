@@ -86,7 +86,7 @@ class Thanksgiving
             'event_date' => trim((string) $raw['thanksgiving_event_date']),
             'event_date_label' => self::formatDate($raw['thanksgiving_event_date']),
             'date_caption' => $isPast ? 'Болсон өдөр' : 'Болох өдөр',
-            'cta' => $isPast ? 'Тоймыг үзэх' : 'Дэлгэрэнгүй',
+            'cta' => 'Дэлгэрэнгүй',
             'event_time' => trim((string) $raw['thanksgiving_event_time']),
             'location' => trim((string) $raw['thanksgiving_location']),
             'image' => trim((string) $raw['thanksgiving_image']),
