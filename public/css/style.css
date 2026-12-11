@@ -5006,7 +5006,7 @@ em i {
 }
 .thanks_page .tp_meta_item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding: 18px 20px;
   border: 1px solid var(--borderGrayColor);
   border-radius: 10px;
@@ -5100,7 +5100,7 @@ em i {
 }
 .thanks_page .tp_honorees {
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 24px;
+  gap: 16px;
 }
 .thanks_page .tp_honoree {
   border: 1px solid var(--borderGrayColor);
@@ -5175,9 +5175,14 @@ em i {
   overflow: hidden;
 }
 .tp_admin_subtitle {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  color: var(--primaryBaseColor);
+}
+
+.tp_admin_group + .tp_admin_group {
+  margin-top: 32px;
 }
 
 @media (max-width: 768px) {

@@ -208,12 +208,14 @@
     </div>
 </div>
 
-<div class="admin_file_wrap">
-    <div class="file_content">
-        <h2>Оруулсан дэд мэдээлэл</h2>
+<div class="section_container">
+    <div class="section_line">
+        <div class="admin_form">
+            <h1 class="title">Оруулсан дэд мэдээлэл</h1>
         @foreach($types as $typeKey => $typeLabel)
-        <div class="table_wrap mb3">
+        <div class="tp_admin_group">
             <h3 class="tp_admin_subtitle">{{ $typeLabel }}</h3>
+            <div class="table_wrap">
             <table class="table_content">
                 <thead>
                     <tr>
@@ -265,8 +267,10 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
         @endforeach
+        </div>
     </div>
 </div>
 
