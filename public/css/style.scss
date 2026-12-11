@@ -5190,6 +5190,7 @@ em{
     gap: $s1_2;
     padding: $s1_6;
     border: 1px solid var(--borderGrayColor);
+    border-radius: 8px;
 }
 .donor_page .dnm_icon{
     flex: 0 0 auto;
@@ -5252,21 +5253,39 @@ em{
     line-height: 1.6;
 }
 .donor_page .dn_steps{
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    display: flex;
     gap: $s1_6;
     list-style: none;
 }
 .donor_page .dn_steps li{
+    position: relative;
+    flex: 1 1 0;
     padding: $s1_6;
     border: 1px solid var(--borderGrayColor);
-    border-top: 2px solid var(--primaryColor);
+    border-radius: 8px;
+}
+/* Алхмуудыг холбосон зураас — зөвхөн хоорондын зайд татагдана */
+.donor_page .dn_steps li + li::before{
+    position: absolute;
+    content: '';
+    top: 31px;
+    left: -$s1_6;
+    height: 1px;
+    width: $s1_6;
+    background-color: var(--borderGrayColor);
 }
 .donor_page .dns_no{
-    display: block;
-    margin-bottom: $s_8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    width: 28px;
+    margin-bottom: $s1_2;
+    border-radius: 50%;
+    background-color: var(--primaryColor);
+    color: #fff;
     font-size: $s1_3;
     font-weight: 700;
-    color: var(--primaryColor);
 }
 .donor_page .dn_steps li p{
     font-size: $s1_5;
@@ -5279,6 +5298,7 @@ em{
 .donor_page .dn_point{
     padding: $s2;
     border: 1px solid var(--borderGrayColor);
+    border-radius: 8px;
 }
 .donor_page .dn_point h4{
     font-size: $s1_7;
@@ -5326,9 +5346,18 @@ em{
         font-size: $s1_6;
     }
     .donor_page .dn_meta,
-    .donor_page .dn_steps,
     .donor_page .dn_points{
         gap: $s1_2;
+    }
+    .donor_page .dn_steps{
+        flex-direction: column;
+        gap: $s1_2;
+    }
+    .donor_page .dn_steps li + li::before{
+        top: -$s1_2;
+        left: 31px;
+        height: $s1_2;
+        width: 1px;
     }
     .donor_page .dn_news li{
         flex-direction: column;
