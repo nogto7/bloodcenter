@@ -508,3 +508,11 @@ select{ border-radius:0 }
     color:var(--rd-ink);
 }
 .sidebar_item .sidebar_content ul li a:hover{ color:var(--primaryColor) }
+
+/* ── Талархлын өдрийн булан: дугуйралтгүй ── */
+.thanks_corner,
+.thanks_corner .tc_badge,
+.thanks_corner .tc_more,
+.thanks_corner .tc_shot,
+.thanks_corner .img_block,
+.thanks_corner img{ border-radius:0 }
