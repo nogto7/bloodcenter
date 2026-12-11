@@ -123,8 +123,15 @@ h1.title{
 .footer_wrap a:hover{ color:var(--rd-ink) }
 
 /* ── Нүүрний нээлт ── */
-.home_hero{ padding:72px 0; border-bottom:1px solid var(--rd-line) }
-.home_hero .hh_grid{ grid-template-columns:1fr 520px; gap:64px; align-items:center }
+.home_hero{ padding:0; border-bottom:1px solid var(--rd-line) }
+.home_hero .hh_grid{
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+    min-height:50vh;
+}
+/* Текстийн багана зайгаа өөртөө авна — зураг хэсгийн хөвөөнд тулна */
+.home_hero .hh_text{ padding:48px 0 }
 .home_hero h1{
     font-size:54px;
     line-height:1.06;
@@ -141,8 +148,19 @@ h1.title{
 }
 .home_hero .hh_cta{ margin-top:34px }
 .home_hero .hh_cta .__btn{ padding:15px 32px; font-size:16px }
-.home_hero .hh_shot{ margin:0 }
-.home_hero .hh_shot img{ width:100%; aspect-ratio:1000/628; object-fit:cover }
+.home_hero .hh_shot{
+    margin:0;
+    align-self:stretch;
+    height:100%;
+    overflow:hidden;
+}
+.home_hero .hh_shot img{
+    width:100%;
+    height:100%;
+    aspect-ratio:auto;
+    object-fit:cover;
+    display:block;
+}
 
 /* ── Гурван хурдан холбоос ── */
 .home_tasks{ padding-top:0; border-bottom:1px solid var(--rd-line) }
@@ -161,8 +179,10 @@ h1.title{
 }
 
 @media (max-width:980px){
-    .home_hero{ padding:48px 0 }
-    .home_hero .hh_grid{ grid-template-columns:1fr; gap:36px }
+    .home_hero .hh_grid{ grid-template-columns:1fr; gap:0; min-height:0 }
+    .home_hero .hh_text{ padding:40px 0 }
+    .home_hero .hh_shot{ height:auto }
+    .home_hero .hh_shot img{ aspect-ratio:16/10 }
     .home_hero h1{ font-size:38px }
     .home_tasks .ht_grid{ grid-template-columns:1fr }
     .home_tasks .ht_card{ padding:28px 0; border-right:0; border-bottom:1px solid var(--rd-line) }

@@ -30,46 +30,43 @@
             @endif
 
             <h1 class="title">Нээлтийн хэсэг</h1>
-            <p class="mb2">Нүүр хуудсанд хамгийн түрүүнд харагдах гарчиг, тайлбар, зураг, товч.</p>
+            <p class="mb2">
+                Гарчиг, тайлбар, зураг, холбоосыг
+                <a href="/admin/slider" class="__link">Слайдер</a> хэсгээс удирдана —
+                идэвхтэй эхний слайд нүүрэнд гарна.
+            </p>
 
-            <form action="{{ route('admin.home.update') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-
-                <div class="form_item">
-                    <label class="form_label">Гарчиг</label>
-                    <input type="text" name="home_hero_title" class="form_input"
-                        value="{{ old('home_hero_title', $settings['home_hero_title']) }}"
-                        placeholder="{{ $hero['title'] }}">
-                </div>
-
-                <div class="form_item">
-                    <label class="form_label">Тайлбар</label>
-                    <textarea name="home_hero_lede" class="form_textarea"
-                        placeholder="{{ $hero['lede'] }}">{{ old('home_hero_lede', $settings['home_hero_lede']) }}</textarea>
-                </div>
-
-                <div class="dg g2 gap1">
-                    <div class="form_item">
-                        <label class="form_label">Товчны бичиг</label>
-                        <input type="text" name="home_hero_cta" class="form_input"
-                            value="{{ old('home_hero_cta', $settings['home_hero_cta']) }}" placeholder="Донор болох">
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Товчны холбоос</label>
-                        <input type="text" name="home_hero_cta_url" class="form_input"
-                            value="{{ old('home_hero_cta_url', $settings['home_hero_cta_url']) }}" placeholder="/donor">
-                    </div>
-                </div>
-
-                <div class="form_item">
-                    <label class="form_label">Зураг</label>
+            <div class="tp_admin_group mb2">
+                @if($slide)
+                <div class="dg g2 gap2">
                     @if($hero['image'])
-                    <div class="admin_thumb mb1" style="max-width:280px">
+                    <div class="admin_thumb">
                         <div class="img_block"><img src="{{ asset($hero['image']) }}" alt=""></div>
                     </div>
                     @endif
-                    <input type="file" name="image" class="form_input" accept="image/*">
-                    <small class="form_hint">Шинэ зураг сонгоход хуучин нь солигдоно. Өргөн 1400px хүртэл жижигрүүлнэ.</small>
+                    <div>
+                        <h3 class="tp_admin_subtitle">Одоо харагдаж байгаа</h3>
+                        <p><strong>{{ $hero['title'] }}</strong></p>
+                        <p class="form_hint">{{ $hero['lede'] }}</p>
+                        <p class="form_hint">Холбоос: {{ $hero['cta_url'] }}</p>
+                    </div>
+                </div>
+                @else
+                <p class="form_hint">
+                    Идэвхтэй слайд алга байна — нүүрэнд түр зуурын анхны бичиг, зураг харагдана.
+                    <a href="/admin/slider" class="__link">Слайдер нэмэх</a>
+                </p>
+                @endif
+            </div>
+
+            <form action="{{ route('admin.home.update') }}" method="POST">
+                @csrf
+
+                <div class="form_item">
+                    <label class="form_label">Товчны бичиг</label>
+                    <input type="text" name="home_hero_cta" class="form_input"
+                        value="{{ old('home_hero_cta', $settings['home_hero_cta']) }}" placeholder="Донор болох">
+                    <small class="form_hint">Товч хаашаа очихыг слайдын холбоосоор тогтооно.</small>
                 </div>
 
                 <h1 class="title mt3">Хурдан холбоос</h1>

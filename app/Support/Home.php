@@ -3,10 +3,14 @@
 namespace App\Support;
 
 use App\Models\SiteSetting;
+use App\Models\Slider;
 
 /**
  * Нүүр хуудасны нээлтийн хэсэг ба гурван хурдан холбоос.
- * Бүх утга админаас удирдагдана.
+ *
+ * Нээлтийн гарчиг, тайлбар, зураг, холбоос нь админы "Слайдер" хэсгээс —
+ * идэвхтэй эхний мөрөөс уншигдана. Товчны бичиг ба гурван булан нь
+ * "Нүүр хуудас" хэсгээс. Слайдер хоосон бол доорх анхны утга харагдана.
  */
 class Home
 {
@@ -28,16 +32,39 @@ class Home
 
     public static function hero(): array
     {
+        $slide = self::slide();
+
         return [
-            'title' => SiteSetting::get('home_hero_title', 'Цус бол үйлдвэрлэдэг зүйл биш'),
-            'lede' => SiteSetting::get(
+            'title' => self::pick($slide?->title, 'home_hero_title', 'Цус бол үйлдвэрлэдэг зүйл биш'),
+            'lede' => self::pick(
+                $slide?->desc,
                 'home_hero_lede',
                 'Эмнэлэгт хэрэглэгдэж буй цус бүр хэн нэгний сайн дураараа өгсөн цус юм.'
             ),
-            'image' => SiteSetting::get('home_hero_image', 'images/hero-donor.jpg'),
+            'image' => self::pick($slide?->highlight_image, 'home_hero_image', 'images/hero-donor.jpg'),
             'cta' => SiteSetting::get('home_hero_cta', 'Донор болох'),
-            'cta_url' => SiteSetting::get('home_hero_cta_url', '/donor'),
+            'cta_url' => self::pick($slide?->url, 'home_hero_cta_url', '/donor'),
         ];
+    }
+
+    /** Нээлтэд харагдах слайд: идэвхтэй эхний мөр */
+    public static function slide(): ?Slider
+    {
+        return Slider::where('active', 1)->orderBy('sort')->orderBy('id')->first();
+    }
+
+    /** Слайдераас, байхгүй бол тохиргооноос, эс бөгөөс анхны утгаас */
+    private static function pick(?string $fromSlide, string $key, string $default): string
+    {
+        $fromSlide = trim((string) $fromSlide);
+
+        if ($fromSlide !== '') {
+            return $fromSlide;
+        }
+
+        $setting = trim((string) SiteSetting::get($key));
+
+        return $setting !== '' ? $setting : $default;
     }
 
     /**
