@@ -5496,16 +5496,21 @@ em i {
 .donor_page .dn_meta_item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
+  padding: 18px 20px;
   border: 1px solid var(--borderGrayColor);
-  border-radius: 8px;
+  border-radius: 10px;
 }
+/* Талархлын өдрийн хуудастай ижил — дугуй дэвсгэр дээрх icon */
 .donor_page .dnm_icon {
-  flex: 0 0 auto;
-  font-size: 16px;
-  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin-right: 14px;
+  border-radius: 50%;
   color: var(--primaryColor);
+  background-color: rgba(0, 59, 255, 0.08);
 }
 .donor_page .dn_meta_item em {
   display: block;
