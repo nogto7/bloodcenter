@@ -124,7 +124,11 @@
                 </div>
 
                 <div class="modal_footer">
-                    <button type="submit" class="__btn btn_primary">Хадгалах</button>
+                    <div class="dfc jce">
+                        <button type="button" class="__btn" data-bs-dismiss="modal"
+                        aria-label="Close">Болих</button>
+                        <button type="submit" class="__btn btn_primary ml2">Хадгалах</button>
+                    </div>
                 </div>
             </form>
         </div>

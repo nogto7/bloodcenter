@@ -124,7 +124,7 @@
                 </div>
                 <div class="modal_footer">
                     <div class="dfc jce">
-                        <button type="button" class="__btn"
+                        <button type="button" class="__btn" data-bs-dismiss="modal"
                         aria-label="Close">Болих</button>
                         <button type="submit" class="__btn btn_primary ml2">Хадгалах</button>
                     </div>
@@ -168,7 +168,7 @@
                 </div>
                 <div class="modal_footer">
                     <div class="dfc jce">
-                        <button type="button" class="__btn" 
+                        <button type="button" class="__btn" data-bs-dismiss="modal"
                         aria-label="Close">Болих</button>
                         <button type="submit" class="__btn btn_primary ml2">Хадгалах</button>
                     </div>
@@ -232,7 +232,7 @@
                 </div>
                 <div class="modal_footer">
                     <div class="dfc jce">
-                        <button type="button" class="__btn" 
+                        <button type="button" class="__btn" data-bs-dismiss="modal"
                         aria-label="Close">Болих</button>
                         <button type="submit" id="saveItemBtn" class="__btn btn_primary ml2" 
                         aria-label="Close">Хадгалах</button>
@@ -297,7 +297,7 @@
                 </div>
                 <div class="modal_footer">
                     <div class="dfc jce">
-                        <button type="button" class="__btn"
+                        <button type="button" class="__btn" data-bs-dismiss="modal"
                         aria-label="Close">Болих</button>
                         <button type="submit" onclick="closeModal('departmentModal')" class="__btn btn_primary ml2" 
                         aria-label="Close">Хадгалах</button>
