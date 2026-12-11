@@ -14,9 +14,8 @@
                 @endif
             </div>
             @if($hero['image'])
-            <figure class="hh_shot">
-                <img src="{{ asset($hero['image']) }}" alt="{{ $hero['title'] }}">
-            </figure>
+            <figure class="hh_shot" role="img" aria-label="{{ $hero['title'] }}"
+                style="background-image:url('{{ asset($hero['image']) }}')"></figure>
             @endif
         </div>
     </div>
