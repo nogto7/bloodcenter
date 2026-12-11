@@ -4958,7 +4958,7 @@ em{
     border-radius: 50%;
     font-size: $s1_6;
     color: $wh;
-    background-color: rgba(0, 59, 255, 0.9);
+    background-color: rgba(209, 15, 27, 0.9);
 }
 .thanks_page .tpv_body{
     padding: $s1_2 $s1_4;
@@ -5037,6 +5037,11 @@ em{
 }
 .adminpanel .section_line{
     padding: $s2_4 $s2_4 $s4;
+}
+
+/* Тогтмол (fixed) breadcrumb мөрийн араар орохоос сэргийлнэ */
+.adminpanel .admin_root + .section_container{
+    margin-top: 53px;
 }
 
 /* Хүснэгт */
