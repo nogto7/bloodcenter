@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\News;
 use App\Services\BloodSystem;
+use App\Support\Donor;
 
 class DonorController extends Controller
 {
@@ -12,6 +13,8 @@ class DonorController extends Controller
      */
     public function index()
     {
+        $page = Donor::page();
+
         // Цэгүүд дотоод системээс ирнэ. Холболт тохируулаагүй бол хоосон — хуудас хэвийн ажиллана.
         $collectionPoints = BloodSystem::collectionPoints();
 
@@ -20,6 +23,6 @@ class DonorController extends Controller
             ->take(3)
             ->get();
 
-        return view('donor.index', compact('collectionPoints', 'donorNews'));
+        return view('donor.index', compact('page', 'collectionPoints', 'donorNews'));
     }
 }

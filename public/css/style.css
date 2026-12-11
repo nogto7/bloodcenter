@@ -5477,9 +5477,47 @@ em i {
   height: 100%;
 }
 
-  /* Донорын булан */
+    /* Донорын булан */
 .donor_page {
+  padding-top: 40px;
   padding-bottom: 60px;
+}
+.donor_page .dn_lead {
+  max-width: 70ch;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.donor_page .dn_meta {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.donor_page .dn_meta_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--borderGrayColor);
+}
+.donor_page .dnm_icon {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--primaryColor);
+}
+.donor_page .dn_meta_item em {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--grayText);
+}
+.donor_page .dn_meta_item p,
+.donor_page .dn_meta_item a {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 .donor_page .dn_block {
   margin-bottom: 40px;
@@ -5503,6 +5541,45 @@ em i {
   height: 2px;
   width: 70px;
   background-color: var(--secondColor);
+}
+.donor_page .dn_rich {
+  max-width: 70ch;
+}
+.donor_page .dn_rich p {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.donor_page .dn_rich ul,
+.donor_page .dn_rich ol {
+  margin: 0 0 16px 20px;
+  list-style: disc;
+}
+.donor_page .dn_rich li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.donor_page .dn_steps {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+.donor_page .dn_steps li {
+  padding: 16px;
+  border: 1px solid var(--borderGrayColor);
+  border-top: 2px solid var(--primaryColor);
+}
+.donor_page .dns_no {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primaryColor);
+}
+.donor_page .dn_steps li p {
+  font-size: 15px;
+  line-height: 1.5;
 }
 .donor_page .dn_points {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -5553,22 +5630,19 @@ em i {
   font-size: 13px;
   color: var(--grayText);
 }
-.donor_page .dn_empty {
-  padding: 30px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--grayText);
-  border: 1px dashed var(--borderGrayColor);
-}
 @media (max-width: 768px) {
-  .donor_page .dn_points {
-    gap: 12px;
+  .donor_page .dn_lead {
+    font-size: 16px;
+}
+.donor_page .dn_meta,
+.donor_page .dn_steps,
+.donor_page .dn_points {
+  gap: 12px;
 }
 .donor_page .dn_news li {
   flex-direction: column;
   gap: 4px;
 }
 }
-
 
 /*# sourceMappingURL=style.css.map */

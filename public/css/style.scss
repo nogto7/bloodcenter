@@ -5170,7 +5170,45 @@ em{
 
 /* Донорын булан */
 .donor_page{
+    padding-top: $s4;
     padding-bottom: $s6;
+}
+.donor_page .dn_lead{
+    max-width: 70ch;
+    margin-bottom: $s3;
+    font-size: $s1_8;
+    line-height: 1.6;
+}
+.donor_page .dn_meta{
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: $s1_6;
+    margin-bottom: $s4;
+}
+.donor_page .dn_meta_item{
+    display: flex;
+    align-items: flex-start;
+    gap: $s1_2;
+    padding: $s1_6;
+    border: 1px solid var(--borderGrayColor);
+}
+.donor_page .dnm_icon{
+    flex: 0 0 auto;
+    font-size: $s1_6;
+    line-height: 1.5;
+    color: var(--primaryColor);
+}
+.donor_page .dn_meta_item em{
+    display: block;
+    margin-bottom: $s_4;
+    font-size: $s1_3;
+    font-style: normal;
+    color: var(--grayText);
+}
+.donor_page .dn_meta_item p,
+.donor_page .dn_meta_item a{
+    font-size: $s1_5;
+    font-weight: 500;
+    line-height: 1.45;
 }
 .donor_page .dn_block{
     margin-bottom: $s4;
@@ -5194,6 +5232,45 @@ em{
     height: 2px;
     width: 70px;
     background-color: var(--secondColor);
+}
+.donor_page .dn_rich{
+    max-width: 70ch;
+}
+.donor_page .dn_rich p{
+    margin-bottom: $s1_2;
+    font-size: $s1_5;
+    line-height: 1.7;
+}
+.donor_page .dn_rich ul,
+.donor_page .dn_rich ol{
+    margin: 0 0 $s1_6 $s2;
+    list-style: disc;
+}
+.donor_page .dn_rich li{
+    margin-bottom: $s_8;
+    font-size: $s1_5;
+    line-height: 1.6;
+}
+.donor_page .dn_steps{
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $s1_6;
+    list-style: none;
+}
+.donor_page .dn_steps li{
+    padding: $s1_6;
+    border: 1px solid var(--borderGrayColor);
+    border-top: 2px solid var(--primaryColor);
+}
+.donor_page .dns_no{
+    display: block;
+    margin-bottom: $s_8;
+    font-size: $s1_3;
+    font-weight: 700;
+    color: var(--primaryColor);
+}
+.donor_page .dn_steps li p{
+    font-size: $s1_5;
+    line-height: 1.5;
 }
 .donor_page .dn_points{
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -5244,14 +5321,12 @@ em{
     font-size: $s1_3;
     color: var(--grayText);
 }
-.donor_page .dn_empty{
-    padding: $s3;
-    text-align: center;
-    font-size: $s1_4;
-    color: var(--grayText);
-    border: 1px dashed var(--borderGrayColor);
-}
 @media (max-width: 768px) {
+    .donor_page .dn_lead{
+        font-size: $s1_6;
+    }
+    .donor_page .dn_meta,
+    .donor_page .dn_steps,
     .donor_page .dn_points{
         gap: $s1_2;
     }
