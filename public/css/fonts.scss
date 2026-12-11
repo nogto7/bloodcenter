@@ -1,41 +1,40 @@
 /* FontFace */
 @font-face{
-	font-family: 'sf';
+	font-family: 'Inter';
 	font-weight: 300;
-	src:url('../fonts/SFPro/SF-Pro-Display-Thin.otf') format("opentype"),
-	url('../fonts/SFPro/SF-Pro-Display-Thin.otf') format("opentype")
+	font-display: swap;
+	src:url('../fonts/Inter/Inter_24pt-Light.ttf') format('truetype')
 }
 @font-face{
-	font-family: 'sf';
+	font-family: 'Inter';
 	font-weight: 400;
-	src:url('../fonts/SFPro/SF-Pro-Display-Regular.otf') format("opentype"),
-	url('../fonts/SFPro/SF-Pro-Display-Regular.otf') format("opentype")
+	font-display: swap;
+	src:url('../fonts/Inter/Inter_24pt-Regular.ttf') format('truetype')
 }
 @font-face{
-	font-family: 'sf';
+	font-family: 'Inter';
 	font-weight: 500;
-	src:url('../fonts/SFPro/SF-Pro-Display-Medium.otf') format("opentype"),
-	url('../fonts/SFPro/SF-Pro-Display-Medium.otf') format("opentype")
+	font-display: swap;
+	src:url('../fonts/Inter/Inter_24pt-Medium.ttf') format('truetype')
 }
 @font-face{
-	font-family: 'sf';
+	font-family: 'Inter';
 	font-weight: 600;
-	src:url('../fonts/SFPro/SF-Pro-Display-Semibold.otf') format("opentype"),
-	url('../fonts/SFPro/SF-Pro-Display-Semibold.otf') format("opentype")
+	font-display: swap;
+	src:url('../fonts/Inter/Inter_24pt-SemiBold.ttf') format('truetype')
 }
 @font-face{
-	font-family: 'sf';
+	font-family: 'Inter';
 	font-weight: 700;
-	src:url('../fonts/SFPro/SF-Pro-Display-Bold.otf') format("opentype"),
-	url('../fonts/SFPro/SF-Pro-Display-Bold.otf') format("opentype")
+	font-display: swap;
+	src:url('../fonts/Inter/Inter_24pt-Bold.ttf') format('truetype')
 }
 @font-face{
-	font-family: 'sf';
+	font-family: 'Inter';
 	font-weight: 800;
-	src:url('../fonts/SFPro/SF-Pro-Display-Black.otf') format("opentype"),
-	url('../fonts/SFPro/SF-Pro-Display-Black.otf') format("opentype")
+	font-display: swap;
+	src:url('../fonts/Inter/Inter_24pt-ExtraBold.ttf') format('truetype')
 }
-
 @font-face{
 	font-family: 'ChBodoni';
 	font-weight: 400;

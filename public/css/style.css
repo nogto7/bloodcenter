@@ -3,34 +3,40 @@
 /* Size End */
 /* FontFace */
 @font-face {
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 300;
-  src: url("../fonts/SFPro/SF-Pro-Display-Thin.otf") format("opentype"), url("../fonts/SFPro/SF-Pro-Display-Thin.otf") format("opentype");
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_24pt-Light.ttf") format("truetype");
 }
 @font-face {
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 400;
-  src: url("../fonts/SFPro/SF-Pro-Display-Regular.otf") format("opentype"), url("../fonts/SFPro/SF-Pro-Display-Regular.otf") format("opentype");
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_24pt-Regular.ttf") format("truetype");
 }
 @font-face {
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 500;
-  src: url("../fonts/SFPro/SF-Pro-Display-Medium.otf") format("opentype"), url("../fonts/SFPro/SF-Pro-Display-Medium.otf") format("opentype");
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_24pt-Medium.ttf") format("truetype");
 }
 @font-face {
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 600;
-  src: url("../fonts/SFPro/SF-Pro-Display-Semibold.otf") format("opentype"), url("../fonts/SFPro/SF-Pro-Display-Semibold.otf") format("opentype");
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_24pt-SemiBold.ttf") format("truetype");
 }
 @font-face {
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 700;
-  src: url("../fonts/SFPro/SF-Pro-Display-Bold.otf") format("opentype"), url("../fonts/SFPro/SF-Pro-Display-Bold.otf") format("opentype");
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_24pt-Bold.ttf") format("truetype");
 }
 @font-face {
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 800;
-  src: url("../fonts/SFPro/SF-Pro-Display-Black.otf") format("opentype"), url("../fonts/SFPro/SF-Pro-Display-Black.otf") format("opentype");
+  font-display: swap;
+  src: url("../fonts/Inter/Inter_24pt-ExtraBold.ttf") format("truetype");
 }
 @font-face {
   font-family: "ChBodoni";
@@ -120,7 +126,7 @@ html {
 body {
   min-height: 100%;
   font-size: 14px;
-  font-family: "sf";
+  font-family: "Inter";
   color: var(--baseColor);
   line-height: 1.4;
   font-weight: 400;
@@ -161,7 +167,7 @@ p ~ p {
 }
 
 button {
-  font-family: "sf";
+  font-family: "Inter";
 }
 
 /* Other Style */
@@ -617,7 +623,7 @@ button {
   display: flex;
   align-items: center;
   font-size: 14px;
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 500;
   line-height: 36px;
   height: 36px;
@@ -995,7 +1001,7 @@ textarea::placeholder {
   position: relative;
   color: var(--baseColor);
   font-size: 13px !important;
-  font-family: "sf";
+  font-family: "Inter";
   font-weight: 500;
   line-height: 22px;
   display: flex;
@@ -1822,7 +1828,7 @@ span[class^=icon-].search {
 }
 
 .main_content_wrap {
-  font-family: "sf";
+  font-family: "Inter";
 }
 .main_content_wrap em {
   color: var(--textColor);

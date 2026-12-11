@@ -164,7 +164,7 @@ $pa: absolute;
     }
 }
 
-$primaryFont: 'sf';
+$primaryFont: 'Inter';
 .form_input,
 .form_select,
 .form_textarea{
@@ -1335,7 +1335,7 @@ span[class^="icon-"]{
     grid-template-columns: 1fr 280px;
 }
 .main_content_wrap{
-    font-family: 'sf';
+    font-family: 'Inter';
     em{
         color: var(--textColor);
         font-style: normal;
