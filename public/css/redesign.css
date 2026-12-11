@@ -466,3 +466,45 @@ select{ border-radius:0 }
 /* Онцлох зургийн доторх цагаан хүрээ ба "Онцлох мэдээ" тэмдэг: дугуйралтгүй */
 .popular_news .item_img::after,
 .popular_news .img_block::after{ border-radius:0 }
+
+/* ── Хажуугийн "Бусад мэдээлэл" блок ── */
+.sidebar_item{
+    border:1px solid var(--rd-line);
+    border-radius:0;
+    box-shadow:none;
+    overflow:hidden;
+}
+.sidebar_item h3{
+    margin:0;
+    padding:16px;
+    background:transparent;
+    border-bottom:1px solid var(--rd-line);
+    border-radius:0;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--rd-ink);
+}
+.sidebar_item .sidebar_content ul li{
+    padding:16px;
+    margin:0;
+    border-bottom:1px solid var(--rd-line);
+}
+.sidebar_item .sidebar_content ul li:last-child{ border-bottom:0 }
+.sidebar_item .sidebar_content ul li em{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-style:normal;
+    font-size:13px;
+    color:var(--rd-muted);
+}
+.sidebar_item .sidebar_content ul li em i{ color:var(--rd-muted) }
+.sidebar_item .sidebar_content ul li a{
+    display:block;
+    margin-top:5px;
+    font-size:15px;
+    line-height:1.4;
+    color:var(--rd-ink);
+}
+.sidebar_item .sidebar_content ul li a:hover{ color:var(--primaryColor) }
