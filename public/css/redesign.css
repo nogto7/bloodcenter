@@ -255,7 +255,7 @@ select{ border-radius:0 }
 }
 .home_news .popular_news{
     display:block;
-    padding:28px;
+    padding:16px;
     border-right:1px solid var(--rd-line);
 }
 .home_news .item_img,
@@ -305,12 +305,13 @@ select{ border-radius:0 }
     display:flex;
     border-bottom:1px solid var(--rd-line);
 }
+.other_news ul li ~ li{ margin:0 }
 .home_news .other_news .o_news_item{ width:100% }
 .home_news .other_news li:last-child{ border-bottom:0 }
 .home_news .other_news .o_news_item{
     display:flex;
     gap:16px;
-    padding:20px 28px;
+    padding:16px;
     align-items:center;
 }
 /* Онцлох тэмдэг: дугуйралтгүй */
@@ -350,11 +351,9 @@ select{ border-radius:0 }
     .home_news .popular_news{
         border-right:0;
         border-bottom:1px solid var(--rd-line);
-        padding:20px;
     }
     .home_news .other_news ul{ display:block; height:auto }
     .home_news .other_news li{ display:block }
-    .home_news .other_news .o_news_item{ padding:16px 20px }
     .home_news .other_news .o_item_img{ flex:0 0 92px }
 }
 
@@ -462,3 +461,7 @@ select{ border-radius:0 }
     .show_page_wrap .show_content h1{ font-size:26px }
     .feedback_form .__btn{ width:100%; min-width:0 }
 }
+
+/* Онцлох зургийн доторх цагаан хүрээ ба "Онцлох мэдээ" тэмдэг: дугуйралтгүй */
+.popular_news .item_img::after,
+.popular_news .img_block::after{ border-radius:0 }
