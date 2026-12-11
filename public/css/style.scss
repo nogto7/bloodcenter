@@ -4700,7 +4700,7 @@ em{
 }
 .thanks_page .tp_meta{
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: $s2;
+    gap: $s1_6;
     margin-bottom: $s4;
 }
 .thanks_page .tp_meta_item{
@@ -5005,8 +5005,9 @@ em{
     margin-bottom: $s_4;
 }
 
-/* Гар утсанд талархал хүртэгч, видеоны картууд нягт зайтай */
+/* Гар утсанд мэдээллийн картууд нягт зайтай */
 @media (max-width: 768px){
+    .thanks_page .tp_meta,
     .thanks_page .tp_honorees,
     .thanks_page .tp_videos{
         gap: $s1_2;
