@@ -520,3 +520,35 @@ select{ border-radius:0 }
 .news_item em i,
 .popular_news .item_desc em i,
 .n_item em i{ color:var(--rd-muted) }
+
+/* ── Мэдээний жагсаалт: карт бүрийн хүрээг аваад мөр хооронд зураас ── */
+.news_content .news_item{
+    border:0;
+    border-bottom:1px solid var(--rd-line);
+    border-radius:0;
+    margin:0;
+    padding:16px 0;
+}
+.news_content .news_item:last-child{ border-bottom:0 }
+.news_content .news_item .item_img,
+.news_content .news_item .img_block,
+.news_content .news_item img{ border-radius:0 }
+.news_content .news_item h3{
+    font-size:18px;
+    font-weight:600;
+    line-height:1.35;
+}
+.news_content .news_item p{
+    margin-top:6px;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--rd-muted);
+}
+.news_content .news_item em{
+    display:block;
+    margin-top:8px;
+    font-style:normal;
+    font-size:13px;
+    color:var(--rd-muted);
+}
+.news_content .news_item:hover h3{ color:var(--primaryColor) }
