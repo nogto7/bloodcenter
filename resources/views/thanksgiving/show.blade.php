@@ -18,6 +18,9 @@
             </div>
             @endif
 
+            {{-- Баннераас доош мэдээлэл 800px өргөнтэй, голлосон --}}
+            <div class="tp_body">
+
             @if($page['event_date_label'] || $page['event_time'] || $page['location'] || $page['contact'])
             <div class="tp_meta dg">
                 @if($page['event_date_label'])
@@ -70,6 +73,8 @@
                 && $items['gallery']->isEmpty())
             <div class="tp_empty">Мэдээлэл шинэчлэгдэж байна.</div>
             @endif
+
+            </div>
         </div>
     </div>
 </div>

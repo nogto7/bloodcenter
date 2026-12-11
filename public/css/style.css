@@ -4989,9 +4989,15 @@ em i {
 }
 .thanks_page .tp_banner {
   height: 420px;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
   border-radius: 12px;
   overflow: hidden;
+}
+
+/* Баннераас доош мэдээлэл нарийн баганад голлоно */
+.thanks_page .tp_body {
+  max-width: 800px;
+  margin: 0 auto;
 }
 .thanks_page .tp_meta {
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
