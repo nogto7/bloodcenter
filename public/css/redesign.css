@@ -514,3 +514,9 @@ select{ border-radius:0 }
 .thanks_corner .tc_shot,
 .thanks_corner .img_block,
 .thanks_corner img{ border-radius:0 }
+
+/* Огнооны icon: саарал, тексттэйгээ нэг өнгөөр */
+.home_news em i,
+.news_item em i,
+.popular_news .item_desc em i,
+.n_item em i{ color:var(--rd-muted) }
