@@ -4936,7 +4936,7 @@ em{
 }
 .thanks_page .tp_videos{
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: $s2;
+    gap: $s1_6;
 }
 .thanks_page .tp_video{
     display: block;
