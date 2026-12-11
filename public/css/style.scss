@@ -5056,6 +5056,11 @@ em{
     padding: $s2_4 $s2_4 $s4;
 }
 
+/* Админы гарчгууд бүхэл том үсгээр биш, Sentence case-ээр */
+.adminpanel .title{
+    text-transform: none;
+}
+
 /* Тогтмол (fixed) breadcrumb мөрийн араар орохоос сэргийлнэ */
 .adminpanel .admin_root + .section_container{
     margin-top: 53px;
