@@ -135,19 +135,6 @@ class Thanksgiving
     /** 2026-12-25 -> "2026 оны 12 дугаар сарын 25" */
     public static function formatDate(?string $date): string
     {
-        $date = trim((string) $date);
-
-        if ($date === '') {
-            return '';
-        }
-
-        try {
-            $carbon = Carbon::parse($date);
-        } catch (\Throwable $e) {
-            // Админ чөлөөт текстээр бичсэн байж болно
-            return $date;
-        }
-
-        return $carbon->year.' оны '.$carbon->month.' дугаар сарын '.$carbon->day;
+        return MnDate::long($date);
     }
 }

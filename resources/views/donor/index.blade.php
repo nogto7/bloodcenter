@@ -65,9 +65,9 @@
             </div>
             @endif
 
-            @if(count($collectionPoints))
             <div class="dn_block">
                 <h3 class="dn_block_title">Цус авах цэг</h3>
+                @if(count($collectionPoints))
                 <div class="dn_points dg">
                     @foreach($collectionPoints as $point)
                     <div class="dn_point">
@@ -76,7 +76,7 @@
                         <p class="dnp_location">{{ $point['location'] }}</p>
                         @endif
                         @if(!empty($point['scheduled_date']))
-                        <p class="dnp_date">{{ $point['scheduled_date'] }}</p>
+                        <p class="dnp_date">{{ \App\Support\MnDate::long($point['scheduled_date']) }}</p>
                         @endif
                         @if(!empty($point['latitude']) && !empty($point['longitude']))
                         <a class="dnp_map"
@@ -86,8 +86,19 @@
                     </div>
                     @endforeach
                 </div>
+                @else
+                {{-- Үндсэн систем холбогдох хүртэл: цэгүүд ирэхэд ямар байхыг бүдгээр сануулна --}}
+                <div class="dn_soon">
+                    <div class="dn_ghosts dg" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="dn_soon_note">
+                        <strong>Тун удахгүй</strong>
+                        <p>Үндсэн систем ашиглалтад орсны дараа цус авах цэгүүд энд харагдана.</p>
+                    </div>
+                </div>
+                @endif
             </div>
-            @endif
 
             @if($donorNews->count())
             <div class="dn_block">

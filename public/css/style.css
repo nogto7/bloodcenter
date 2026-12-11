@@ -5596,7 +5596,7 @@ em i {
   width: 28px;
   margin-bottom: 12px;
   border-radius: 50%;
-  background-color: var(--primaryColor);
+  background-color: var(--secondColor);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -5610,6 +5610,8 @@ em i {
   gap: 16px;
 }
 .donor_page .dn_point {
+  display: flex;
+  flex-direction: column;
   padding: 20px;
   border: 1px solid var(--borderGrayColor);
   border-radius: 8px;
@@ -5629,11 +5631,48 @@ em i {
   color: var(--grayText);
 }
 .donor_page .dnp_map {
-  display: inline-block;
-  margin-top: 12px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 12px;
   font-size: 13px;
   font-weight: 600;
   color: var(--primaryColor);
+}
+/* Үндсэн систем холбогдох хүртлэх бүдэг төлөв */
+.donor_page .dn_soon {
+  position: relative;
+}
+.donor_page .dn_ghosts {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  opacity: 0.45;
+}
+.donor_page .dn_ghosts span {
+  display: block;
+  height: 120px;
+  border: 1px solid var(--borderGrayColor);
+  border-radius: 8px;
+  background-color: var(--boxBg);
+}
+.donor_page .dn_soon_note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+.donor_page .dn_soon_note strong {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--grayText);
+}
+.donor_page .dn_soon_note p {
+  font-size: 14px;
+  color: var(--grayText);
 }
 .donor_page .dn_news {
   border-top: 1px solid var(--borderGrayColor);
@@ -5676,6 +5715,13 @@ em i {
 .donor_page .dn_news li {
   flex-direction: column;
   gap: 4px;
+}
+.donor_page .dn_ghosts {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.donor_page .dn_ghosts span:nth-child(n+3) {
+  display: none;
 }
 }
 
