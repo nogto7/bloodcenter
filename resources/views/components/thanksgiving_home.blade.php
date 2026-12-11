@@ -1,6 +1,6 @@
 {{-- Нүүр хуудасны "Талархлын өдөр" булан. Админ идэвхжүүлээгүй бол харагдахгүй --}}
 @if(!empty($thanksgiving))
-<section class="pb6">
+<section class="pb6 thanks_section">
     <div class="section_container">
         <a href="{{ route('thanksgiving.show') }}" class="thanks_corner dg">
             @if($thanksgiving['image'])

@@ -4906,6 +4906,11 @@ em i {
 }
 
 /* Талархлын өдөр — нүүр хуудасны булан */
+/* Өмнөх section-ы доод зай хангалттай тул дээрээс нь давхар зай авахгүй */
+.thanks_section {
+  padding-top: 0;
+}
+
 .thanks_corner {
   grid-template-columns: 260px 1fr;
   align-items: stretch;
@@ -4940,7 +4945,7 @@ em i {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #fff;
-  background-color: var(--primaryColor);
+  background-color: var(--secondColor);
 }
 .thanks_corner .tc_body h2 {
   font-size: 24px;
@@ -5066,7 +5071,7 @@ em i {
   bottom: -1px;
   width: 70px;
   height: 2px;
-  background-color: var(--primaryColor);
+  background-color: var(--secondColor);
 }
 .thanks_page .tp_program li {
   display: flex;
@@ -5207,28 +5212,35 @@ em i {
   }
 }
 
-/* Талархлын өдөр — видео (байгууллага тус бүрээр) */
-.thanks_page .tp_vid_group {
-  margin-bottom: 36px;
-}
-.thanks_page .tp_vid_group:last-child {
-  margin-bottom: 0;
-}
-.thanks_page .tp_org_title {
+/* Талархлын өдөр — видео (бүгд нэг дор, нэрний урд жижиг лого) */
+.thanks_page .tpv_org {
   display: flex;
   align-items: center;
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  color: var(--primaryBaseColor);
+  gap: 8px;
+  margin-bottom: 8px;
 }
-.thanks_page .tp_org_title::before {
-  content: "";
-  width: 4px;
-  height: 20px;
-  margin-right: 10px;
-  border-radius: 2px;
+.thanks_page .tpv_logo {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--lgrayColor);
+}
+.thanks_page .tpv_logo_text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
   background-color: var(--primaryColor);
+}
+.thanks_page .tpv_org_name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grayText);
+  line-height: 1.3;
 }
 .thanks_page .tp_videos {
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));

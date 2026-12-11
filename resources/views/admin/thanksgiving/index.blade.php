@@ -191,7 +191,7 @@
                         <label class="form_label">Зураг</label>
                         <input type="file" name="image" class="form_input" accept="image/*">
                         <div class="__text_desc">
-                            <small>Зургийн цомогт зураг шаардлагатай</small>
+                            <small>Зургийн цомогт зураг шаардлагатай. Видеонд оруулбал байгууллагын нэрийн урд жижиг лого болж харагдана</small>
                         </div>
                     </div>
                     <div class="form_item">

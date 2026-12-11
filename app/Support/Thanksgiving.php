@@ -5,7 +5,6 @@ namespace App\Support;
 use App\Models\SiteSetting;
 use App\Models\ThanksgivingItem;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -125,18 +124,6 @@ class Thanksgiving
         }
 
         return $result;
-    }
-
-    /**
-     * Видеонуудыг байгууллагаар нь бүлэглэнэ.
-     * Байгууллага нь хоосон видеонууд "Бусад" бүлэгт орно.
-     */
-    public static function videosByOrganization(Collection $videos): Collection
-    {
-        return $videos
-            ->groupBy(fn ($item) => trim((string) $item->organization) !== ''
-                ? trim($item->organization)
-                : 'Бусад');
     }
 
     /** YouTube линкнээс бичлэгийн ID-г салгаж авна */
