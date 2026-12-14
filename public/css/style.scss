@@ -5638,3 +5638,8 @@ em{
         display: none;
     }
 }
+
+/* Холбоосгүй цэс: дарагдахгүй гэдэг нь курсороор мэдэгдэнэ */
+.menu_wrap li > a.no_link{
+    cursor: default;
+}

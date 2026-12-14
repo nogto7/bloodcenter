@@ -16,9 +16,12 @@
         $wrapClass = 'sub_sub_menu';
     }
 
-    $href = $item->type === 'url'
-        ? ($item->url ?: '#')
-        : '/' . ltrim($item->url ?? '', '/');
+    // Холбоосгүй цэс хуудас дуудахгүй. Өмнө нь хоосон url нь гадаад
+    // цэсэнд '#', дотоод цэсэнд '/' болж нүүр хуудас руу үсэрдэг байв.
+    $slug = trim((string) ($item->url ?? ''));
+    $href = $slug === ''
+        ? null
+        : ($item->type === 'url' ? $slug : '/'.ltrim($slug, '/'));
 
     // Идэвхтэй цэс: тухайн цэс өөрөө эсвэл доорх дэд цэсийн аль нэг нь
     // одоогийн нээлттэй хуудас бол идэвхтэй гэж үзнэ (эцэг цэс хүртэл ялгарна).
@@ -40,7 +43,13 @@
     $active = $isActive($item);
 @endphp
 <li class="{{ $liClass }}">
+    @if($href)
     <a href="{{ $href }}" class="{{ $active ? 'active' : '' }}" {{ $item->target_blank ? 'target=_blank' : '' }}>{{ $item->title }}</a>
+    @else
+        {{-- Холбоосгүй: href огт байхгүй тул дарахад юу ч болохгүй.
+             Дэд цэстэй бол гарнаас хүрэхийн тулд tabindex өгнө. --}}
+        <a class="no_link" @if($hasChildren) tabindex="0" aria-haspopup="true" @endif>{{ $item->title }}</a>
+    @endif
     @if($hasChildren)
         <div class="{{ $wrapClass }}">
             <ul class="{{ $wrapClass }}">

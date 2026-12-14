@@ -5978,3 +5978,8 @@ em i {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+/* Холбоосгүй цэс: дарагдахгүй гэдэг нь курсороор мэдэгдэнэ */
+.menu_wrap li > a.no_link {
+  cursor: default;
+}
