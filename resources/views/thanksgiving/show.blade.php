@@ -1,5 +1,9 @@
 @extends('layout')
-@section('page_title', $page['title'].' | Цус сэлбэлт судлалын үндэсний төв')
+@section('seo_title', $page['title'])
+@section('seo_description', $page['short_desc'] ?: $page['content'])
+@if(!empty($page['image']))
+@section('seo_image', $page['image'])
+@endif
 @section('content')
 <div class="page_header">
     <div class="section_container">

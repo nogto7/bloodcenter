@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
-    <meta name="keywords" content="">
     <meta charset="utf-8">
-    <meta name="author" content="nogto">
-	<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
-    <title>@yield('page_title', 'Нүүр | Цус сэлбэлт судлалын үндэсний төв')</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
+
+    @include('partials.seo')
+
     <link href="/images/favicon.png" rel="shortcut icon" type="image/png" />
     <link rel="stylesheet" type="text/css" href="/css/swiper.min.css" />
     <link rel="stylesheet" type="text/css" href="/css/style.css" />

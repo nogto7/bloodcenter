@@ -1,4 +1,5 @@
 @extends('layout')
+@section('seo_title', $menu->title ?? '')
 @section('content')
 <div class="page_wrapper">
     <div class="section_container">

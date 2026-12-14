@@ -1,4 +1,19 @@
 @extends('layout')
+@section('seo_title', $news->title)
+@section('seo_description', $news->excerpt ?: $news->content)
+@section('seo_type', 'article')
+@if($news->highlight_image)
+@section('seo_image', $news->highlight_image)
+@endif
+@section('seo_schema')
+<script type="application/ld+json">{!! \App\Support\Seo::articleJsonLd(
+    $news->title,
+    $news->excerpt ?: $news->content,
+    $news->highlight_image,
+    $news->publish_at,
+    $news->updated_at
+) !!}</script>
+@endsection
 @section('content')
 <div class="page_header">
     <div class="section_container">

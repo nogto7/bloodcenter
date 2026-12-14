@@ -1,4 +1,6 @@
 @extends('layout')
+@section('seo_title', $menu->title ?? 'Мэдээ')
+@section('seo_description', 'Цус сэлбэлт судлалын үндэсний төвийн үйл ажиллагаа, донорын аян, арга хэмжээний мэдээ.')
 @section('content')
 <div class="page_wrapper">
     <div class="section_container">

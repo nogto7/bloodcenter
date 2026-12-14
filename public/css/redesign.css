@@ -185,7 +185,7 @@ h1.title{
 }
 @media (max-width:560px){
     .home_hero h1{ font-size:31px }
-    .home_hero .hh_cta .__btn{ display:block; width:100%; text-align:center }
+    .home_hero .hh_cta .__btn{ display:flex; align-items:center; justify-content:center; width:100% }
 }
 
 /* ── Идэвхтэй цэс: улаан блокийг доогуур зураасаар солино ── */
@@ -590,3 +590,13 @@ select{ border-radius:0 }
 .header_wrap .logo .slogan p{ font-size:15px }
 .header_wrap .menu_wrap li a{ padding-top:28px; padding-bottom:28px }
 .header_wrap .menu_navigation .header_banner img{ height:44px }
+
+/* ── Хуудасны толгой: нарийн дэлгэцэнд буцах товч гарчигтайгаа нэг мөрөнд ── */
+@media (max-width:641px){
+    .page_header{ padding:12px 0 }
+    .page_h_grid{
+        grid-template-columns:38px calc(100% - 38px);
+        gap:0;
+        align-items:center;
+    }
+}

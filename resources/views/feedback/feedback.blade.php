@@ -1,4 +1,6 @@
 @extends('layout')
+@section('seo_title', 'Холбоо барих')
+@section('seo_description', 'Цус сэлбэлт судлалын үндэсний төвтэй холбогдох хаяг, утас, санал хүсэлт илгээх маягт.')
 @section('content')
 <div class="page_header">
     <div class="section_container">

@@ -1,5 +1,6 @@
 @extends('layout')
-@section('page_title', 'Донор | Цус сэлбэлт судлалын үндэсний төв')
+@section('seo_title', 'Донор')
+@section('seo_description', 'Донор болох журам, цус өгөх явц, явуулын цус авах цэгийн байршил, холбоо барих мэдээлэл.')
 @section('content')
 <div class="page_header">
     <div class="section_container">

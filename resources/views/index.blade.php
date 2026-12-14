@@ -1,4 +1,7 @@
 @extends('layout')
+@section('seo_title', $hero['title'])
+@section('seo_description', $hero['lede'])
+@section('seo_image', $hero['image'])
 @section('content')
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <section class="home_hero">

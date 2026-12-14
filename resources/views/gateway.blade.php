@@ -3,8 +3,22 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Цус сэлбэлт судлалын үндэсний төв</title>
-    <meta name="description" content="Цус сэлбэлт судлалын үндэсний төвийн нүүр хуудас, донорын мэдээлэл, шилэн данс.">
+    @php use App\Support\Seo; $desc = Seo::siteDescription(); @endphp
+    <title>{{ Seo::SITE }}</title>
+    <meta name="description" content="{{ $desc }}">
+    <link rel="canonical" href="{{ url('/') }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ Seo::SITE }}">
+    <meta property="og:locale" content="mn_MN">
+    <meta property="og:title" content="{{ Seo::SITE }}">
+    <meta property="og:description" content="{{ $desc }}">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:image" content="{{ asset(Seo::siteImage()) }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">{!! Seo::organizationJsonLd() !!}</script>
+
     <link href="{{ asset('images/favicon.png') }}" rel="shortcut icon" type="image/png">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 </head>

@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminSliderController;
 use App\Http\Controllers\Admin\AdminDonorController;
 use App\Http\Controllers\Admin\AdminHomeController;
+use App\Http\Controllers\Admin\AdminSeoController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\AdminThanksgivingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminVideoController;
@@ -67,10 +69,13 @@ Route::get('/feedback', function () {
 
 Route::post('/send-feedback', [FeedbackController::class, 'store'])->name('feedback.send');
 
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
 Route::get('/news/{slug}', [NewsController::class, 'show'])->name('news.detail');
 Route::get('/file/{id}', [PageController::class, 'fileShow'])->name('file.show');
-Route::get('/department/{id}', [PageController::class, 'departmentShow'])
-    ->name('department.show');
+// /department/{id} нь байхгүй departments.show view рүү заадаг тул 500 өгдөг
+// байсан. Алба, тасгийн хуудас цэсний хаягаар (/department-4) ажилладаг,
+// энэ рүү заасан холбоос сайтад байхгүй тул route-ыг хассан.
 
 // Талархлын өдөр (дэлгэрэнгүй хуудас)
 Route::get('/talarkhal', [ThanksgivingController::class, 'show'])->name('thanksgiving.show');
@@ -167,6 +172,8 @@ Route::prefix('admin')
     Route::post('settings/contact', [SiteSettingController::class, 'update'])->name('settings.contact.update');
 
     // Талархлын өдөр
+    Route::get('seo', [AdminSeoController::class, 'index'])->name('seo.index');
+    Route::post('seo', [AdminSeoController::class, 'update'])->name('seo.update');
     Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
     Route::post('home', [AdminHomeController::class, 'update'])->name('home.update');
 

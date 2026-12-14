@@ -1,4 +1,9 @@
 @extends('layout')
+@section('seo_title', $department->name ?? ($menu->title ?? ''))
+@section('seo_description', $department->description ?? '')
+@if(!empty($department->cover_image))
+@section('seo_image', $department->cover_image)
+@endif
 @section('content')
 <div class="page_wrapper">
     <div class="section_container">

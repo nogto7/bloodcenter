@@ -1,2 +1,19 @@
+# Цус сэлбэлт судлалын үндэсний төв — bloodcenter.mn
+
 User-agent: *
-Disallow:
+
+# Админ болон нэвтрэх хэсэг индексжихгүй
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /password
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /confirm-password
+Disallow: /verify-email
+
+# Загварын туршилтын хуудас
+Disallow: /shine
+
+Sitemap: https://bloodcenter.mn/sitemap.xml
