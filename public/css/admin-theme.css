@@ -433,8 +433,8 @@ body.adminpanel{
    хамт өндөр нь зөөгдөнө (52 + 64 = 116), эс бөгөөс доод ирмэгт
    хүрэхгүй үлдэнэ. */
 .adminpanel .file_manager{
-    margin-top:64px;
-    height:calc(100vh - 116px);
+    margin-top:58px;
+    height:calc(100vh - 110px);
 }
 
 /* Жагсаалтын карт: саарал дэвсгэр дээр цагаан нь өөрөө хилээ зааж
