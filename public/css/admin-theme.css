@@ -355,9 +355,14 @@ body.adminpanel{
    .section_container нь 1180px-ээр тогтсон, хажуудаа 90px зайтай
    байсныг ч энд авна — бүх хуудас баганыхаа өргөнийг эзэлнэ. */
 .adminpanel .section_container{
-    width:auto;
-    margin-left:16px;
-    margin-right:16px;
+    /* 1320px-ээр тогтоод голлоно. width нь 16px хажуугийн зайг
+       нарийн дэлгэцэнд баталгаажуулж, auto margin нь өргөн дэлгэцэнд
+       голлуулна — эс бөгөөс 1920px дээр баруун талд 344px хоосон
+       үлдэж, карт зүүн тийш шахагдсан харагдана. */
+    width:calc(100% - 32px);
+    max-width:1320px;
+    margin-left:auto;
+    margin-right:auto;
     padding:24px;
 }
 .adminpanel .section_container > .section_line{
