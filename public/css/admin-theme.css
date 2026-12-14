@@ -425,3 +425,13 @@ body.adminpanel{
 .adminpanel .table_content tbody tr td .table_content{
     border:0;
 }
+
+/* Жагсаалтын хуудсын дэд гарчиг. style.css:5608 нь 22px/18/12 өгдөг;
+   admin-theme.css дараа ачаалагддаг тул ижил жинтэй сонгогчоор дарна. */
+.adminpanel .file_content h2{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--borderGrayColor);
+}
