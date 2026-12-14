@@ -60,7 +60,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Цэсний дараалал /order/</label>
-                        <input type="number" class="form_input" name="sort" value="0"></input>
+                        <input type="number" class="form_input" name="sort" value="{{ old('sort') }}" placeholder="Хоосон бол төгсгөлд">
                     </div>
                     <div class="form_item target_blank_field">
                         <label class="form-checkbox-label">

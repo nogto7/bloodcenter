@@ -9,6 +9,7 @@ use App\Services\ImageService;
 use App\Support\Thanksgiving;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use App\Support\Ordering;
 
 class AdminThanksgivingController extends Controller
 {
@@ -158,7 +159,8 @@ class AdminThanksgivingController extends Controller
         // Файл болон туслах талбарууд DB-д хадгалагдахгүй
         unset($data['image'], $data['remove_image']);
 
-        $data['sort'] = $data['sort'] ?? 0;
+        // Хоосон бол төрлийнхөө жагсаалтын төгсгөлд
+        $data['sort'] = $data['sort'] ?? Ordering::next(ThanksgivingItem::class, 'sort', ['type' => $data['type'] ?? null]);
         $data['is_active'] = $request->boolean('is_active');
 
         return $data;

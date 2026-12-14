@@ -29,14 +29,25 @@
                     <tr>
                         <th>#</th>
                         <th>Гарчиг</th>
+                        <th style="width: 130px">Дараалал</th>
                         <th>Үйлдэл</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($groups as $key => $item)
-                        <tr>
+                        <tr class="group_row">
                             <td style="width: 40px">{{ $key + 1 }}</td>
-                            <td>{{ $item->title }}</td>
+                            <td class="group_title">{{ $item->title }}</td>
+                            <td style="width: 130px">
+                                {{-- Бүлэг цэс бүрийнхээ дотор дугаарлагддаг
+                                     тул энэ жагсаалтын ирмэг нь хүрээнийх биш --}}
+                                @include('admin.partials.order_move', [
+                                    'type' => 'group',
+                                    'id' => $item->id,
+                                    'first' => false,
+                                    'last' => false,
+                                ])
+                            </td>
                             <td style="width: 192px">
                                 <div class="dfc">
                                     <button type="button" class="f_f_button f_edit edit-group-btn" data-id="{{ $item->id }}"><span></span></button>
@@ -50,7 +61,7 @@
                         </tr>
                         @if($item->items->isNotEmpty())
                         <tr>
-                            <td colspan="3">
+                            <td colspan="4" class="group_items_cell">
                                 <ul class="shilen_file">
                                     @foreach($item->items as $i)
                                     <li>
@@ -81,7 +92,7 @@
                         </tr>
                         @else
                         <tr>
-                            <td colspan="3"><span>Энэ бүлэгт мэдээлэл оруулаагүй байна</span></td>
+                            <td colspan="4" class="group_items_cell"><span>Энэ бүлэгт мэдээлэл оруулаагүй байна</span></td>
                         </tr>
                         @endif
                     @endforeach
@@ -120,7 +131,7 @@
                         </div>
                         <div class="form_item">
                             <label class="form_label">Дараалал /order/</label>
-                            <input type="number" class="form_input" name="sort" value="0"></input>
+                            <input type="number" class="form_input" name="sort" value="{{ old('sort') }}" placeholder="Хоосон бол төгсгөлд">
                         </div>
                     </div>
                 </div>
@@ -165,7 +176,7 @@
                         </div>
                         <div class="form_item">
                             <label class="form_label">Дараалал /order/</label>
-                            <input type="number" class="form_input" name="sort" value="0"></input>
+                            <input type="number" class="form_input" name="sort" value="{{ old('sort') }}" placeholder="Хоосон бол төгсгөлд">
                         </div>
                     </div>
                 </div>
@@ -405,15 +416,20 @@
                 return;
             }
 
-            hits.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE).forEach(f => {
+            // Дугаар хуудас бүрт 1-ээс эхлэхгүй, жагсаалтын дундуур үргэлжилнэ
+            const offset = (st.page - 1) * PAGE_SIZE;
+
+            hits.slice(offset, st.page * PAGE_SIZE).forEach((f, i) => {
                 const div = document.createElement('div');
                 div.className = 'file_item' + (String(f.id) === chosenId ? ' active' : '');
+
+                const no = `<span class="fi_no">${offset + i + 1}</span>`;
 
                 // mime_type хоосон байж болно — өмнө нь энд бүх сонгогч унадаг байв
                 const isImage = String(f.mime_type || '').startsWith('image');
                 div.innerHTML = isImage
-                    ? `<img src="/storage/${esc(f.path)}" style="max-width:100px;" alt=""><p>${esc(f.title)}</p>`
-                    : `<p>📄 ${esc(f.title)}</p>`;
+                    ? `<img src="/storage/${esc(f.path)}" style="max-width:100px;" alt=""><p>${no}${esc(f.title)}</p>`
+                    : `<p>${no}📄 ${esc(f.title)}</p>`;
 
                 div.onclick = () => selectFile(f, div, type);
                 grid.appendChild(div);

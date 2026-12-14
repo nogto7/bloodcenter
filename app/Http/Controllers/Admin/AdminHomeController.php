@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use App\Models\Slider;
 use App\Support\Home;
+use App\Support\Ordering;
 use Illuminate\Http\Request;
 
 class AdminHomeController extends Controller
@@ -22,6 +23,7 @@ class AdminHomeController extends Controller
             'hero' => Home::hero(),
             'slide' => Home::slide(),
             // Слайдер нь нүүрний нээлтийн хэсэг тул энд удирдана
+            'nextSort' => Ordering::next(Slider::class, 'sort'),
             'sliderList' => Slider::orderBy('sort')->orderBy('id')->get(),
         ]);
     }

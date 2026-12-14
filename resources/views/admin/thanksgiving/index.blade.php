@@ -171,7 +171,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Дараалал</label>
-                        <input type="number" name="sort" class="form_input" value="{{ old('sort', 0) }}" min="0">
+                        <input type="number" name="sort" class="form_input" value="{{ old('sort') }}" min="0" placeholder="Хоосон бол төгсгөлд">
                     </div>
                 </div>
                 <div class="form_item">
@@ -224,7 +224,7 @@
                         <th>Гарчиг</th>
                         <th>Дэд гарчиг</th>
                         <th>Байгууллага</th>
-                        <th style="width: 80px">Дараалал</th>
+                        <th style="width: 130px">Дараалал</th>
                         <th style="width: 100px">Төлөв</th>
                         <th style="width: 180px">Үйлдэл</th>
                     </tr>
@@ -241,7 +241,14 @@
                         <td>{{ $item->title }}</td>
                         <td>{{ $item->subtitle }}</td>
                         <td>{{ $item->organization }}</td>
-                        <td>{{ $item->sort }}</td>
+                        <td style="width: 130px">
+                            @include('admin.partials.order_move', [
+                                'type' => 'thanksgiving',
+                                'id' => $item->id,
+                                'first' => $key === 0,
+                                'last' => $key === count($items[$typeKey]) - 1,
+                            ])
+                        </td>
                         <td>
                             @if($item->is_active)
                                 <span class="status status_success">Идэвхтэй</span>

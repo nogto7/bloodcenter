@@ -62,7 +62,14 @@
                             </td>
                             <td>{{ $item->title ?: '—' }}</td>
                             <td>{{ $item->url ?: '—' }}</td>
-                            <td style="width: 90px">{{ $item->sort }}</td>
+                            <td style="width: 130px">
+                                @include('admin.partials.order_move', [
+                                    'type' => 'slider',
+                                    'id' => $item->id,
+                                    'first' => $key === 0,
+                                    'last' => $key === count($sliderList) - 1,
+                                ])
+                            </td>
                             <td style="width: 110px">
                                 @if($item->active)
                                 <span class="status status_success">Идэвхтэй</span>
@@ -125,7 +132,8 @@
                         </div>
                         <div class="form_item">
                             <label class="form_label">Дараалал</label>
-                            <input type="number" name="sort" class="form_input" placeholder="Дугаарлалт">
+                            <input type="number" name="sort" class="form_input"
+                                value="{{ old('sort', $nextSort) }}" placeholder="Дугаарлалт">
                         </div>
                     </div>
                     <div class="form_item">

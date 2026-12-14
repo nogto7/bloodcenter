@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\FolderController;
 use App\Http\Controllers\Admin\GroupController;
 use App\Http\Controllers\Admin\GroupItemController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DonorController;
@@ -147,6 +148,10 @@ Route::prefix('admin')
     Route::get('folders-search', [FolderController::class, 'search'])->name('folders.search');
     Route::delete('folders/{folder}', [FolderController::class, 'destroy'])->name('folders.destroy');
     
+    // Жагсаалтын дараалал — бүх админы хуудсанд нэг зам
+    Route::patch('order/{type}/{id}/{direction}', [OrderController::class, 'move'])
+        ->name('order.move');
+
     // GET admin/files-г доорх FolderController@allFiles (JSON жагсаалт) эзэмшдэг.
     // Resource-д index/create/show үлдээвэл нэр нь дарагдаж, байхгүй
     // маршрут руу чиглүүлэх алдаа дахин үүснэ.

@@ -31,12 +31,13 @@
                         <th>Нэр</th>
                         <th>Цэсний линк /Route/</th>
                         <th>Төрөл</th>
+                        <th style="width: 130px">Дараалал</th>
                         <th>Үйлдэл</th>
                     </tr>
                 </thead>
                 <tbody>
                 @foreach($menus as $index => $menu)
-                    @include('admin.menus._row', ['menu' => $menu, 'index' => $index, 'depth' => 0])
+                    @include('admin.menus._row', ['menu' => $menu, 'index' => $index, 'depth' => 0, 'count' => count($menus)])
                 @endforeach
                 </tbody>
             </table>
@@ -104,7 +105,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Цэсний дараалал /order/</label>
-                        <input type="number" class="form_input" name="sort" value="0"></input>
+                        <input type="number" class="form_input" name="sort" value="{{ old('sort') }}" placeholder="Хоосон бол төгсгөлд">
                     </div>
                     <div class="form_item target_blank_field">
                         <label class="form-checkbox-label">

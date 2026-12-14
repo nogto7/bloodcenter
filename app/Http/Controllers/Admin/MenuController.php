@@ -7,6 +7,7 @@ use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use App\Support\Ordering;
 
 class MenuController extends Controller
 {
@@ -57,6 +58,9 @@ class MenuController extends Controller
 
         $data['user_id'] = Auth::id();
         $data['target_blank'] = $request->boolean('target_blank');
+
+        // Дараалал хоосон бол эцэг цэсийнхээ төгсгөлд тавина
+        $data['sort'] = $data['sort'] ?? Ordering::next(Menu::class, 'sort', ['parent_id' => $data['parent_id'] ?? null]);
 
         $menus = Menu::create($data);
 

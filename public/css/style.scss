@@ -3393,10 +3393,49 @@ section{
     position: sticky;
     bottom: 0;
 }
+/* Дараалал өөрчлөх товч — хүснэгтийн мөрөнд багтаана */
+.order_move{
+    display: inline-flex;
+    align-items: center;
+    gap: $s_5;
+}
+.order_move form{
+    display: inline-block;
+}
+.order_move button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background-color: $wh;
+    border: 1px solid var(--borderColor);
+    color: var(--textColor);
+    cursor: pointer;
+}
+.order_move button:hover:not(:disabled){
+    border-color: var(--primaryColor);
+    color: var(--primaryColor);
+}
+/* Ирмэг дээрх мөрөнд тэр зүгийн товч хэрэггүй */
+.order_move button:disabled{
+    opacity: .35;
+    cursor: default;
+}
+
 /* Мөрийн дугаарын багана — нарийн, бүдэг, цифр нь жигд өргөнтэй */
 .file_manager .table_content .fl_no{
     width: 52px;
     text-align: center;
+    color: var(--grayText);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Сонгогч дахь мөрийн дугаар — бүдэг, цифр нь жигд өргөнтэй */
+.file_item .fi_no{
+    display: inline-block;
+    min-width: 28px;
     color: var(--grayText);
     font-variant-numeric: tabular-nums;
 }
@@ -3495,10 +3534,23 @@ iframe{
         margin: 0;
     }
 }
+/* Бүлгийн мөр: доорх зүйлсээсээ ялгарч, шатлал уншигдана */
+.adminpanel .group_row > td{
+    background-color: var(--backgroundColor);
+}
+.adminpanel .group_row .group_title{
+    font-weight: 600;
+}
+/* Бүлгийн зүйлс эцэгнийхээ доор шигтгэгдэнэ */
+.adminpanel .group_items_cell{
+    padding-left: 40px;
+}
+
 .shilen_file{
     li{
         display: $g !important;
-        grid-template-columns: 37% 43% 1fr 90px;
+        grid-template-columns: 1fr 1fr 110px 90px;
+        align-items: center;
         gap: $s1;
         flex-direction: row !important;
         padding: 4px 8px;

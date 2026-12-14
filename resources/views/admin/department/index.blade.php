@@ -27,6 +27,7 @@
                 <thead>
                     <tr>
                         <th>#</th>
+                        <th style="width: 130px">Дараалал</th>
                         <th>Зураг</th>
                         <th>Гарчиг</th>
                         <th>Агуулга</th>
@@ -39,6 +40,16 @@
                     @forelse ($departmentList as $key => $item)
                     <tr>
                         <td style="width: 40px">{{ $departmentList->firstItem() + $key }}</td>
+                        <td style="width: 130px">
+                            {{-- Жагсаалт хуудаслагдсан бөгөөд цэс бүрээр тусдаа
+                                 дугаарлагддаг тул ирмэгийг урьдчилж мэдэхгүй --}}
+                            @include('admin.partials.order_move', [
+                                'type' => 'department',
+                                'id' => $item->id,
+                                'first' => false,
+                                'last' => false,
+                            ])
+                        </td>
                         <td>
                             @if($item->cover_image)
                             <div class="img_block"><img src="/{{ $item->cover_image }}" alt=""></div>
@@ -77,7 +88,7 @@
                     {{-- Ажилчдын нэрийг position-аар бүлэглэж жагсаах --}}
                     @if($item->employees->isNotEmpty())
                     <tr>
-                        <td colspan="7">
+                        <td colspan="8">
                             @foreach($item->employees->groupBy(function ($e) { return $e->position ?: 'Бусад'; }) as $position => $employees)
                                 <div class="emp_position_group">
                                     <h4 class="emp_position_title">{{ $position }} <small>({{ $employees->count() }})</small></h4>
@@ -117,12 +128,12 @@
                     </tr>
                     @else
                     <tr>
-                        <td colspan="7"><span>Ажилчин байхгүй</span></td>
+                        <td colspan="8"><span>Ажилчин байхгүй</span></td>
                     </tr>
                     @endif
                     @empty
                     <tr>
-                        <td colspan="7">Алба олдсонгүй</td>
+                        <td colspan="8">Алба олдсонгүй</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -226,7 +237,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Дараалал</label>
-                        <input type="number" name="order" class="form_input" placeholder="Бага тоо нь түрүүнд харагдана" value="0">
+                        <input type="number" name="order" class="form_input" value="{{ old('order') }}" placeholder="Хоосон бол төгсгөлд">
                     </div>
                     <div class="form_item">
                         <label class="form_label">Зураг</label>

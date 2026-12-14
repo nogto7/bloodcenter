@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
+use App\Support\Ordering;
 
 class DepartmentController extends Controller
 {
@@ -136,6 +137,9 @@ class DepartmentController extends Controller
             'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
             'order' => 'nullable|integer',
         ]);
+
+        // Хоосон бол харьяа цэсийнхээ жагсаалтын төгсгөлд
+        $data['order'] = $data['order'] ?? Ordering::next(Department::class, 'order', ['menu_id' => $data['menu_id'] ?? null]);
 
         if ($request->hasFile('cover_image')) {
             $file = $request->file('cover_image');
