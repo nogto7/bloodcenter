@@ -94,7 +94,11 @@ class Transparency
         if ($item->type === 'link') {
             $url = trim((string) $item->link);
         } elseif (in_array($item->type, ['file', 'image'], true) && $item->file_id) {
-            // Файл устсан байж болно — гарчиг нь мөрөндөө үлдсэн байдаг
+            // Файлын бүртгэл устсан бол холбоос 404 өгнө — мөрийг огт харуулахгүй
+            if (! $item->file) {
+                return null;
+            }
+
             $url = route('file.show', $item->file_id);
             $kind = 'file';
 

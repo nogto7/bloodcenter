@@ -141,7 +141,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Баталсан огноо</label>
-                        <input type="text" name="date" class="form_input" placeholder="Баталсан огноо">
+                        <input type="date" name="date" class="form_input">
                     </div>
                     <div class="form_item">
                         <label class="form_label">Дугаар</label>
@@ -167,7 +167,8 @@
                         </select>
                     </div>
                     <div class="form_item">
-                        <input type="file" class="form_input" name="file" required>
+                        <input type="file" class="form_input" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.gif" required>
+                        <small class="form_hint">PDF, Word, Excel, PowerPoint, зураг. Хэт том файл серверийн хязгаараас хэтэрч болно.</small>
                     </div>
                 </div>
                 <div class="modal_footer">
@@ -200,7 +201,7 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Баталсан огноо</label>
-                        <input type="text" name="date" id="edit_file_date" class="form_input" placeholder="Баталсан огноо">
+                        <input type="date" name="date" id="edit_file_date" class="form_input">
                     </div>
                     <div class="form_item">
                         <label class="form_label">Дугаар</label>
@@ -227,7 +228,8 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Файл солих (заавал биш)</label>
-                        <input type="file" class="form_input" name="file">
+                        <input type="file" class="form_input" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.gif">
+                        <small class="form_hint">PDF, Word, Excel, PowerPoint, зураг. Хэт том файл серверийн хязгаараас хэтэрч болно.</small>
                     </div>
                 </div>
                 <div class="modal_footer">

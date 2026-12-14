@@ -9,7 +9,10 @@ async function handleAjaxResponse(res) {
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch (e) {}
     if (res.ok) return data;
-    const msg = (data && (data.message || (data.errors && Object.values(data.errors).flat().join('\n'))))
+    // Талбарын тодорхой алдаа эхэнд. Өмнө нь Laravel-ийн ерөнхий
+    // "The given data was invalid" мэдэгдэл түрүүлж, яг юу буруу
+    // болсныг хэрэглэгч олж харахгүй байв.
+    const msg = (data && ((data.errors && Object.values(data.errors).flat().join('\n')) || data.message))
         || ('Алдаа гарлаа (HTTP ' + res.status + ')');
     const err = new Error(msg);
     err.status = res.status;

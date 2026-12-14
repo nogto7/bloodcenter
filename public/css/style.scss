@@ -165,6 +165,22 @@ $pa: absolute;
 }
 
 $primaryFont: 'Inter';
+/* Огнооны талбарын календарь тэмдэг хөтчөөс системийн өргөлтийн
+   өнгөөр (macOS дээр ихэвчлэн хөх) ирдэг. Маягтын бичвэртэйгээ нэг
+   өнгөтэй байхад нүдэнд тайван, нэгдмэл харагдана. */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"]{
+    accent-color: var(--textColor);
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator{
+    cursor: pointer;
+}
+
 .form_input,
 .form_select,
 .form_textarea{
@@ -1819,7 +1835,6 @@ section{
             background: linear-gradient(125deg, #e2ebf6, #f0f7ff);
             box-shadow: 0 0 0 1px #dae2ee;
             transition: background .15s linear;
-            border-radius: $s1;
             cursor: pointer;
             &::after{
                 content: '';
@@ -1835,7 +1850,7 @@ section{
                 z-index: 0;
             }
             & ~ .guide_item{
-                margin-top: $s1_4;
+                margin-top: 20px;
             }
             .guide_icon{
                 position: $pr;

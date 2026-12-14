@@ -14,10 +14,10 @@
                         <input type="text" name="title" class="form_input" placeholder="Файлын нэр" required>
                     </div>
                     <div class="form_item">
-                        <input type="text" name="date" class="form_input" placeholder="Баталсан огноо" required>
+                        <input type="date" name="date" class="form_input">
                     </div>
                     <div class="form_item">
-                        <input type="text" name="number" class="form_input" placeholder="Дугаар" required>
+                        <input type="text" name="number" class="form_input" placeholder="Дугаар">
                     </div>
                     <div class="form_item">
                         <select name="folder_id" class="form_select">
@@ -37,7 +37,8 @@
                         </select>
                     </div>
                     <div class="form_item">
-                    <input type="file" class="form_input" name="file" required>
+                    <input type="file" class="form_input" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.gif" required>
+                    <small class="form_hint">PDF, Word, Excel, PowerPoint, зураг. Хэт том файл серверийн хязгаараас хэтэрч болно.</small>
                     </div>
                 </div>
                 <button type="submit" class="__btn btn_primary">Upload</button>

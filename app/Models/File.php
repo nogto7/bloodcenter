@@ -14,8 +14,11 @@ class File extends Model
     protected static function booted()
     {
         static::deleting(function ($file) {
-            if ($file->path && Storage::exists($file->path)) {
-                Storage::delete($file->path);
+            // Файлууд "public" дискэнд хадгалагддаг. Өмнө нь анхдагч
+            // ("local") дискээс хайдаг байсан тул энэ дэгээ хэзээ ч
+            // ажилладаггүй, устгасан файлын биет хуулбар үлддэг байв.
+            if ($file->path && Storage::disk('public')->exists($file->path)) {
+                Storage::disk('public')->delete($file->path);
             }
         });
     }
