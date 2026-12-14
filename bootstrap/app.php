@@ -22,6 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
         ]);
 
+        // Аюулгүй байдлын толгойг бүх хариуд нэмнэ
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
         // 🔐 Role & Permission aliases
         $middleware->alias([
             // 'role' => RoleMiddleware::class,

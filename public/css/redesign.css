@@ -50,6 +50,7 @@ h1.title{
     border-bottom:1px solid var(--rd-line);
     padding:34px 0;
 }
+.page_header h1,
 .page_header h2{
     color:var(--rd-ink);
     font-size:32px;
@@ -594,6 +595,7 @@ select{ border-radius:0 }
 /* ── Хуудасны толгой: нарийн дэлгэцэнд буцах товч гарчигтайгаа нэг мөрөнд ── */
 @media (max-width:641px){
     .page_header{ padding:12px 0 }
+    .page_header h1{ font-size:24px }
     .page_h_grid{
         grid-template-columns:38px calc(100% - 38px);
         gap:0;
