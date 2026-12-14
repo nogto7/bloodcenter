@@ -3,7 +3,7 @@
 <div class="admin_root folder_header">
     <div class="n_breadcrumb dfc">
         <ul>
-            <li><a href=""><span class="bread_home"></span>Эхлэл</a></li>
+            <li><a href="{{ route('admin.menus.index') }}"><span class="bread_home"></span>Эхлэл</a></li>
             <li><p>Санал хүсэлтийн жагсаалт</p></li>
         </ul>
     </div>

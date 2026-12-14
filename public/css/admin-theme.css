@@ -21,6 +21,12 @@
     --ad-info-bg:#eff6ff;   /* шошгоны дэвсгэр */
     --ad-info-ink:#155dfc;
     --ad-radius:8px;
+
+    /* Бараан хажуугийн цэс */
+    --ad-nav:#18181b;
+    --ad-nav-ink:#a1a1aa;
+    --ad-nav-ink-on:#fafafa;
+    --ad-nav-hover:#27272a;
 }
 
 /* ── Суурь ── */
@@ -46,29 +52,48 @@ body.adminpanel{
 }
 .adminpanel .admin_hr a:hover{ color:var(--ad-ink) }
 
-/* ── Хажуугийн цэс ── */
-.adminpanel .admin_sidebar,
-.adminpanel .ad_sidebar{
-    background:var(--ad-surface);
-    border-right:1px solid var(--ad-line);
+/* ── Хажуугийн цэс: бараан ── */
+.adminpanel .admin_sidebar{
+    background:var(--ad-nav);
+    border-right:0;
 }
-.adminpanel .ad_sidebar li a{
+.adminpanel .admin_sidebar .ad_sidebar{
+    background-color:var(--ad-nav);
+    border-right:0;
+    padding:12px 10px;
+}
+.adminpanel .admin_sidebar .ad_sidebar ul li a{
     display:flex;
     align-items:center;
-    gap:10px;
-    margin:1px 8px;
-    padding:8px 10px;
+    margin-bottom:2px;
+    padding:9px 12px;
     border-radius:var(--ad-radius);
-    color:var(--ad-ink);
+    color:var(--ad-nav-ink);
     font-size:14px;
     font-weight:400;
 }
-.adminpanel .ad_sidebar li a:hover{ background-color:var(--ad-hover) }
-.adminpanel .ad_sidebar li a.active,
-.adminpanel .ad_sidebar li a.actives{
-    background-color:var(--ad-hover);
-    color:var(--ad-ink);
+.adminpanel .admin_sidebar .ad_sidebar ul li a:hover{
+    background-color:var(--ad-nav-hover);
+    color:var(--ad-nav-ink-on);
+}
+.adminpanel .admin_sidebar .ad_sidebar ul li a.active,
+.adminpanel .admin_sidebar .ad_sidebar ul li a.actives{
+    background-color:var(--ad-nav-hover);
+    color:var(--ad-nav-ink-on);
     font-weight:500;
+}
+
+/* Цэсний icon нь 32x16 спрайт: зүүн хагас бараан, баруун хагас цагаан.
+   Бараан дэвсгэрт бүгдийг цагаан хагас руу нь шилжүүлнэ. */
+.adminpanel .admin_sidebar .ad_sidebar ul li a.icon_sidebar span{
+    background-position:center right;
+    opacity:.75;
+    margin-right:12px;
+}
+.adminpanel .admin_sidebar .ad_sidebar ul li a:hover.icon_sidebar span,
+.adminpanel .admin_sidebar .ad_sidebar ul li a.active.icon_sidebar span,
+.adminpanel .admin_sidebar .ad_sidebar ul li a.actives.icon_sidebar span{
+    opacity:1;
 }
 
 /* ── Агуулгын карт ── */
@@ -236,3 +261,40 @@ body.adminpanel{
 .adminpanel .file_preview{ background:var(--ad-surface) }
 .adminpanel .file_list{ border-right:1px solid var(--ad-line) }
 .adminpanel .file_manager .table_content thead th{ background:var(--ad-surface) }
+
+
+/* ============================================================
+   Зай — лавлагаа самбар шиг уужим
+   ============================================================ */
+
+/* Агуулгын карт дотроо илүү амьсгалтай */
+.adminpanel .section_container,
+.adminpanel .table_wrap{
+    padding:24px;
+}
+
+/* Хүснэгтийн нүд өндөр, хажуу тийшээ уужим */
+.adminpanel .table_content thead tr th{ padding:14px 20px }
+.adminpanel .table_content tbody tr td{ padding:16px 20px }
+
+/* Маягтын талбар хоорондын зай */
+.adminpanel .form_item{ margin-bottom:18px }
+.adminpanel .form_input,
+.adminpanel .form_select,
+.adminpanel select{ height:42px; padding:0 14px }
+.adminpanel .form_textarea,
+.adminpanel textarea{ padding:12px 14px }
+.adminpanel .form_label{ margin-bottom:8px }
+
+/* Гарчиг ба доорх агуулгын хооронд */
+.adminpanel .title{ margin-bottom:18px }
+
+/* Цонхны дотоод зай */
+.adminpanel .core_modal .modal_header{ padding:20px 24px }
+.adminpanel .core_modal form,
+.adminpanel .core_modal .modal_body{ padding:24px }
+
+/* Файлын удирдлагад уужим зай хуудсыг халиулахгүй:
+   тэнд өндөр нь 100vh-ээс тооцогддог */
+.adminpanel .file_manager .table_content thead tr th{ padding:12px 16px }
+.adminpanel .file_manager .table_content tbody tr td{ padding:12px 16px }

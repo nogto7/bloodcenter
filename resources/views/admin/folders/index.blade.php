@@ -5,7 +5,7 @@
     <div class="dcsb">
         <div class="n_breadcrumb dfc">
             <ul>
-                <li><a href=""><span class="bread_home"></span>Эхлэл</a></li>
+                <li><a href="{{ route('admin.menus.index') }}"><span class="bread_home"></span>Эхлэл</a></li>
                 <li><p>Файлын тохиргоо</p></li>
             </ul>
             <div id="active-folder-breadcrumb" class="selected_folder"><p></p></div>

@@ -4,7 +4,7 @@
     <div class="dcsb">
         <div class="n_breadcrumb dfc">
             <ul>
-                <li><a href="/admin/menus"><span class="bread_home"></span>Эхлэл</a></li>
+                <li><a href="{{ route('admin.menus.index') }}"><span class="bread_home"></span>Эхлэл</a></li>
                 <li><p>Нүүр хуудас</p></li>
             </ul>
         </div>
