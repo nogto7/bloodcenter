@@ -3286,6 +3286,102 @@ section{
 .file_list{
     border-right: 1px solid var(--borderColor);
 }
+
+/* Файлын удирдлага — Finder маяг: хуудас өөрөө гүйхгүй, самбар бүр
+   дотроо гүйнэ. Дээд мөр (52px) + хэрэгслийн мөр (53px) = 105px. */
+.file_manager{
+    height: calc(100vh - 105px);
+    overflow: hidden;
+}
+.file_manager .admin_page_grid{
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+.file_manager .admin_page_sideber{
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.file_manager .admin_page_content{
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+.file_manager .file_list,
+.file_manager .file_preview{
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+/* Хүснэгтийн толгой гүйлгэх үед байрандаа үлдэнэ */
+.file_manager .table_content thead th{
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: $wh;
+}
+
+/* Хүснэгтэд overflow:hidden байхад sticky толгой ажиллахгүй болдог */
+.file_manager .table_content{
+    overflow: visible;
+}
+
+/* Хуудаслалтын мөр — жагсаалтын доод талд байрандаа үлдэнэ */
+.file_manager .file_list{
+    display: flex;
+    flex-direction: column;
+}
+.file_manager .file_pager{
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $s1;
+    flex-wrap: wrap;
+    padding: $s1 $s1_4;
+    background-color: $wh;
+    border-top: 1px solid var(--borderColor);
+    font-size: $s1_4;
+    color: var(--grayText);
+}
+.file_manager .file_pager .fp_pages{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.file_manager .file_pager button{
+    min-width: 30px;
+    padding: 4px 8px;
+    background-color: $wh;
+    border: 1px solid var(--borderColor);
+    color: var(--textColor);
+    font-size: $s1_4;
+    line-height: 1.5;
+    cursor: pointer;
+}
+.file_manager .file_pager button:hover:not(:disabled){
+    border-color: var(--primaryColor);
+    color: var(--primaryColor);
+}
+.file_manager .file_pager button[aria-current="page"]{
+    background-color: var(--primaryColor);
+    border-color: var(--primaryColor);
+    color: $wh;
+}
+.file_manager .file_pager button:disabled{
+    opacity: .45;
+    cursor: default;
+}
+.file_manager .file_pager .fp_gap{
+    padding: 0 2px;
+}
+
+
 .file_row{
     cursor: default;
     &.active, &.active:hover{

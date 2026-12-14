@@ -248,97 +248,127 @@
     const clearBtn = document.getElementById('fileSearchClear');
     if (!input) return;
 
-    const fileList = document.querySelector('.file_list');
     const filePreview = document.getElementById('filePreview');
     const breadcrumbItem = document.getElementById('active-folder-breadcrumb');
-    let timer = null;
-    let lastQuery = '';
 
-    function renderResults(files, q) {
-        if (!files.length) {
-            fileList.innerHTML = `<p class="not_file">"${q}" гэсэн утгаар файл олдсонгүй</p>`;
-            return;
-        }
-        let html = `<table class="table_content">
-            <thead><tr>
-                <th>Нэр</th>
-                <th>Хавтас</th>
-                <th>Төрөл</th>
-                <th>Хэмжээ</th>
-            </tr></thead><tbody>`;
-        files.forEach(file => {
-            const folderName = (file.folder && file.folder.name) ? file.folder.name : '-';
-            html += `<tr class="file_row"
-                onclick="previewFile(${file.id})"
-                data-file='${JSON.stringify(file).replace(/'/g, "&#39;")}'
-                draggable="true"
-                ondragstart="dragFile(event, ${file.id})">
-                <td><span class="file_type"></span>${file.title}</td>
-                <td>${folderName}</td>
-                <td>${file.mime_type ?? '-'}</td>
-                <td>${file.size ? (file.size / 1024).toFixed(2)+' KB' : '-'}</td>
-            </tr>`;
+    let timer = null;
+    let lastQuery = null;
+    let controller = null;
+
+    // Хайлт бүрийн хариуг санана. Хариу нь бүрэн (complete) байсан бол
+    // түүнээс илүү нарийн хайлтыг сервер рүү огт хандалгүй шүүж болно —
+    // үргэлжлүүлэн бичихэд үр дүн шууд нарийсна.
+    const cache = new Map();
+
+    const norm = q => q.trim().toLowerCase();
+
+    function matches(file, q) {
+        return String(file.title || '').toLowerCase().includes(q)
+            || String(file.number || '').toLowerCase().includes(q);
+    }
+
+    /** Энэ хайлтыг хамрах хамгийн тохиромжтой бүрэн багцыг кэшээс олно */
+    function fromCache(q) {
+        const hit = cache.get(q);
+        if (hit) return hit.files;
+
+        let best = null;
+        cache.forEach((val, key) => {
+            if (val.complete && q.startsWith(key) && (!best || key.length > best.key.length)) {
+                best = { key, files: val.files };
+            }
         });
-        html += '</tbody></table>';
-        fileList.innerHTML = html;
+        return best ? best.files.filter(f => matches(f, q)) : null;
+    }
+
+    function showResults(files, q) {
+        FileTable.show(files, {
+            showFolder: true,
+            emptyMessage: '"' + q + '" гэсэн утгаар файл олдсонгүй',
+        });
+    }
+
+    function enterSearchMode(q) {
+        clearBtn.style.display = '';
+        document.querySelectorAll('.folder_item.active').forEach(e => e.classList.remove('active'));
+        localStorage.removeItem('activeFolder');
+        if (breadcrumbItem) {
+            breadcrumbItem.style.display = 'list-item';
+            const p = breadcrumbItem.querySelector('p');
+            if (p) p.textContent = '🔍 "' + q + '" хайлт';
+        }
+    }
+
+    function reset() {
+        clearBtn.style.display = 'none';
+        FileTable.message('Хавтас сонгоно уу эсвэл хайна уу');
+        filePreview.innerHTML = '<p class="empty">Файл сонгоно уу</p>';
+        document.querySelectorAll('.folder_item.active').forEach(e => e.classList.remove('active'));
+        if (breadcrumbItem) {
+            breadcrumbItem.style.display = 'none';
+            const p = breadcrumbItem.querySelector('p');
+            if (p) p.textContent = '';
+        }
     }
 
     function runSearch(q) {
         if (q === lastQuery) return;
         lastQuery = q;
 
-        if (q === '') {
-            clearBtn.style.display = 'none';
-            fileList.innerHTML = '<p class="not_file">Хавтас сонгоно уу эсвэл хайна уу</p>';
-            filePreview.innerHTML = '<p class="empty">Файл сонгоно уу</p>';
-            document.querySelectorAll('.folder_item.active').forEach(e => e.classList.remove('active'));
-            if (breadcrumbItem) {
-                breadcrumbItem.style.display = 'none';
-                const p = breadcrumbItem.querySelector('p');
-                if (p) p.textContent = '';
-            }
-            return;
-        }
+        if (q === '') { reset(); return; }
 
-        clearBtn.style.display = '';
-        fileList.innerHTML = '<p class="not_file">Хайж байна...</p>';
-        if (breadcrumbItem) {
-            breadcrumbItem.style.display = 'list-item';
-            const p = breadcrumbItem.querySelector('p');
-            if (p) p.textContent = '🔍 "' + q + '" хайлт';
-        }
-        document.querySelectorAll('.folder_item.active').forEach(e => e.classList.remove('active'));
-        localStorage.removeItem('activeFolder');
+        enterSearchMode(q);
+        FileTable.message('Хайж байна...');
+
+        // Өмнөх хүсэлт хэрэггүй болсон — хариуг нь хүлээхгүй
+        if (controller) controller.abort();
+        controller = new AbortController();
 
         fetch('/admin/folders-search?q=' + encodeURIComponent(q), {
-            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+            signal: controller.signal
         })
         .then(handleAjaxResponse)
         .then(data => {
-            if (input.value.trim() !== q) return; // user-н шинэ хайлт давсан
-            renderResults(data.files || [], q);
+            const files = data.files || [];
+            cache.set(q, { files: files, complete: data.complete !== false });
+            if (norm(input.value) !== q) return;
+            showResults(files, q);
         })
         .catch(err => {
+            if (err.name === 'AbortError') return;
             console.error('File search error:', err);
-            fileList.innerHTML = '<p class="not_file">Хайлтын алдаа: ' + (err.message || 'Алдаа') + '</p>';
+            FileTable.message('Хайлтын алдаа: ' + (err.message || 'Алдаа'));
         });
     }
 
     input.addEventListener('input', function () {
+        const q = norm(this.value);
         clearTimeout(timer);
-        timer = setTimeout(() => runSearch(this.value.trim()), 250);
+
+        // Кэшээс хариулж чадвал хүлээлгүй шууд үзүүлнэ
+        const cached = q === '' ? null : fromCache(q);
+        if (cached) {
+            lastQuery = q;
+            enterSearchMode(q);
+            showResults(cached, q);
+            return;
+        }
+
+        timer = setTimeout(() => runSearch(q), 150);
     });
 
     input.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
             e.preventDefault();
             clearTimeout(timer);
-            runSearch(this.value.trim());
+            runSearch(norm(this.value));
         }
     });
 
     clearBtn.addEventListener('click', function () {
         input.value = '';
+        clearTimeout(timer);
         runSearch('');
         input.focus();
     });

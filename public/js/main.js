@@ -255,6 +255,124 @@ function undoMove(){
     });
 }
 
+/* ──────────────────────────────────────────────────────────────
+   Файлын жагсаалт: нэг зурагч, хуудаслалттай.
+   Хавтас нээхэд ч, хайхад ч энэ ажиллана — хоёр тусдаа хуулбар
+   байсныг нэгтгэв.
+   ────────────────────────────────────────────────────────────── */
+window.FileTable = (function () {
+    const PAGE_SIZE = 50;
+    let rows = [], page = 1, conf = {};
+
+    function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, c => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+    }
+
+    function sizeText(bytes) {
+        if (!bytes) return '-';
+        const kb = bytes / 1024;
+        return kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb.toFixed(2) + ' KB';
+    }
+
+    function rowHtml(file) {
+        // data-file-д ганц хашилт орвол атрибут тасардаг тул бүгдийг мултална
+        const payload = esc(JSON.stringify(file));
+        const folderCell = conf.showFolder
+            ? `<td>${esc(file.folder && file.folder.name ? file.folder.name : '-')}</td>`
+            : '';
+
+        return `<tr class="file_row"
+            onclick="previewFile(${Number(file.id)})"
+            data-file="${payload}"
+            draggable="true"
+            ondragstart="dragFile(event, ${Number(file.id)})">
+            <td><span class="file_type"></span>${esc(file.title)}</td>
+            ${folderCell}
+            <td>${esc(file.mime_type ?? '-')}</td>
+            <td>${sizeText(file.size)}</td>
+        </tr>`;
+    }
+
+    /** 1 … 4 5 [6] 7 8 … 20 хэлбэрээр хуудасны дугаарууд */
+    function pageNumbers(current, total) {
+        if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+        const out = new Set([1, total, current]);
+        for (let d = 1; d <= 2; d++) {
+            if (current - d > 1) out.add(current - d);
+            if (current + d < total) out.add(current + d);
+        }
+        const list = [...out].sort((a, b) => a - b);
+        const withGaps = [];
+        list.forEach((n, i) => {
+            if (i > 0 && n - list[i - 1] > 1) withGaps.push('…');
+            withGaps.push(n);
+        });
+        return withGaps;
+    }
+
+    function pagerHtml(total, pages) {
+        const from = (page - 1) * PAGE_SIZE + 1;
+        const to = Math.min(page * PAGE_SIZE, total);
+        const nums = pageNumbers(page, pages).map(n =>
+            n === '…'
+                ? '<span class="fp_gap">…</span>'
+                : `<button type="button" onclick="FileTable.goto(${n})"${n === page ? ' aria-current="page"' : ''}>${n}</button>`
+        ).join('');
+
+        return `<div class="file_pager">
+            <span>${total} файлаас ${from}–${to}</span>
+            <span class="fp_pages">
+                <button type="button" onclick="FileTable.goto(${page - 1})"${page === 1 ? ' disabled' : ''}>‹</button>
+                ${nums}
+                <button type="button" onclick="FileTable.goto(${page + 1})"${page === pages ? ' disabled' : ''}>›</button>
+            </span>
+        </div>`;
+    }
+
+    function render() {
+        const box = document.querySelector('.file_list');
+        if (!box) return;
+
+        if (!rows.length) {
+            box.innerHTML = `<p class="not_file">${esc(conf.emptyMessage || 'Файл алга')}</p>`;
+            return;
+        }
+
+        const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+        page = Math.min(Math.max(1, page), pages);
+        const slice = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+        const head = conf.showFolder
+            ? '<th>Нэр</th><th>Хавтас</th><th>Төрөл</th><th>Хэмжээ</th>'
+            : '<th>Нэр</th><th>Төрөл</th><th>Хэмжээ</th>';
+
+        box.innerHTML = `<table class="table_content">
+                <thead><tr>${head}</tr></thead>
+                <tbody>${slice.map(rowHtml).join('')}</tbody>
+            </table>`
+            + (pages > 1 ? pagerHtml(rows.length, pages) : '');
+
+        box.scrollTop = 0;
+    }
+
+    return {
+        show(files, options) {
+            rows = Array.isArray(files) ? files : [];
+            conf = options || {};
+            page = 1;
+            render();
+        },
+        goto(n) { page = n; render(); },
+        message(text) {
+            const box = document.querySelector('.file_list');
+            if (box) box.innerHTML = `<p class="not_file">${esc(text)}</p>`;
+            rows = [];
+        },
+    };
+})();
+
 let selectedFile = null;
 
 function folderView(el, folderId) {
@@ -302,40 +420,11 @@ function folderView(el, folderId) {
         })
         .then(data => {
 
-            // Files list
-            let html = '';
-            if (data.files.length === 0) {
-                html = '<p class="not_file">Энэ хавтсанд файл алга</p>';
-            } else {
-                html = `<table class="table_content">
-                            <thead>
-                            <tr>
-                                <th>Нэр</th>
-                                <th>Төрөл</th>
-                                <th>Хэмжээ</th>
-                            </tr>
-                            </thead>`;
-                data.files.forEach(file => {
-                    html += `
-                    <tbody>
-                        <tr class="file_row"
-                            onclick="previewFile(${file.id})"
-                            data-file='${JSON.stringify(file)}'
-                            draggable="true"
-                            ondragstart="dragFile(event, ${file.id})">
-                            <td>
-                                <span class="file_type"></span>
-                                ${file.title}
-                            </td>
-
-                            <td>${file.mime_type ?? '-'}</td>
-                            <td>${file.size ? (file.size / 1024).toFixed(2)+' KB' : '-'}</td>
-                        </tr>
-                    </tbody>`;
-                });
-                html += '</table>';
-            }
-            document.querySelector('.file_list').innerHTML = html;
+            // Хавтасны файлууд — дундын зурагчаар, хуудаслалттай
+            FileTable.show(data.files, {
+                showFolder: false,
+                emptyMessage: 'Энэ хавтсанд файл алга',
+            });
 
             // // Breadcrumb
             // const bc = document.querySelector('.n_breadcrumb ul');

@@ -133,6 +133,9 @@ class FolderController extends Controller
         return response()->json(['success' => true]);
     }
 
+    /** Нэг хайлтад буцаах дээд тоо */
+    private const SEARCH_LIMIT = 200;
+
     public function allFiles(Request $request)
     {
         $files = File::latest()->select('id','title','path','mime_type')->get();
@@ -157,10 +160,20 @@ class FolderController extends Controller
             ->with(['folder:id,name', 'menu:id,title'])
             ->select('id','title','path','mime_type','created_at','size','folder_id','menu_id','date','number')
             ->orderBy('title')
-            ->limit(200)
+            ->limit(self::SEARCH_LIMIT + 1)
             ->get();
 
-        return response()->json(['folder' => null, 'files' => $files, 'q' => $q]);
+        // Хязгаараас хэтэрсэн эсэхийг хэлнэ. Хэтрээгүй бол энэ хайлтын
+        // үр дүн бүрэн гэсэн үг — хэрэглэгч үргэлжлүүлэн бичихэд
+        // хөтөч сервер рүү дахин хандалгүй шүүж чадна.
+        $complete = $files->count() <= self::SEARCH_LIMIT;
+
+        return response()->json([
+            'folder' => null,
+            'files' => $files->take(self::SEARCH_LIMIT)->values(),
+            'q' => $q,
+            'complete' => $complete,
+        ]);
     }
 
 }
