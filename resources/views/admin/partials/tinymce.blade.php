@@ -3,7 +3,7 @@
     $selector = $selector ?? '#content';
     $uploadUrl = $uploadUrl ?? route('admin.news.upload');
 @endphp
-<script src="/js/tinymce/tinymce.min.js"></script>
+<script src="{{ \App\Support\Asset::v('js/tinymce/tinymce.min.js') }}"></script>
 <script>
 tinymce.init({
     selector: '{{ $selector }}',

@@ -28,33 +28,26 @@ class AppServiceProvider extends ServiceProvider
         
         Paginator::useBootstrap();
         
+        // View::composer('*') нь view бүрт, тэр дундаа @include бүрт ажилладаг.
+        // Цэс рекурсив include хийдэг тул нэг хуудсанд ижил query 48 удаа
+        // давтагдаж байв. Хүсэлт тутамд нэг л удаа уншиж, дараа нь дахин
+        // ашиглана (singleton нь хүсэлтийн хугацаанд амьдарна).
+        $this->app->singleton('site.menus', fn () => Menu::whereNull('parent_id')
+            ->where('active', 1)
+            ->with('children.children.children')
+            ->orderBy('sort')
+            ->get());
+
+        $this->app->singleton('site.latestNews', fn () => News::where('is_active', 1)
+            ->whereHas('menu', fn ($q) => $q->where('type', 'news'))
+            ->orderBy('publish_at', 'desc')
+            ->latest('publish_at')
+            ->take(5)
+            ->get());
+
         View::composer('*', function ($view) {
-            $menus = Menu::whereNull('parent_id')
-                ->where('active', 1)
-                ->with('children.children.children')
-                ->orderBy('sort')
-                ->get();
-
-                // dd($menus);
-    
-            $view->with('menus', $menus);
-
-            // $news = News::where('is_active', 1)
-            //     ->orderBy('publish_at', 'desc')
-            //     ->latest()
-            //     ->take(15)
-            //     ->get();
-
-            $news = News::where('is_active', 1)
-                ->whereHas('menu', function ($q) {
-                    $q->where('type', 'news');
-                })
-                ->orderBy('publish_at', 'desc')
-                ->latest('publish_at')
-                ->take(5)
-                ->get();
-
-            $view->with('latestNews', $news);
+            $view->with('menus', app('site.menus'));
+            $view->with('latestNews', app('site.latestNews'));
         });
     }
 }

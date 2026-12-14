@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Slider;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
@@ -38,10 +39,11 @@ class AdminSliderController extends Controller
         ]);
 
         if ($request->hasFile('highlight_image')) {
-            $file = $request->file('highlight_image');
-            $filename = time().'_highlight_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads/slider'), $filename);
-            $data['highlight_image'] = 'uploads/slider/' . $filename;
+            // Жижигрүүлж хадгална. Өмнө нь эх файлыг хэвээр нь, клиентийн
+            // өгсөн нэрээр хуулдаг байсан тул нүүрэнд 1.6 MB зураг гарч,
+            // файлын нэрийг гаднаас тодорхойлох боломжтой байв.
+            $data['highlight_image'] = app(ImageService::class)
+                ->resizeAndSave($request->file('highlight_image'), 'uploads/slider', 1600, 78);
         }
 
         // $data['publish_at'] = $data['publish_at'] ?? now();
@@ -78,11 +80,8 @@ class AdminSliderController extends Controller
                 File::delete(public_path($slider->highlight_image));
             }
 
-            $file = $request->file('highlight_image');
-            $filename = time().'_highlight_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads/slider'), $filename);
-
-            $data['highlight_image'] = 'uploads/slider/' . $filename;
+            $data['highlight_image'] = app(ImageService::class)
+                ->resizeAndSave($request->file('highlight_image'), 'uploads/slider', 1600, 78);
         }
 
         $slider->update($data);

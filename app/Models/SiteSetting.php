@@ -10,15 +10,41 @@ class SiteSetting extends Model
 {
     protected $fillable = ['key', 'value'];
 
+    /** Хүсэлтийн хугацаанд барих бүх тохиргоо */
+    private static ?array $loaded = null;
+
+    /**
+     * Бүх тохиргоог нэг л удаа уншина.
+     *
+     * Өмнө нь түлхүүр бүрийг тусад нь Cache-ээс авдаг байсан. CACHE_STORE нь
+     * database тул уншилт бүр өөрөө нэг query болж, нэг хуудсанд `cache`
+     * ширээ 20 гаруй удаа уншигдаж байв.
+     */
+    private static function cached(): array
+    {
+        if (self::$loaded !== null) {
+            return self::$loaded;
+        }
+
+        return self::$loaded = Cache::remember(
+            'site_settings.all',
+            300,
+            fn () => static::pluck('value', 'key')->all()
+        );
+    }
+
     public static function get(string $key, ?string $default = null): ?string
     {
-        $value = Cache::remember(
-            "site_setting.{$key}",
-            300,
-            fn () => static::where('key', $key)->value('value')
-        );
+        $value = self::cached()[$key] ?? null;
 
         return ($value !== null && $value !== '') ? $value : $default;
+    }
+
+    /** Тохиргоо өөрчлөгдөхөд кэшээ хаяна */
+    public static function flushCache(): void
+    {
+        self::$loaded = null;
+        Cache::forget('site_settings.all');
     }
 
     /**
@@ -38,7 +64,7 @@ class SiteSetting extends Model
         }
 
         static::updateOrCreate(['key' => $key], ['value' => $value]);
-        Cache::forget("site_setting.{$key}");
+        self::flushCache();
     }
 
     /**

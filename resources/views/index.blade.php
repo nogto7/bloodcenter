@@ -136,7 +136,7 @@
         @include('feedback.index')
     </div>
 </section>
-<script type="text/javascript" src="/js/swiper.min.js"></script>
+<script type="text/javascript" src="{{ \App\Support\Asset::v('js/swiper.min.js') }}"></script>
 <script type="text/javascript">
     var swiper = new Swiper('#sps', {
         slidesPerView: 1,

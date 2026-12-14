@@ -7,9 +7,9 @@
 	<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
     <title>Adminpanel | Эрүүл мэндийг дэмжих жил 2027</title>
     <link href="/images/favicon.png" rel="shortcut icon" type="image/png" />
-    <link rel="stylesheet" type="text/css" href="/css/style.css" />
+    <link rel="stylesheet" type="text/css" href="{{ \App\Support\Asset::v('css/style.css') }}" />
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-    <script type="text/javascript" src="/js/jquery.min.js"></script>
+    <script type="text/javascript" src="{{ \App\Support\Asset::v('js/jquery.min.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body class="adminpanel">
@@ -76,7 +76,7 @@
             </div>
         </div>
     </div>
-    <script type="text/javascript" src="/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="/js/main.js"></script>
+    <script type="text/javascript" src="{{ \App\Support\Asset::v('js/bootstrap.min.js') }}"></script>
+    <script type="text/javascript" src="{{ \App\Support\Asset::v('js/main.js') }}"></script>
 </body>
 </html>

@@ -8,10 +8,10 @@
         <title>{{ config('app.name', 'Laravel') }}</title>
         <!-- Fonts -->
         <link href="/images/favicon.png" rel="shortcut icon" type="image/png" />
-        <link rel="stylesheet" type="text/css" href="/css/style.css" />
+        <link rel="stylesheet" type="text/css" href="{{ \App\Support\Asset::v('css/style.css') }}" />
         <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
         <!-- Scripts -->
-        <script type="text/javascript" src="/js/jquery.min.js"></script>
+        <script type="text/javascript" src="{{ \App\Support\Asset::v('js/jquery.min.js') }}"></script>
     </head>
     <body>
         {{ $slot }}
