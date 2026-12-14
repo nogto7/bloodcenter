@@ -6,7 +6,7 @@
     <div class="section_container">
         <div class="dg page_h_grid">
             <a href="{{ route('home') }}" class="back_btn"><span></span></a>
-            <h2>Холбоо барих</h2>
+            <h1>Холбоо барих</h1>
         </div>
     </div>
 </div>

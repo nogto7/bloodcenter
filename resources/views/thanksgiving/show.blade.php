@@ -9,7 +9,7 @@
     <div class="section_container">
         <div class="dg page_h_grid">
             <a href="/home" class="back_btn"><span></span></a>
-            <h2>{{ $page['title'] }}</h2>
+            <h1>{{ $page['title'] }}</h1>
         </div>
     </div>
 </div>

@@ -36,6 +36,7 @@
                                         {{-- IMAGE --}}
                                         @if($item->type == 'image')
                                             <img src="{{ asset('storage/'.$item->file_path) }}"
+                                                    alt="{{ $item->title ?? $department->name }}"
                                                     style="max-width:100%;">
                                         @endif
                     

@@ -19,7 +19,7 @@
 <header class="sh_head">
     <div class="shell">
         <a href="#" class="sh_brand">
-            <img src="{{ asset('images/transfusion-logo.png') }}" alt="">
+            <img src="{{ asset('images/transfusion-logo.png') }}" alt="Цус сэлбэлт судлалын үндэсний төвийн лого">
             <span>Цус сэлбэлт судлалын үндэсний төв</span>
         </a>
         <nav class="sh_nav">

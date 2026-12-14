@@ -1,4 +1,6 @@
 @extends('layout')
+@section('seo_title', 'Хуудас олдсонгүй')
+@section('seo_robots', 'noindex, follow')
 @section('content')
 <section class="pb6">
     <div class="section_container" style="text-align:center; padding: 80px 0;">

@@ -18,7 +18,7 @@
                                 @foreach($news as $item)
                                     <a href="news/{{ $item->slug }}" class="news_item dg gap2">
                                         <div class="item_img">
-                                            <div class="img_block"><img src="{{ asset($item->highlight_image) }}" alt="" /></div>
+                                            <div class="img_block"><img src="{{ asset($item->highlight_image) }}" alt="{{ $item->title }}" /></div>
                                         </div>
                                         <div class="">
                                             <h3>{{ $item->title }}</h3>

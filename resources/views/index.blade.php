@@ -44,7 +44,7 @@
 
 <section class="pb6">
     <div class="section_container">
-        <h1 class="title">Мэдээ</h1>
+        <h2 class="title">Мэдээ</h2>
         <div class="home_news dg gap3">
             @if($highlightNews)
             <a href="{{ url('news/'.$highlightNews->slug) }}" class="popular_news">
@@ -52,7 +52,7 @@
                     <div class="img_block"><img src="{{ $highlightNews->highlight_image }}" alt="{{ $highlightNews->title }}"></div>
                 </div>
                 <div class="item_desc">
-                    <h2>{{ $highlightNews->title }}</h2>
+                    <h3>{{ $highlightNews->title }}</h3>
                     <p>{{ strip_tags(Str::limit($highlightNews->content, 300)) }}</p>
                     <em><i class="fa fa-calendar-alt"></i>{{ $highlightNews->publish_at->format('Y-m-d') }}</em>
                 </div>
@@ -82,7 +82,7 @@
 @include('components.thanksgiving_home')
 <!-- <section class="">
     <div class="section_container">
-        <h1>Статистик</h1>
+        <h2>Статистик</h2>
         <div class="dg g3 gap3">
             <div class="stat_item">
                 <h1>28113</h1>
@@ -92,7 +92,7 @@
 </section> -->
 <section class="black_bg">
     <div class="section_container video_container">
-        <h1>Видео</h1>
+        <h2>Видео</h2>
         <div class="swiper-container" id="youtubeIds">
             <div class="swiper-wrapper">
                 @forelse($slideVideo ?? [] as $item)
@@ -115,7 +115,7 @@
 @if($faqs->count())
 <section class="bg_gray pb6 bb1">
     <div class="section_container">
-        <h1 class="title">Түгээмэл асуулт хариулт</h1>
+        <h2 class="title">Түгээмэл асуулт хариулт</h2>
         <div class="faq_wrap">
             @foreach($faqs as $faq)
             <div class="faq_item">

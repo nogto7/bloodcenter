@@ -150,4 +150,29 @@ class Seo
     {
         return html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
+
+    /**
+     * Breadcrumb JSON-LD.
+     *
+     * @param  array<int, array{name: string, url: string}>  $trail
+     */
+    public static function breadcrumbJsonLd(array $trail): string
+    {
+        $items = [];
+
+        foreach (array_values($trail) as $i => $step) {
+            $items[] = [
+                '@type' => 'ListItem',
+                'position' => $i + 1,
+                'name' => $step['name'],
+                'item' => $step['url'],
+            ];
+        }
+
+        return self::jsonLd([
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => $items,
+        ]);
+    }
 }
