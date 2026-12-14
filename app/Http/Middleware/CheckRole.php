@@ -20,7 +20,9 @@ class CheckRole
             return redirect()->route('login');
         }
 
-        if (!in_array(Auth::user()->role, $roles)) {
+        // Хатуу харьцуулалт: сул харьцуулалт нь role нь null эсвэл тоо
+        // байхад гэнэтийн таарал өгөх эрсдэлтэй.
+        if (!in_array(Auth::user()->role, $roles, true)) {
             abort(403);
         }
 

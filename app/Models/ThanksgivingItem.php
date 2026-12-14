@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\RichText;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -57,5 +58,16 @@ class ThanksgivingItem extends Model
     public function scopeSorted($query)
     {
         return $query->orderBy('sort')->orderBy('id');
+    }
+
+    /**
+     * Редактороос ирсэн HTML-ийг хадгалахын өмнө цэвэрлэнэ.
+     *
+     * Энэ талбар хуudas дээр {!! !!}-ээр буудаг тул script, on* шинж
+     * чанар, танихгүй iframe оруулах боломжийг хаана.
+     */
+    public function setDescriptionAttribute($value): void
+    {
+        $this->attributes['description'] = RichText::clean($value);
     }
 }

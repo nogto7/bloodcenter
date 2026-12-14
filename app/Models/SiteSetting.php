@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\RichText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
@@ -20,8 +21,22 @@ class SiteSetting extends Model
         return ($value !== null && $value !== '') ? $value : $default;
     }
 
+    /**
+     * Редактороор бичигддэг, хуудсанд {!! !!}-ээр буудаг түлхүүрүүд.
+     * Эдгээрийг хадгалахын өмнө цэвэрлэнэ.
+     */
+    private const RICH_TEXT_KEYS = [
+        'thanksgiving_content',
+        'donor_requirements',
+        'donor_intro',
+    ];
+
     public static function set(string $key, ?string $value): void
     {
+        if (in_array($key, self::RICH_TEXT_KEYS, true)) {
+            $value = RichText::clean($value);
+        }
+
         static::updateOrCreate(['key' => $key], ['value' => $value]);
         Cache::forget("site_setting.{$key}");
     }

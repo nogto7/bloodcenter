@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\RichText;
 use App\Models\Menu;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -57,4 +58,15 @@ class News extends Model
     //     return $query->where('status', 'published')
     //                 ->where('publish_at', '<=', now());
     // }
+
+    /**
+     * Редактороос ирсэн HTML-ийг хадгалахын өмнө цэвэрлэнэ.
+     *
+     * Энэ талбар хуudas дээр {!! !!}-ээр буудаг тул script, on* шинж
+     * чанар, танихгүй iframe оруулах боломжийг хаана.
+     */
+    public function setContentAttribute($value): void
+    {
+        $this->attributes['content'] = RichText::clean($value);
+    }
 }

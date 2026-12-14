@@ -67,7 +67,10 @@ Route::get('/feedback', function () {
     return view('feedback.feedback');
 })->name('feedback.feedback');
 
-Route::post('/send-feedback', [FeedbackController::class, 'store'])->name('feedback.send');
+// Нийтэд нээлттэй маягт: нэг IP-ээс цагт 5 удаа
+Route::post('/send-feedback', [FeedbackController::class, 'store'])
+    ->middleware('throttle:5,60')
+    ->name('feedback.send');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
@@ -218,9 +221,11 @@ Route::prefix('admin')
 |--------------------------------------------------------------------------
 */
 
+// Нэвтрэх, нууц үг сэргээх зэрэг route нь {slug} catch-all-аас ӨМНӨ
+// бүртгэгдэх ёстой: эсрэг тохиолдолд catch-all түрүүлж барьж 404 өгнө.
+require __DIR__.'/auth.php';
+
 Route::get('{slug}', [PageController::class, 'menu'])->name('page.menu');
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });
-
-require __DIR__.'/auth.php';
