@@ -14,6 +14,9 @@
     --rd-wash:#F5F6F8;
     --rd-red:#D10F1B;
     --rd-redHover:#B60C17;
+    /* Холбоосны өнгө. Үндсэн #003bff нь хэт ханасан тул олон
+       холбоос зэрэгцэхэд хурц харагддаг. Энэ нь гүн, намуухан. */
+    --rd-link:#1F4B99;
 }
 
 body{ color:var(--rd-ink) }
@@ -895,4 +898,139 @@ select{ border-radius:0 }
     .shilen_wrap.tr_wrap .shilen_content .tr_badge{ order:4; margin-left:72px; align-self:flex-start }
     .shilen_wrap.tr_wrap .shilen_head{ gap:10px }
     .shilen_wrap.tr_wrap .tr_sec_count{ margin-right:36px }
+}
+
+/* ── Админаас оруулсан агуулга: хүснэгт ба холбоос ──
+   Word-ээс буулгахад холбоосны өнгө, доогуур зураас нь мөрөндөө
+   "color: windowtext; text-decoration: none" гэж бичигдэж ирдэг тул
+   дарж болох зүйл энгийн бичвэр шиг харагддаг байв. Мөрөнд шууд
+   бичигдсэн загварыг зөвхөн !important дардаг.
+   Зөвхөн админы HTML-д үйлчилнэ — .page_content дотор сайтын
+   өөрийн бүрэлдэхүүн хэсгүүд бас байдаг. */
+.news_content table,
+.show_text table{
+    width:100% !important;
+    height:auto !important;
+    border-collapse:collapse;
+    border:1px solid var(--rd-line) !important;
+    font-size:15px;
+}
+.news_content table tr,
+.show_text table tr{ height:auto !important }
+.news_content table td,
+.show_text table td,
+.news_content table th,
+.show_text table th{
+    border:1px solid var(--rd-line) !important;
+    padding:11px 14px !important;
+    height:auto !important;
+    vertical-align:middle;
+    text-align:left;
+}
+/* .page_content p нь бичвэрийг justify болгодог. Нарийн нүдэнд үгс
+   хооронд асар том зай үүсгэдэг тул хүснэгтэд үүнийг хэрэглэхгүй.
+   Толгой мөрийн "text-align: center" нь мөрөндөө байдаг тул хэвээрээ. */
+.news_content table td p,
+.show_text table td p,
+.news_content table th p,
+.show_text table th p{ text-align:inherit }
+.news_content table td p,
+.show_text table td p,
+.news_content table th p,
+.show_text table th p{ margin:0 !important; line-height:1.5 !important }
+.news_content table span,
+.show_text table span,
+.news_content table font,
+.show_text table font{ font-family:inherit !important; color:inherit !important }
+
+/* Бүх баганыг эзэлсэн нүд — бүлгийн толгой мөр */
+.news_content table td[colspan],
+.show_text table td[colspan]{
+    background:var(--rd-wash) !important;
+    font-weight:600;
+    color:var(--rd-ink) !important;
+}
+
+/* Холбоос: өнгө, тэмдэг, нүдээ бүтнээр эзэлнэ — хаана ч дарж болно */
+.news_content table a[href],
+.show_text table a[href],
+.news_content p > a[href],
+.show_text p > a[href]{
+    display:block;
+    padding-left:26px;
+    color:var(--rd-link) !important;
+    text-decoration:none !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 2.25H4.75A1.5 1.5 0 0 0 3.25 3.75v8.5a1.5 1.5 0 0 0 1.5 1.5h6.5a1.5 1.5 0 0 0 1.5-1.5V5.75z'/%3E%3Cpath d='M9.25 2.25v3.5h3.5'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:left 0.15em;
+    background-size:16px 16px;
+}
+.news_content table a[href]:hover,
+.show_text table a[href]:hover,
+.news_content p > a[href]:hover,
+.show_text p > a[href]:hover{
+    color:var(--primaryColor) !important;
+    text-decoration:underline !important;
+}
+.news_content table a[href] *,
+.show_text table a[href] *,
+.news_content p > a[href] *,
+.show_text p > a[href] *{
+    color:inherit !important;
+    text-decoration:inherit !important;
+    font-family:inherit !important;
+}
+
+/* Татаж авах бичиг баримт */
+.news_content table a[href$=".pdf"],
+.show_text table a[href$=".pdf"],
+.news_content table a[href$=".doc"],
+.show_text table a[href$=".doc"],
+.news_content table a[href$=".docx"],
+.show_text table a[href$=".docx"],
+.news_content table a[href$=".xls"],
+.show_text table a[href$=".xls"],
+.news_content table a[href$=".xlsx"],
+.show_text table a[href$=".xlsx"],
+.news_content table a[href$=".ppt"],
+.show_text table a[href$=".ppt"],
+.news_content table a[href$=".pptx"],
+.show_text table a[href$=".pptx"],
+.news_content table a[href*="/storage/files/"],
+.show_text table a[href*="/storage/files/"],
+.news_content table a[href*="/file/"],
+.show_text table a[href*="/file/"],
+.news_content p > a[href$=".pdf"],
+.show_text p > a[href$=".pdf"],
+.news_content p > a[href*="/storage/files/"],
+.show_text p > a[href*="/storage/files/"],
+.news_content p > a[href*="/file/"],
+.show_text p > a[href*="/file/"]{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7'/%3E%3Cpath d='M4.75 6.75 8 10l3.25-3.25'/%3E%3Cpath d='M2.75 13.25h10.5'/%3E%3C/svg%3E") }
+
+/* Өөр сайт руу гарна */
+.news_content table a[href^="http"]:not([href*="bloodcenter.mn"]),
+.show_text table a[href^="http"]:not([href*="bloodcenter.mn"]),
+.news_content p > a[href^="http"]:not([href*="bloodcenter.mn"]),
+.show_text p > a[href^="http"]:not([href*="bloodcenter.mn"]){ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.75 2.75h3.5v3.5'/%3E%3Cpath d='M13.25 2.75 7.5 8.5'/%3E%3Cpath d='M11.5 9.5v3.25a.75.75 0 0 1-.75.75H3.5a.75.75 0 0 1-.75-.75V5.5a.75.75 0 0 1 .75-.75h3.25'/%3E%3C/svg%3E") }
+
+/* Дарж болох нүдийг хулганаар мэдрүүлнэ. Мөрөөр биш нүдээр —
+   зарим хуудсанд нэг мөрөнд хоорондоо хамаагүй хоёр багана байдаг. */
+.news_content table td:has(a[href]):hover,
+.show_text table td:has(a[href]):hover{ background:var(--rd-wash) !important }
+
+/* Өргөн хүснэгт нарийн дэлгэцэнд хуудсыг халиулахгүй */
+.table_scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch }
+.table_scroll table{ min-width:560px }
+
+@media (max-width:641px){
+.news_content table,
+.show_text table{ font-size:14px }
+.news_content table td,
+.show_text table td,
+.news_content table th,
+.show_text table th{ padding:9px 11px !important }
+.news_content table a[href],
+.show_text table a[href],
+.news_content p > a[href],
+.show_text p > a[href]{ padding-left:24px; background-size:15px 15px }
 }

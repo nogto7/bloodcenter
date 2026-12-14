@@ -1264,3 +1264,17 @@ $(document).ready(function(){
     box.addEventListener('input', apply);
     box.addEventListener('search', apply);
 })();
+
+/* ── Админаас оруулсан өргөн хүснэгт ──
+   Word-ээс буулгасан хүснэгт тогтмол өргөнтэй ирдэг тул нарийн дэлгэцэнд
+   хуудсыг халиулдаг. Хажуу тийш гүйдэг хүрээнд хийнэ. */
+(function () {
+    document.querySelectorAll('.news_content table, .show_text table').forEach(function (table) {
+        if (table.parentElement && table.parentElement.classList.contains('table_scroll')) return;
+
+        var box = document.createElement('div');
+        box.className = 'table_scroll';
+        table.parentNode.insertBefore(box, table);
+        box.appendChild(table);
+    });
+})();
