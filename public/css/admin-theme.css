@@ -1,0 +1,238 @@
+/* ============================================================
+   Админы загвар — Filament маягийн гадаргуу.
+
+   style.css-ийн ДАРАА ачаалагдана. Энэ файлыг layout-аас салгахад
+   админ хуучин дүр төрхөндөө буцна: style.css-ээс юу ч устгаагүй.
+
+   Өнгөний эх сурвалж: One Goto админ (Filament). Товчны үндсэн өнгө
+   нь тэдний ногоон биш, цусны төвийн улаан — брэнд өөрийнх нь хэвээр
+   бөгөөд нийтийн сайтын хөхнөөс ялгарна.
+   ============================================================ */
+
+.adminpanel{
+    --ad-page:#fafafa;      /* хуудасны дэвсгэр */
+    --ad-surface:#ffffff;   /* карт, хүснэгт, хөмсөг */
+    --ad-ink:#09090b;       /* үндсэн бичвэр */
+    --ad-muted:#71717a;     /* тайлбар, шошго */
+    --ad-line:#e4e4e7;      /* хүрээ, мөр хоорондын зураас */
+    --ad-hover:#f4f4f5;     /* идэвхтэй ба hover дэвсгэр */
+    --ad-brand:#d10f1b;     /* үндсэн үйлдэл */
+    --ad-brand-ink:#ffffff;
+    --ad-info-bg:#eff6ff;   /* шошгоны дэвсгэр */
+    --ad-info-ink:#155dfc;
+    --ad-radius:8px;
+}
+
+/* ── Суурь ── */
+body.adminpanel{
+    background-color:var(--ad-page);
+    color:var(--ad-ink);
+    font-size:14px;
+}
+
+/* ── Дээд хөмсөг ── */
+.adminpanel .admin_header{
+    background:var(--ad-surface);
+    border-bottom:1px solid var(--ad-line);
+    box-shadow:none;
+}
+.adminpanel .admin_header .slogan p{
+    color:var(--ad-ink);
+    font-weight:600;
+}
+.adminpanel .admin_hr a{
+    color:var(--ad-muted);
+    font-size:14px;
+}
+.adminpanel .admin_hr a:hover{ color:var(--ad-ink) }
+
+/* ── Хажуугийн цэс ── */
+.adminpanel .admin_sidebar,
+.adminpanel .ad_sidebar{
+    background:var(--ad-surface);
+    border-right:1px solid var(--ad-line);
+}
+.adminpanel .ad_sidebar li a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:1px 8px;
+    padding:8px 10px;
+    border-radius:var(--ad-radius);
+    color:var(--ad-ink);
+    font-size:14px;
+    font-weight:400;
+}
+.adminpanel .ad_sidebar li a:hover{ background-color:var(--ad-hover) }
+.adminpanel .ad_sidebar li a.active,
+.adminpanel .ad_sidebar li a.actives{
+    background-color:var(--ad-hover);
+    color:var(--ad-ink);
+    font-weight:500;
+}
+
+/* ── Агуулгын карт ── */
+.adminpanel .section_container,
+.adminpanel .table_wrap,
+.adminpanel .admin_file_wrap{
+    background:var(--ad-surface);
+    border:1px solid var(--ad-line);
+    border-radius:var(--ad-radius);
+    box-shadow:none;
+}
+
+/* ── Гарчиг ── */
+.adminpanel .title,
+.adminpanel h1.title{
+    color:var(--ad-ink);
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:-.01em;
+}
+.adminpanel h2,
+.adminpanel .tp_admin_subtitle{
+    color:var(--ad-ink);
+    font-size:16px;
+    font-weight:600;
+}
+
+/* ── Хүснэгт ── */
+.adminpanel .table_content{
+    background:var(--ad-surface);
+    border:0;
+    border-radius:0;
+    overflow:visible;
+}
+/* Сонгогчийн хэлбэрийг style.css-ийнхтэй тэнцүүлэв — тэндхийн
+   .adminpanel .table_content thead tr th нь илүү тодорхой байсан тул
+   илүү богино сонгогч хүчингүй болж байв */
+.adminpanel .table_content thead tr th{
+    background:var(--ad-surface);
+    border-bottom:1px solid var(--ad-line);
+    color:var(--ad-muted);
+    font-size:13px;
+    font-weight:600;
+    /* Filament-д хүснэгтийн толгой том үсэггүй, заагдаагүй */
+    text-transform:none;
+    letter-spacing:0;
+    padding:12px 16px;
+}
+.adminpanel .table_content tbody tr td{
+    /* Анхны загвар мөр хооронд border-top хэрэглэдэг */
+    border-top:1px solid var(--ad-line);
+    color:var(--ad-ink);
+    font-size:14px;
+    padding:12px 16px;
+}
+.adminpanel .table_content tbody tr:hover td{ background-color:var(--ad-hover) }
+
+/* ── Маягт ── */
+.adminpanel .form_label{
+    color:var(--ad-muted);
+    font-size:13px;
+    font-weight:500;
+}
+.adminpanel .form_input,
+.adminpanel .form_select,
+.adminpanel .form_textarea,
+.adminpanel input[type="text"],
+.adminpanel input[type="number"],
+.adminpanel input[type="email"],
+.adminpanel input[type="date"],
+.adminpanel input[type="password"],
+.adminpanel select,
+.adminpanel textarea{
+    background:var(--ad-surface);
+    border:1px solid var(--ad-line);
+    border-radius:var(--ad-radius);
+    color:var(--ad-ink);
+    font-size:14px;
+}
+.adminpanel .form_input:focus,
+.adminpanel .form_select:focus,
+.adminpanel .form_textarea:focus,
+.adminpanel select:focus,
+.adminpanel textarea:focus{
+    border-color:var(--ad-brand);
+    box-shadow:0 0 0 1px var(--ad-brand);
+    outline:none;
+}
+.adminpanel .form_hint,
+.adminpanel small{ color:var(--ad-muted) }
+
+/* ── Товч ── */
+.adminpanel .__btn{
+    border-radius:var(--ad-radius);
+    padding:8px 14px;
+    font-size:14px;
+    font-weight:500;
+}
+.adminpanel .__btn.btn_primary{
+    background-color:var(--ad-brand);
+    border-color:var(--ad-brand);
+    color:var(--ad-brand-ink);
+}
+.adminpanel .__btn.btn_primary:hover{ background-color:#b30d17; border-color:#b30d17 }
+.adminpanel .__btn.btn_default,
+.adminpanel .__btn.btn_cancel{
+    background-color:var(--ad-surface);
+    border:1px solid var(--ad-line);
+    color:var(--ad-ink);
+}
+.adminpanel .__btn.btn_default:hover,
+.adminpanel .__btn.btn_cancel:hover{ background-color:var(--ad-hover) }
+
+/* Мөрийн жижиг үйлдлүүд */
+.adminpanel .f_f_button{
+    border-radius:6px;
+    border:1px solid var(--ad-line);
+    background-color:var(--ad-surface);
+    color:var(--ad-ink);
+    font-size:13px;
+}
+.adminpanel .f_f_button:hover{ background-color:var(--ad-hover) }
+
+/* ── Төлөвийн шошго ── */
+.adminpanel .status{
+    border-radius:6px;
+    padding:2px 8px;
+    font-size:12px;
+    font-weight:500;
+}
+.adminpanel .status_success{ background-color:#f0fdf4; color:#16a34a }
+.adminpanel .status_waiting{ background-color:var(--ad-info-bg); color:var(--ad-info-ink) }
+
+/* ── Цонх ── */
+.adminpanel .core_modal{
+    background:var(--ad-surface);
+    border-radius:12px;
+    box-shadow:0 10px 38px rgba(9,9,11,.12);
+}
+.adminpanel .modal_header{ border-bottom:1px solid var(--ad-line) }
+.adminpanel .modal_header h2{ font-size:18px; font-weight:600 }
+
+/* ── Дараалал, хуудаслалт ── */
+.adminpanel .order_move button,
+.adminpanel .file_pager button{
+    border-radius:6px;
+    border-color:var(--ad-line);
+}
+.adminpanel .order_move button:hover:not(:disabled),
+.adminpanel .file_pager button:hover:not(:disabled){
+    background-color:var(--ad-hover);
+    border-color:var(--ad-line);
+    color:var(--ad-ink);
+}
+.adminpanel .file_pager button[aria-current="page"],
+.adminpanel .file_pager button[aria-current="page"]:hover{
+    background-color:var(--ad-brand);
+    border-color:var(--ad-brand);
+    color:var(--ad-brand-ink);
+}
+.adminpanel .file_pager{ border-top:1px solid var(--ad-line) }
+
+/* ── Файлын удирдлага ── */
+.adminpanel .file_list,
+.adminpanel .file_preview{ background:var(--ad-surface) }
+.adminpanel .file_list{ border-right:1px solid var(--ad-line) }
+.adminpanel .file_manager .table_content thead th{ background:var(--ad-surface) }
