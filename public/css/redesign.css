@@ -627,3 +627,66 @@ select{ border-radius:0 }
     max-height:100% !important;
     object-fit:cover;
 }
+
+/* ── Түгээмэл асуулт хариулт / Шилэн данс ──
+   Тусдаа дугуй картуудын оронд мэдээний блоктой ижил: гадуураа нэг хүрээ,
+   дотор нь 1px зураасаар тусгаарласан мөрүүд. Гарчигтайгаа ижил өргөнтэй. */
+.faq_wrap,
+.shilen_wrap{
+    max-width:none;
+    margin:0;
+    background:#fff;
+    border:1px solid var(--rd-line);
+}
+.faq_wrap .faq_item,
+.faq_wrap .shilen_item,
+.shilen_wrap .faq_item,
+.shilen_wrap .shilen_item{
+    border:0;
+    border-radius:0;
+    background:#fff;
+}
+.faq_wrap .faq_item ~ .faq_item,
+.faq_wrap .shilen_item ~ .shilen_item,
+.shilen_wrap .faq_item ~ .faq_item,
+.shilen_wrap .shilen_item ~ .shilen_item{
+    margin-top:0;
+    border-top:1px solid var(--rd-line);
+}
+.faq_wrap .faq_question,
+.faq_wrap .shilen_head,
+.shilen_wrap .faq_question,
+.shilen_wrap .shilen_head{
+    font-size:17px;
+    font-weight:600;
+    color:var(--rd-ink);
+    padding:18px 20px;
+}
+.faq_wrap .faq_question::after,
+.faq_wrap .shilen_head::after,
+.shilen_wrap .faq_question::after,
+.shilen_wrap .shilen_head::after{ right:20px }
+.faq_wrap .faq_answer,
+.faq_wrap .shilen_content,
+.shilen_wrap .faq_answer,
+.shilen_wrap .shilen_content{
+    border-top:1px solid var(--rd-line);
+    color:var(--rd-muted);
+    font-size:15px;
+    line-height:1.7;
+    padding:18px 20px;
+}
+
+@media (max-width:641px){
+    .faq_wrap .faq_question,
+    .faq_wrap .shilen_head,
+    .shilen_wrap .faq_question,
+    .shilen_wrap .shilen_head{
+        font-size:15px;
+        padding:14px 44px 14px 16px;
+    }
+    .faq_wrap .faq_answer,
+    .faq_wrap .shilen_content,
+    .shilen_wrap .faq_answer,
+    .shilen_wrap .shilen_content{ padding:14px 16px }
+}
