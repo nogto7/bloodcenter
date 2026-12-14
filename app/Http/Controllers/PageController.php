@@ -81,8 +81,12 @@ class PageController extends Controller
                     ->orderBy('id')
                     ->get();
 
-                $items = GroupItem::whereIn('group_id', $menuItems->pluck('id'))
-                    ->orderBy('order')
+                // Админы чирэх эрэмбэ "sort" баганад бичигддэг. Өмнө нь
+                // "order"-оор эрэмбэлдэг байсан бөгөөд түүнийг хаанаас ч
+                // бичдэггүй тул админаас эрэмбэлсэн нь сайтад нөлөөлдөггүй байв.
+                $items = GroupItem::with('file')
+                    ->whereIn('group_id', $menuItems->pluck('id'))
+                    ->orderBy('sort')
                     ->orderBy('id')
                     ->get();
 

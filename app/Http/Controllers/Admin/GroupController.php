@@ -13,8 +13,13 @@ class GroupController extends Controller
 {
     public function index()
     {
-        $groups = Group::with(['items.file'])->orderBy('sort')->get();
-        $groupName = Group::all();
+        // Мөрүүд нь сайтад "sort"-оор эрэмбэлэгддэг. Админд өөр дарааллаар
+        // харуулбал чирч эрэмбэлсэн үр дүн нь буруу харагдана.
+        $groups = Group::with([
+            'items' => fn ($q) => $q->with('file')->orderBy('sort')->orderBy('id'),
+        ])->orderBy('menu_id')->orderBy('sort')->get();
+
+        $groupName = Group::orderBy('menu_id')->orderBy('sort')->get();
 
         $types = [
             'text'   => 'Текст',

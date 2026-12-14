@@ -1218,3 +1218,49 @@ $(document).ready(function(){
 
     start();
 })();
+
+/* ── Шил ажиллагаа: хайх ──
+   47 мөрөөс хэрэгтэйгээ олоход. Таарсан мөр бүхий бүлгийг нээж,
+   таараагүйг нь нууна. Хайлтыг цэвэрлэхэд эхний байдалдаа буцна. */
+(function () {
+    const box = document.getElementById('tr_filter');
+    const wrap = document.querySelector('.tr_wrap');
+    if (!box || !wrap) return;
+
+    const sections = [...wrap.querySelectorAll('.tr_section')];
+    const empty = document.querySelector('.tr_empty');
+
+    function apply() {
+        const q = box.value.trim().toLowerCase();
+        let found = 0;
+
+        sections.forEach((section, i) => {
+            const body = section.querySelector('.shilen_content');
+            const rows = [...section.querySelectorAll('.tr_row')];
+            let hits = 0;
+
+            rows.forEach(row => {
+                const match = q === '' || row.textContent.toLowerCase().includes(q);
+                row.hidden = !match;
+                if (match) hits++;
+            });
+
+            found += hits;
+            section.hidden = q !== '' && hits === 0;
+
+            if (q === '') {
+                // Эхний байдал: зөвхөн эхний бүлэг нээлттэй
+                section.classList.toggle('show', i === 0);
+                body.style.display = i === 0 ? 'block' : 'none';
+            } else if (hits > 0) {
+                section.classList.add('show');
+                body.style.display = 'block';
+            }
+        });
+
+        if (empty) empty.hidden = !(q !== '' && found === 0);
+    }
+
+    box.addEventListener('input', apply);
+    box.addEventListener('search', apply);
+})();

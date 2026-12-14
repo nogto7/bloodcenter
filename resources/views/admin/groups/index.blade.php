@@ -55,13 +55,14 @@
                                     @foreach($item->items as $i)
                                     <li>
                                         <p>{{ $i->title }}</p>
-                                        @if($i->type == 'file' && $i->file)
+                                        @if(in_array($i->type, ['file', 'image']) && $i->file)
                                             <a href="{{ asset('storage/'.$i->file->path) }}" target="_blank">{{ $i->file->title }}</a>
                                         @endif
                                         @if($i->type == 'link' && $i->link)
-                                        <a href="/{{ $i->link }}" target="_blank">{{ $i->link }}</a>
+                                            {{-- Гадаад холбоосын урд "/" тавибал эвдэрдэг байв --}}
+                                            <a href="{{ \Illuminate\Support\Str::startsWith($i->link, ['http://', 'https://', '/']) ? $i->link : '/'.$i->link }}" target="_blank" rel="noopener">{{ $i->link }}</a>
                                         @endif
-                                        <p>{{ $i->type }}</p>
+                                        <p>{{ $types[$i->type] ?? $i->type }}</p>
                                         <div class="dfc">
                                             <button type="button" class="f_f_button f_edit edit-items-btn" data-id="{{ $i->id }}"><span></span>
                                             </button>
@@ -80,7 +81,7 @@
                         </tr>
                         @else
                         <tr>
-                            <td colspan="7"><span>Шил ажиллагааны файл оруулаагүй</span></td>
+                            <td colspan="3"><span>Энэ бүлэгт мэдээлэл оруулаагүй байна</span></td>
                         </tr>
                         @endif
                     @endforeach
@@ -102,7 +103,8 @@
                     <div class="">
                         <div class="form_item">
                             <label class="form_label">Гарчиг</label>
-                            <input name="title" class="form_input" placeholder="Гарчиг" required>
+                            <input name="title" class="form_input" placeholder="8.4 Төсөв, санхүү..." required>
+                            <small class="form_hint">Хуулийн заалтын дугаарыг гарчгийн эхэнд бичнэ — жишээ нь "8.4 Төсөв, санхүү...". Сайт дээр дугаар нь тусдаа багана болж харагдана.</small>
                         </div>
                         <div class="form_item">
                             <label class="form_label">Хамаарах цэс</label>
@@ -146,7 +148,8 @@
                     <div class="">
                         <div class="form_item">
                             <label class="form_label">Гарчиг</label>
-                            <input name="title" id="edit_title" class="form_input" placeholder="Гарчиг" required>
+                            <input name="title" id="edit_title" class="form_input" placeholder="8.4 Төсөв, санхүү..." required>
+                            <small class="form_hint">Хуулийн заалтын дугаарыг гарчгийн эхэнд бичнэ — жишээ нь "8.4 Төсөв, санхүү...". Сайт дээр дугаар нь тусдаа багана болж харагдана.</small>
                         </div>
                         <div class="form_item">
                             <label class="form_label">Хамаарах цэс</label>
@@ -212,7 +215,8 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Гарчиг</label>
-                        <input type="text" name="title" class="form_input" placeholder="Гарчиг" required>
+                        <input type="text" name="title" class="form_input" placeholder="8.4.10 Тендерт шалгарсан..." required>
+                        <small class="form_hint">Заалтын дугаарыг эхэнд бичнэ — жишээ нь "8.4.10 Тендерт шалгарсан...". Дугаартай мөрүүд сайт дээр дугаараараа өөрөө эрэмбэлэгдэнэ.</small>
                     </div>
                     <div class="form_item" id="text-box-add">
                         <label class="form_label">Мэдээний агуулга</label>
@@ -277,7 +281,8 @@
                     </div>
                     <div class="form_item">
                         <label class="form_label">Гарчиг</label>
-                        <input type="text" name="title" id="edit_title" class="form_input" placeholder="Гарчиг">
+                        <input type="text" name="title" id="edit_item_title" class="form_input" placeholder="8.4.10 Тендерт шалгарсан...">
+                        <small class="form_hint">Заалтын дугаарыг эхэнд бичнэ — жишээ нь "8.4.10 Тендерт шалгарсан...". Дугаартай мөрүүд сайт дээр дугаараараа өөрөө эрэмбэлэгдэнэ.</small>
                     </div>
                     <div class="form_item" id="text-box-edit">
                         <label class="form_label">Мэдээний агуулга</label>
