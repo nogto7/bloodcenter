@@ -465,7 +465,8 @@ select{ border-radius:0 }
     line-height:1.55;
     color:var(--rd-muted);
 }
-.feedback_form .form_label{ font-size:14px; font-weight:500 }
+/* Утгын текстээс ялгарахын тулд 600 — сайтын бусад шошготой нэг жинтэй */
+.feedback_form .form_label{ font-size:14px; font-weight:600 }
 .feedback_form .__btn{
     min-width:200px;
     padding-left:32px;

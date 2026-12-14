@@ -276,7 +276,7 @@ window.FileTable = (function () {
         return kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb.toFixed(2) + ' KB';
     }
 
-    function rowHtml(file) {
+    function rowHtml(file, no) {
         // data-file-д ганц хашилт орвол атрибут тасардаг тул бүгдийг мултална
         const payload = esc(JSON.stringify(file));
         const folderCell = conf.showFolder
@@ -288,6 +288,7 @@ window.FileTable = (function () {
             data-file="${payload}"
             draggable="true"
             ondragstart="dragFile(event, ${Number(file.id)})">
+            <td class="fl_no">${no}</td>
             <td><span class="file_type"></span>${esc(file.title)}</td>
             ${folderCell}
             <td>${esc(file.mime_type ?? '-')}</td>
@@ -344,13 +345,16 @@ window.FileTable = (function () {
         page = Math.min(Math.max(1, page), pages);
         const slice = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-        const head = conf.showFolder
+        const head = '<th class="fl_no">№</th>' + (conf.showFolder
             ? '<th>Нэр</th><th>Хавтас</th><th>Төрөл</th><th>Хэмжээ</th>'
-            : '<th>Нэр</th><th>Төрөл</th><th>Хэмжээ</th>';
+            : '<th>Нэр</th><th>Төрөл</th><th>Хэмжээ</th>');
+
+        // Дугаар хуудас бүрт 1-ээс эхлэхгүй, жагсаалтын дундуур үргэлжилнэ
+        const offset = (page - 1) * PAGE_SIZE;
 
         box.innerHTML = `<table class="table_content">
                 <thead><tr>${head}</tr></thead>
-                <tbody>${slice.map(rowHtml).join('')}</tbody>
+                <tbody>${slice.map((f, i) => rowHtml(f, offset + i + 1)).join('')}</tbody>
             </table>`
             + (pages > 1 ? pagerHtml(rows.length, pages) : '');
 

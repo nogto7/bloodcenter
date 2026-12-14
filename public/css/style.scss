@@ -400,7 +400,12 @@ textarea{
 }
 .form_label{
     display: $fl;
-    color: $descriptionColor;
+    /* Талбарын утга near-black (--baseColor). Шошго түүнээс нэг шат
+       бүдэг байж байж хоёулаа тус тусдаа уншигдана. */
+    color: var(--textColor);
+    /* Утгын текст 500 жинтэй. Шошго 600 байж байж нэг хэмжээтэй
+       байсан ч өөр үүрэгтэй гэдэг нь нүдэнд шууд уншигдана. */
+    font-weight: 600;
     font-size: $s1_4;
     line-height: $s2;
     min-height: $s2;
@@ -3371,6 +3376,11 @@ section{
     border-color: var(--primaryColor);
     color: $wh;
 }
+/* Идэвхтэй хуудсан дээр хулгана очиход :hover-ийн өнгө давж,
+   дугаар нь дэвсгэртэйгээ нийлж алга болдог байв */
+.file_pager button[aria-current="page"]:hover{
+    color: $wh;
+}
 .file_pager button:disabled{
     opacity: .45;
     cursor: default;
@@ -3383,6 +3393,14 @@ section{
     position: sticky;
     bottom: 0;
 }
+/* Мөрийн дугаарын багана — нарийн, бүдэг, цифр нь жигд өргөнтэй */
+.file_manager .table_content .fl_no{
+    width: 52px;
+    text-align: center;
+    color: var(--grayText);
+    font-variant-numeric: tabular-nums;
+}
+
 /* Файл сонгох цонхны жагсаалт хэт өндөр болохгүй */
 .file-picker{
     max-height: 260px;
@@ -5252,7 +5270,9 @@ em{
     margin-bottom: $s_6;
     font-size: $s1_3;
     font-weight: 600;
-    color: var(--primaryBaseColor);
+    /* Өмнө нь --primaryBaseColor (#2d3340) байсан нь талбарын
+       утгын #2a2b2f-тэй бараг ижил тул хоёр нь ялгардаггүй байв */
+    color: var(--textColor);
 }
 .adminpanel .__text_desc{
     margin-top: $s_5;
