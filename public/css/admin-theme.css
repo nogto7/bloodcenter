@@ -472,3 +472,253 @@ body.adminpanel{
     padding-bottom:10px;
     border-bottom:1px solid var(--borderGrayColor);
 }
+
+/* ── Албадын таб ──
+   Алба бүрийн ажилчид доош нь нийлж хуудсыг хэт уртасгаж байсан тул
+   нэг дор нэг албыг харуулна. */
+.adminpanel .dept_tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:20px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--ad-line);
+}
+.adminpanel .dept_tab{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    height:36px;
+    padding:0 12px;
+    background:var(--ad-surface);
+    border:1px solid var(--ad-line);
+    border-radius:var(--ad-radius);
+    color:var(--ad-muted);
+    font-size:13px;
+    cursor:pointer;
+    transition:background-color .15s, color .15s, border-color .15s;
+}
+.adminpanel .dept_tab:hover{ background-color:var(--ad-hover) }
+.adminpanel .dept_tab.is_on{
+    background-color:var(--ad-ink);
+    border-color:var(--ad-ink);
+    color:var(--ad-nav-ink-on);
+}
+.adminpanel .dept_tab_name{
+    max-width:230px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+/* Ажилчдын тоо */
+.adminpanel .dept_tab_count{
+    min-width:20px;
+    padding:0 6px;
+    border-radius:10px;
+    background-color:var(--ad-hover);
+    color:var(--ad-muted);
+    font-size:11px;
+    line-height:18px;
+    text-align:center;
+}
+.adminpanel .dept_tab.is_on .dept_tab_count{
+    background-color:rgba(255,255,255,.18);
+    color:var(--ad-nav-ink-on);
+}
+/* Албаны өнгө, идэвхгүйн тэмдэг */
+.adminpanel .dept_dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    flex:none;
+}
+.adminpanel .dept_tab_off{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background-color:var(--ad-brand);
+    flex:none;
+}
+
+/* ── Нэг албаны самбар ── */
+.adminpanel .dept_panel[hidden]{ display:none }
+.adminpanel .dept_head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--ad-line);
+}
+/* Зураг нь зөвхөн таних тэмдэг тул жижиг */
+.adminpanel .dept_head .img_block{
+    width:44px;
+    height:44px;
+    flex:none;
+    border:1px solid var(--ad-line);
+    border-radius:var(--ad-radius);
+    overflow:hidden;
+}
+.adminpanel .dept_head .img_block img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.adminpanel .dept_meta{ min-width:0; flex:1 }
+.adminpanel .dept_meta h3{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:16px;
+    font-weight:600;
+    color:var(--ad-ink);
+}
+.adminpanel .dept_sub{
+    margin-top:3px;
+    color:var(--ad-muted);
+    font-size:12px;
+}
+/* Мэдээллүүдийг цэгээр тусгаарлана */
+.adminpanel .dept_sub span + span::before{
+    content:"·";
+    margin:0 7px;
+}
+.adminpanel .dept_actions{ flex:none }
+.adminpanel .dept_about{
+    margin-top:14px;
+    color:var(--ad-muted);
+    font-size:13px;
+    line-height:1.6;
+    max-width:80ch;
+}
+.adminpanel .dept_empty{
+    margin-top:16px;
+    color:var(--ad-muted);
+    font-size:13px;
+}
+.adminpanel .dept_pager{ margin-top:20px }
+
+/* Ажилчдын бүлэг: эхнийх нь гарчгийн доор шууд наалдахгүй */
+.adminpanel .dept_panel .emp_position_group{ margin-top:20px }
+
+@media (max-width:640px){
+    .adminpanel .dept_head{
+        flex-wrap:wrap;
+        align-items:flex-start;
+    }
+    .adminpanel .dept_actions{
+        width:100%;
+        justify-content:flex-end;
+    }
+    .adminpanel .dept_tab_name{ max-width:150px }
+}
+
+/* ── Ажилтны жагсаалт ──
+   135px өргөн, 150px өндөр зурагтай карт байсан тул 5 ажилтантай алба
+   хоёр дэлгэц эзэлдэг байв. Хэвтээ мөр болгоход бүгд нэг дэлгэцэнд
+   багтана. */
+.adminpanel .emp_position_group{
+    margin:20px 0 0;
+    padding:0;
+    background:none;
+    border-left:0;
+    border-radius:0;
+}
+.adminpanel .emp_position_title{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin:0 0 8px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--ad-line);
+    color:var(--ad-muted);
+    font-size:12px;
+    font-weight:600;
+    /* Том үсгээс эгнээний нэр уншихад хүндрэлтэй байв */
+    text-transform:none;
+    letter-spacing:0;
+}
+.adminpanel .emp_position_title small{
+    margin-left:0;
+    color:var(--ad-muted);
+    font-weight:400;
+}
+
+.adminpanel .ad_emp_list{
+    display:block;
+    margin-top:8px;
+    margin-left:0;
+}
+.adminpanel .ad_emp_list li{
+    display:grid;
+    grid-template-columns:40px minmax(0, 1fr) auto;
+    align-items:center;
+    gap:12px;
+    width:auto;
+    margin:0;
+    padding:10px 0;
+    border:0;
+    border-radius:0;
+}
+.adminpanel .ad_emp_list li + li{
+    border-top:1px solid var(--ad-line);
+}
+.adminpanel .ad_emp_list li .img_block{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    overflow:hidden;
+    background-color:var(--ad-hover);
+}
+.adminpanel .ad_emp_list li .img_block img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+    display:block;
+}
+.adminpanel .ad_emp_list li .emp_desc{
+    margin-top:0;
+    min-width:0;
+}
+.adminpanel .ad_emp_list li .emp_desc h3{
+    font-size:14px;
+    font-weight:600;
+    color:var(--ad-ink);
+}
+/* Албан тушаал, утас, и-мэйл нэг мөрөнд */
+.adminpanel .ad_emp_list li .emp_desc p,
+.adminpanel .ad_emp_list li .emp_other{
+    display:inline;
+    margin:0;
+    color:var(--ad-muted);
+    font-size:12px;
+    line-height:1.5;
+}
+.adminpanel .ad_emp_list li .emp_other b,
+.adminpanel .ad_emp_list li .emp_other span{
+    display:inline;
+    font-size:12px;
+    font-weight:400;
+    color:var(--ad-muted);
+}
+.adminpanel .ad_emp_list li .emp_other b::before,
+.adminpanel .ad_emp_list li .emp_other span::before{
+    content:"·";
+    margin:0 6px;
+}
+.adminpanel .ad_emp_list li .dfc{
+    margin-top:0;
+    flex:none;
+}
+
+@media (max-width:640px){
+    .adminpanel .ad_emp_list li{
+        grid-template-columns:40px minmax(0, 1fr);
+        row-gap:8px;
+    }
+    .adminpanel .ad_emp_list li .dfc{
+        grid-column:1 / -1;
+        justify-content:flex-end;
+    }
+}

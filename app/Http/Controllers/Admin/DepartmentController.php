@@ -17,7 +17,10 @@ class DepartmentController extends Controller
     public function index()
     {
         // Админ жагсаалтад идэвхгүйг нь ч харуулна, эс бөгөөс дахин удирдах боломжгүй болдог
+        // Самбар бүр ажилчдаа бүтнээр нь гаргадаг тул урьдчилж ачаална,
+        // эс бөгөөс алба бүрт нэг нэмэлт query явна
         $departmentList = Department::withCount('employees')
+            ->with(['employees', 'menu'])
             ->latest()
             ->paginate(20);
         $departments = Department::all();

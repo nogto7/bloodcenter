@@ -22,123 +22,126 @@
 <div class="admin_file_wrap">
     <div class="file_content">
         <h2>Алба</h2>
-        <div class="table_wrap">
-            <table class="table_content">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th style="width: 130px">Дараалал</th>
-                        <th>Зураг</th>
-                        <th>Гарчиг</th>
-                        <th>Агуулга</th>
-                        <th>Үүсгэсэн огноо</th>
-                        <th>Нийт ажилчид</th>
-                        <th>Үйлдэл</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($departmentList as $key => $item)
-                    <tr>
-                        <td style="width: 40px">{{ $departmentList->firstItem() + $key }}</td>
-                        <td style="width: 130px">
-                            {{-- Жагсаалт хуудаслагдсан бөгөөд цэс бүрээр тусдаа
-                                 дугаарлагддаг тул ирмэгийг урьдчилж мэдэхгүй --}}
-                            @include('admin.partials.order_move', [
-                                'type' => 'department',
-                                'id' => $item->id,
-                                'first' => false,
-                                'last' => false,
-                            ])
-                        </td>
-                        <td>
-                            @if($item->cover_image)
-                            <div class="img_block"><img src="/{{ $item->cover_image }}" alt=""></div>
-                            @else
-                            <div class="img_block"><img src="/images/not_image.png" alt=""></div>
-                            @endif
-                        </td>
-                        <td>
-                            {{ $item->name }}
-                            @unless($item->is_active)
-                                <span class="status status_danger">Идэвхгүй</span>
-                            @endunless
-                        </td>
-                        <td>{{ strip_tags(Str::limit($item->content, 240)) }}</td>
-                        <td>{{ $item->created_at }}</td>
-                        <td>
-                            <div class="dfc">{{ $item->employees_count }} @if( $item->color ) <span class="department_color" style="background: {{ $item->color }}"></span> @endif</div>
-                        </td>
-                        <td>
-                            <div class="dfc">
-                                <a href="{{ route('admin.department.edit', $item->id) }}" class="f_f_button f_edit"><span></span>Засах</a>
-                                {{-- <button 
-                                    class="f_f_button f_edit edit-btn department_edit"
-                                    data-id="{{ $item->id }}">
-                                    <span></span>Засах
-                                </button> --}}
-                                <form action="{{ route('admin.department.destroy', $item) }}" method="POST" style="display:inline-block;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="f_f_button f_delete ml1" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')"><span></span>Устгах</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    
-                    {{-- Ажилчдын нэрийг position-аар бүлэглэж жагсаах --}}
-                    @if($item->employees->isNotEmpty())
-                    <tr>
-                        <td colspan="8">
-                            @foreach($item->employees->groupBy(function ($e) { return $e->position ?: 'Бусад'; }) as $position => $employees)
-                                <div class="emp_position_group">
-                                    <h4 class="emp_position_title">{{ $position }} <small>({{ $employees->count() }})</small></h4>
-                                    <ul class="ad_emp_list">
-                                        @foreach($employees as $emp)
-                                            <li>
-                                                <div class="img_block"><img src="{{ asset($emp->photo) }}" alt="{{ $emp->fullname }}"></div>
-                                                <div class="emp_desc">
-                                                    <h3>{{ $emp->fullname }}</h3>
-                                                    <p>{{ $emp->position }}</p>
-                                                    <div class="emp_other">
-                                                        <b>{{ $emp->phone }}</b>
-                                                        <span>{{ $emp->email }}</span>
-                                                    </div>
-                                                </div>
-                                                <div class="dfc mt1">
-                                                    <small class="emp_order_badge">№ {{ $emp->order }}</small>
-                                                    <button
-                                                        type="button"
-                                                        class="f_f_button f_edit edit-employee-btn ml1"
-                                                        data-id="{{ $emp->id }}"><span></span>
-                                                    </button>
-                                                    <form action="{{ route('admin.employee.destroy', $emp) }}" method="POST" style="display:inline-block;">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="f_f_button f_delete ml1" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')">
-                                                            <span></span>
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endforeach
-                        </td>
-                    </tr>
-                    @else
-                    <tr>
-                        <td colspan="8"><span>Ажилчин байхгүй</span></td>
-                    </tr>
-                    @endif
-                    @empty
-                    <tr>
-                        <td colspan="8">Алба олдсонгүй</td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+
+        @if($departmentList->isEmpty())
+            <p class="dept_empty">Алба олдсонгүй. Дээрх "Алба нэмэх" товчоор эхлүүлнэ үү.</p>
+        @else
+        {{-- Алба бүрийг доош нь нийлүүлэхийн оронд табаар сольж харуулна:
+             ажилчдын жагсаалт нь урт тул бүгдийг нэг дор гаргахад хуудас
+             хэт уртасдаг байв. --}}
+        <div class="dept_tabs" role="tablist" aria-label="Албад">
+            @foreach ($departmentList as $key => $item)
+            <button type="button"
+                    class="dept_tab{{ $key === 0 ? ' is_on' : '' }}"
+                    role="tab"
+                    id="dept_tab_{{ $item->id }}"
+                    aria-controls="dept_panel_{{ $item->id }}"
+                    aria-selected="{{ $key === 0 ? 'true' : 'false' }}"
+                    tabindex="{{ $key === 0 ? '0' : '-1' }}"
+                    data-dept="{{ $item->id }}">
+                @if($item->color)
+                    <span class="dept_dot" style="background: {{ $item->color }}"></span>
+                @endif
+                <span class="dept_tab_name">{{ $item->name }}</span>
+                <small class="dept_tab_count">{{ $item->employees_count }}</small>
+                @unless($item->is_active)
+                    <span class="dept_tab_off" title="Идэвхгүй"></span>
+                @endunless
+            </button>
+            @endforeach
         </div>
+
+        @foreach ($departmentList as $key => $item)
+        <section class="dept_panel{{ $key === 0 ? ' is_on' : '' }}"
+                 id="dept_panel_{{ $item->id }}"
+                 role="tabpanel"
+                 aria-labelledby="dept_tab_{{ $item->id }}"
+                 @if($key !== 0) hidden @endif>
+
+            <div class="dept_head">
+                <div class="img_block">
+                    <img src="{{ $item->cover_image ? '/'.$item->cover_image : '/images/not_image.png' }}" alt="">
+                </div>
+                <div class="dept_meta">
+                    <h3>
+                        {{ $item->name }}
+                        @unless($item->is_active)
+                            <span class="status status_danger">Идэвхгүй</span>
+                        @endunless
+                    </h3>
+                    <p class="dept_sub">
+                        <span>{{ $item->employees_count }} ажилтан</span>
+                        @if(optional($item->menu)->title)
+                            <span>{{ $item->menu->title }}</span>
+                        @endif
+                        <span>{{ $item->created_at?->format('Y-m-d') }}</span>
+                    </p>
+                </div>
+                <div class="dept_actions dfc">
+                    {{-- Жагсаалт хуудаслагдсан тул ирмэгийг урьдчилж мэдэхгүй --}}
+                    @include('admin.partials.order_move', [
+                        'type' => 'department',
+                        'id' => $item->id,
+                        'first' => false,
+                        'last' => false,
+                    ])
+                    <a href="{{ route('admin.department.edit', $item->id) }}" class="f_f_button f_edit ml1"><span></span>Засах</a>
+                    <form action="{{ route('admin.department.destroy', $item) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="f_f_button f_delete ml1" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')"><span></span>Устгах</button>
+                    </form>
+                </div>
+            </div>
+
+            @if(trim(strip_tags($item->content ?? '')) !== '')
+            <p class="dept_about">{{ Str::limit(strip_tags($item->content), 400) }}</p>
+            @endif
+
+            {{-- Мөр бүр албан тушаалаа өөрөө харуулдаг тул албан тушаалаар
+                 бүлэглэх нь гарчиг бүрт нэг хүн ногдуулж, хуудсыг уртасгаж
+                 байв. --}}
+            @forelse($item->employees as $emp)
+                @if($loop->first)<ul class="ad_emp_list">@endif
+                <li>
+                    <div class="img_block"><img src="{{ asset($emp->photo) }}" alt="{{ $emp->fullname }}"></div>
+                    <div class="emp_desc">
+                        <h3>{{ $emp->fullname }}</h3>
+                        <p>{{ $emp->position }}</p>
+                        {{-- Хоосон утас, и-мэйл нь тусгаарлах цэгээ дангаар нь
+                             үлдээдэг тул байгаа үед нь л гаргана --}}
+                        <div class="emp_other">
+                            @if($emp->phone)<b>{{ $emp->phone }}</b>@endif
+                            @if($emp->email)<span>{{ $emp->email }}</span>@endif
+                        </div>
+                    </div>
+                    <div class="dfc mt1">
+                        <small class="emp_order_badge">№ {{ $emp->order }}</small>
+                        <button type="button"
+                                class="f_f_button f_edit edit-employee-btn ml1"
+                                title="Засах"
+                                data-id="{{ $emp->id }}"><span></span>
+                        </button>
+                        <form action="{{ route('admin.employee.destroy', $emp) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="f_f_button f_delete ml1" title="Устгах" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')">
+                                <span></span>
+                            </button>
+                        </form>
+                    </div>
+                </li>
+                @if($loop->last)</ul>@endif
+            @empty
+                <p class="dept_empty">Энэ албанд ажилтан бүртгэгдээгүй байна.</p>
+            @endforelse
+        </section>
+        @endforeach
+
+        @if($departmentList->hasPages())
+            <div class="dept_pager">{{ $departmentList->links() }}</div>
+        @endif
+        @endif
     </div>
 </div>
 
@@ -331,6 +334,56 @@
 
 {{-- {{ $item->links() }} --}}
 @include('admin.partials.tinymce', ['uploadUrl' => route('admin.department.upload')])
+
+<script>
+    // ── Албадын таб ──
+    // Ажилчдыг засахад хуудас дахин ачаалагддаг тул сонгосон албыг
+    // сануулж, буцаж ирэхэд тэр дээрээ үлдэнэ.
+    (function () {
+        const tabs = [...document.querySelectorAll('.dept_tab')];
+        if (!tabs.length) return;
+
+        const KEY = 'admin_dept_tab';
+
+        function show(id, remember) {
+            tabs.forEach(t => {
+                const on = t.dataset.dept === String(id);
+                t.classList.toggle('is_on', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+            });
+            document.querySelectorAll('.dept_panel').forEach(p => {
+                const on = p.id === 'dept_panel_' + id;
+                p.classList.toggle('is_on', on);
+                p.hidden = !on;
+            });
+            if (remember) {
+                try { sessionStorage.setItem(KEY, id); } catch (e) {}
+            }
+        }
+
+        tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.dept, true)));
+
+        // Сум товчоор табуудын хооронд шилжинэ
+        document.querySelector('.dept_tabs').addEventListener('keydown', e => {
+            const i = tabs.indexOf(document.activeElement);
+            if (i < 0) return;
+            let next = null;
+            if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            if (e.key === 'ArrowLeft')  next = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (e.key === 'Home')       next = tabs[0];
+            if (e.key === 'End')        next = tabs[tabs.length - 1];
+            if (!next) return;
+            e.preventDefault();
+            next.focus();
+            show(next.dataset.dept, true);
+        });
+
+        let saved = null;
+        try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+        if (saved && tabs.some(t => t.dataset.dept === saved)) show(saved, false);
+    })();
+</script>
 
 <script>
     // Зураг сонгоход preview-г шинэчилнэ (нэмэх болон засах modal)

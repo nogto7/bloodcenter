@@ -1031,3 +1031,113 @@ select{ border-radius:0 }
 .news_content li > a[href],
 .show_text li > a[href]{ padding-left:24px; background-size:15px 15px }
 }
+
+/* ── Албаны бүрэлдэхүүн ──
+   Од тэмдэг, бүтэн өргөний өнгөт зураас хоёр нь албан тушаалын бичигтэй
+   давхардаж, даргын карт ганцаараа 1/4 баганад сууж байв. Албаны өнгийг
+   жижиг тэмдгээр үлдээв. */
+.employees .emp_heading{
+    margin:40px 0 20px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--rd-line);
+    font-size:18px;
+    font-weight:600;
+    color:var(--rd-ink);
+}
+
+/* Албаны өнгө: бүтэн доод зураасны оронд богино тэмдэг.
+   style.css:4304 нь .employee_list .employee_item span гэж (0,2,1)
+   жинтэй бичсэн тул гурван классаар дарна. */
+.employees .emp_lead .emp_mark,
+.employees .employee_list .employee_item .emp_mark{
+    position:absolute;
+    left:16px;
+    right:auto;
+    bottom:14px;
+    width:24px;
+    height:3px;
+    display:block;
+}
+
+/* ── Албаны дарга ──
+   Ганц карт 1/4 баганад сууж, баруун тал нь хоосон үлддэг байв.
+   Бүтэн өргөний мөр болгоход удирдлага нь багийнхаа дээр байгаа нь
+   тэмдэг, одны оронд зохиомжоороо уншигдана. */
+.employees .emp_lead{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px 24px;
+    padding:18px 16px 28px;
+    border:1px solid var(--rd-line);
+    background-color:#fff;
+}
+.employees .emp_lead .emp_info h4{
+    font-size:19px;
+    font-weight:600;
+    color:var(--rd-ink);
+}
+.employees .emp_lead .emp_info p{
+    margin-top:4px;
+    color:var(--rd-muted);
+    font-size:13px;
+    line-height:1.5;
+}
+/* Холбоо барих нь мөрийн нөгөө үзүүрт */
+.employees .emp_lead .emp_contact{
+    margin-top:0;
+    justify-content:flex-end;
+}
+.employees .emp_contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 16px;
+    margin-top:8px;
+}
+.employees .emp_contact a{
+    color:var(--rd-muted);
+    font-size:13px;
+}
+.employees .emp_contact a:hover{
+    color:var(--rd-red);
+    text-decoration:underline;
+}
+
+/* ── Бусад ажилтан ── */
+.employees .emp_lead + .emp_lead{ margin-top:12px }
+.employees .employee_list{
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+    margin-top:16px;
+}
+.employees .employee_list .employee_item{
+    padding:16px 16px 28px;
+    border:1px solid var(--rd-line);
+    transition:border-color .15s;
+}
+.employees .employee_list .employee_item:hover{
+    box-shadow:none;
+    border-color:var(--rd-ink);
+}
+.employees .employee_list .employee_item .emp_info{ text-align:left }
+.employees .employee_list .employee_item .emp_info h4{
+    margin-bottom:4px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--rd-ink);
+}
+.employees .employee_list .employee_item .emp_info p{
+    color:var(--rd-muted);
+    font-size:13px;
+    line-height:1.45;
+}
+
+@media (max-width:1024px){
+    .employees .employee_list{ grid-template-columns:repeat(3, 1fr) }
+}
+@media (max-width:720px){
+    .employees .employee_list{ grid-template-columns:repeat(2, 1fr) }
+    .employees .emp_heading{ margin-top:32px }
+}

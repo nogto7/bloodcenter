@@ -61,23 +61,29 @@
                         <div class="employees">
                             @if($department && $department->employees->count())
                                 @php
-                                    $chiefs = $department->employees->filter(fn ($e) => mb_stripos((string) $e->position, 'дарга') !== false);
-                                    $others = $department->employees->reject(fn ($e) => mb_stripos((string) $e->position, 'дарга') !== false);
+                                    $isChief = fn ($e) => mb_stripos((string) $e->position, 'дарга') !== false;
+                                    $chiefs = $department->employees->filter($isChief);
+                                    $others = $department->employees->reject($isChief);
                                 @endphp
 
-                                @if($chiefs->isNotEmpty())
-                                    <div class="employee_list chief_section">
-                                        @foreach($chiefs as $emp)
-                                            <div class="employee_item is_chief">
-                                                <div class="emp_info">
-                                                    <h4>{{ $emp->fullname }}</h4>
-                                                    <p>{{ $emp->position }}</p>
-                                                </div>
-                                                <span style="background-color: {{ $department->color }}"></span>
-                                            </div>
-                                        @endforeach
+                                <h2 class="emp_heading">Албаны бүрэлдэхүүн</h2>
+
+                                @foreach($chiefs as $emp)
+                                    <div class="emp_lead">
+                                        <div class="emp_info">
+                                            <h4>{{ $emp->fullname }}</h4>
+                                            <p>{{ $emp->position }}</p>
+                                            @if($emp->phone || $emp->email)
+                                            <p class="emp_contact">
+                                                @if($emp->phone)<a href="tel:{{ $emp->phone }}">{{ $emp->phone }}</a>@endif
+                                                @if($emp->email)<a href="mailto:{{ $emp->email }}">{{ $emp->email }}</a>@endif
+                                            </p>
+                                            @endif
+                                        </div>
+                                        {{-- Албаны өнгийг бүтэн зураасаар биш, жижиг тэмдгээр --}}
+                                        <span class="emp_mark" style="background-color: {{ $department->color }}"></span>
                                     </div>
-                                @endif
+                                @endforeach
 
                                 @if($others->isNotEmpty())
                                     <div class="employee_list">
@@ -87,7 +93,7 @@
                                                     <h4>{{ $emp->fullname }}</h4>
                                                     <p>{{ $emp->position }}</p>
                                                 </div>
-                                                <span style="background-color: {{ $department->color }}"></span>
+                                                <span class="emp_mark" style="background-color: {{ $department->color }}"></span>
                                             </div>
                                         @endforeach
                                     </div>
