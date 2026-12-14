@@ -16,9 +16,9 @@
     </div>
 </div>
 
-<div class="section_container section_container_wide">
+<div class="section_container">
     <div class="section_line">
-        <div class="admin_form admin_form_wide">
+        <div class="admin_form">
             @if($errors->any())
                 <div class="alert alert-danger">
                     <ul>

@@ -17,9 +17,9 @@
     </div>
 </div>
 
-<div class="section_container section_container_wide">
+<div class="section_container">
     <div class="section_line">
-        <div class="admin_form admin_form_wide">
+        <div class="admin_form">
             @if($errors->any())
                 <div class="alert alert-danger">
                     <ul>
@@ -152,9 +152,9 @@
     </div>
 </div>
 
-<div class="section_container section_container_wide">
+<div class="section_container">
     <div class="section_line">
-        <div class="admin_form admin_form_wide">
+        <div class="admin_form">
             <h1 class="title">Дэд мэдээлэл нэмэх</h1>
             <p class="mb2">Хөтөлбөрийн хуваарь, талархал хүртэгчид, зургийн цомгийг нэг нэгээр нэмнэ.</p>
 
@@ -225,9 +225,9 @@
     </div>
 </div>
 
-<div class="section_container section_container_wide">
+<div class="section_container">
     <div class="section_line">
-        <div class="admin_form admin_form_wide">
+        <div class="admin_form">
             <h1 class="title">Оруулсан дэд мэдээлэл</h1>
         @foreach($types as $typeKey => $typeLabel)
         <div class="tp_admin_group">

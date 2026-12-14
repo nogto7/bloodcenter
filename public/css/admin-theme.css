@@ -10,7 +10,7 @@
    ============================================================ */
 
 .adminpanel{
-    --ad-page:#fafafa;      /* хуудасны дэвсгэр */
+    --ad-page:#f1f2f5;      /* хуудасны дэвсгэр */
     --ad-surface:#ffffff;   /* карт, хүснэгт, хөмсөг */
     --ad-ink:#09090b;       /* үндсэн бичвэр */
     --ad-muted:#71717a;     /* тайлбар, шошго */
@@ -31,6 +31,10 @@
 }
 
 /* ── Суурь ── */
+/* body-гээс богино хуудсанд html-ийн цагаан дэвсгэр гарч ирдэг */
+html:has(body.adminpanel){
+    background-color:var(--ad-page);
+}
 body.adminpanel{
     background-color:var(--ad-page);
     color:var(--ad-ink);
@@ -344,23 +348,73 @@ body.adminpanel{
    баганатай маягт бүхий хуудсанд тэр нь давчуу тул /admin/menus шиг
    бүтэн өргөнтэй болгоно. */
 
-/* Карт нь section_container > section_line > admin_form гэсэн гурван
+/* ── Админы бүх хуудасны зай ──
+   Карт нь section_container > section_line > admin_form гэсэн гурван
    давхар сав. Тус бүр нь зай нэмдэг тул дээрээсээ 86px, хажуугаасаа
-   50px болж тэгш бус болж байв. Зайг зөвхөн картад нэг удаа өгнө. */
-.adminpanel .section_container_wide{
+   50px болж тэгш бус болж байв. Зайг зөвхөн картад нэг удаа өгнө.
+   .section_container нь 1180px-ээр тогтсон, хажуудаа 90px зайтай
+   байсныг ч энд авна — бүх хуудас баганыхаа өргөнийг эзэлнэ. */
+.adminpanel .section_container{
     width:auto;
-    margin-left:24px;
-    margin-right:24px;
+    margin-left:16px;
+    margin-right:16px;
     padding:24px;
 }
-.adminpanel .section_container_wide > .section_line{
+.adminpanel .section_container > .section_line{
     padding:0;
 }
-.adminpanel .section_container_wide .admin_form_wide{
+.adminpanel .section_container .admin_form{
     max-width:none;
     padding:0;
+    /* Картын дотор өөрийн хүрээтэй байсан тул хоёр зураас зэрэгцэнэ */
+    border:0;
+    background:none;
+    box-shadow:none;
 }
-/* Хоёр картын хооронд зай */
-.adminpanel .section_container_wide + .section_container_wide{
-    margin-top:24px;
+.adminpanel .section_container + .section_container{
+    margin-top:16px;
+}
+
+/* Жагсаалтын хуудсууд: карт нь баганынхаа ирмэгт тулдаг байв.
+   Файлын удирдлага (.file_manager) нь 100vh-ээс тооцсон өндөртэй
+   тусдаа зохиомжтой тул үүнд хамаарахгүй. */
+.adminpanel .admin_file_wrap:not(.file_manager){
+    margin-left:16px;
+    margin-right:16px;
+}
+.adminpanel .admin_file_wrap:not(.file_manager) > .file_content{
+    padding:24px;
+}
+
+/* Хөмсөгний мөр fixed бөгөөд 108px дээр дуусдаг. Карт 52+53=105-аас
+   эхэлж 3px давхарлаж байв. Мөрийн доор 16px зай үлдээнэ. */
+.adminpanel .admin_root + .section_container,
+.adminpanel .admin_file_wrap{
+    margin-top:72px;
+}
+/* Файлын удирдлага: түүний хөмсөгний мөр (.folder_header) өндөр бөгөөд
+   116px дээр дуусдаг. Доор нь 10px зай үлдээнэ: 52 + 74 = 126.
+   Үлдсэн өндрийг дүүргэдэг тул доош шилжсэн хэмжээгээрээ намсана —
+   эс бөгөөс доод ирмэгээс халина. */
+.adminpanel .file_manager{
+    margin-top:74px;
+    height:calc(100vh - 126px);
+}
+
+/* ── Давхар хүрээ ──
+   .section_container, .admin_file_wrap, .table_wrap гурвуулаа хүрээ
+   зурдаг тул үүрлэхэд хоёр зураас зэрэгцэн харагдана. Дотор нь орсон
+   хүснэгт хүрээгээ хаяна — гаднах карт нь хилийг нь аль хэдийн зурсан. */
+.adminpanel .section_container .table_wrap,
+.adminpanel .admin_file_wrap .table_wrap{
+    border:0;
+    border-radius:0;
+    background:none;
+    padding:0;
+}
+/* Дэд мөрүүд өөрийн хүснэгтэд ордог бөгөөд үндсэн загвар түүнд хүрээ
+   өгдөг. Үүрлэлтийг нэр нь догол болон "└" тэмдгээр аль хэдийн
+   харуулж байгаа тул зураас нь илүүц. */
+.adminpanel .table_content tbody tr td .table_content{
+    border:0;
 }
