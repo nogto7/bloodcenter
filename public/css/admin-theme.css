@@ -318,3 +318,20 @@ body.adminpanel{
 .adminpanel .table_wrap table{
     min-width:max-content;
 }
+
+/* ── Checkbox: тэмдэг, бичиг хоёр нэг мөрөнд ──
+   .form_item бол grid-ийн нүд тул хажуугийн өндөр баганын мөрөнд
+   суналтанд орно. Дотор нь байгаа шошго ч суналтанд орж, бичиг нь
+   голдоо тогтохад .form-checkmark (position:absolute; top:0) дээрээ
+   үлддэг байв. align-self:start-оор шошго өөрийн өндрөөр үлдэнэ. */
+.adminpanel .form-checkbox-label,
+.adminpanel .form-radiobox-label{
+    align-self:start;
+    align-items:center;
+    min-height:20px;
+}
+/* Хоёр checkbox дараалвал хооронд нь зай */
+.adminpanel .form-checkbox-label + .form-checkbox-label,
+.adminpanel .form-radiobox-label + .form-radiobox-label{
+    margin-top:10px;
+}

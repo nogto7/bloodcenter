@@ -30,7 +30,7 @@ class OrderController extends Controller
         'group' => [Group::class, 'sort', ['menu_id']],
         'group_item' => [GroupItem::class, 'sort', ['group_id']],
         'department' => [Department::class, 'order', ['menu_id']],
-        'thanksgiving' => [ThanksgivingItem::class, 'sort', ['type']],
+        'thanksgiving' => [ThanksgivingItem::class, 'sort', ['event_id', 'type']],
         'faq' => [Faq::class, 'sort', []],
         'folder' => [Folder::class, 'sort', ['parent_id']],
     ];

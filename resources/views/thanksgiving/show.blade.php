@@ -78,6 +78,23 @@
             <div class="tp_empty">Мэдээлэл шинэчлэгдэж байна.</div>
             @endif
 
+            {{-- Бусад жилүүдийн арга хэмжээ --}}
+            @if(isset($others) && $others->isNotEmpty())
+            <div class="tp_block tp_years">
+                <h3 class="tp_block_title">Бусад жил</h3>
+                <ul class="tp_year_list">
+                    @foreach($others as $other)
+                    <li>
+                        <a href="{{ route('thanksgiving.year', $other->year) }}">
+                            <strong>{{ $other->year }}</strong>
+                            <span>{{ $other->title ?: 'Талархлын өдөр' }}</span>
+                        </a>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
+
             </div>
         </div>
     </div>

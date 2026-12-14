@@ -11,6 +11,7 @@
         <div class="fline_header dfc">
             <div class="folder_file dfc">
                 <a href="{{ route('thanksgiving.show') }}" target="_blank" class="f_f_button f_file"><span></span>Хуудсыг харах</a>
+                <button type="button" class="f_f_button f_file ml1" data-bs-toggle="modal" data-bs-target="#addEvent"><span></span>Арга хэмжээ нэмэх</button>
             </div>
         </div>
     </div>
@@ -29,260 +30,125 @@
                 </div>
             @endif
 
-            <h1 class="title">Хуудасны ерөнхий мэдээлэл</h1>
-            <p class="mb2">Доорх мэдээлэл нүүр хуудасны булан болон <b>/talarkhal</b> дэлгэрэнгүй хуудсанд харагдана.</p>
+            <h1 class="title">Талархлын өдрийн арга хэмжээ</h1>
+            <p class="mb2">Жил бүрийн арга хэмжээ тус тусдаа бүртгэгдэнэ. Нэг дээр нь дарж мэдээлэл, хөтөлбөр, талархал хүртэгчид, видеог нь оруулна.</p>
 
-            <form action="{{ route('admin.thanksgiving.update') }}" method="POST" enctype="multipart/form-data">
+            @forelse($groups as $modeKey => $list)
+            <div class="tp_admin_group">
+                <h3 class="tp_admin_subtitle">{{ $modes[$modeKey] }}</h3>
+                <div class="table_wrap">
+                <table class="table_content">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px">#</th>
+                            <th style="width: 90px">Он</th>
+                            <th>Гарчиг</th>
+                            <th style="width: 180px">Огноо</th>
+                            <th style="width: 110px">Мэдээлэл</th>
+                            <th style="width: 190px">Төлөв</th>
+                            <th style="width: 180px">Үйлдэл</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($list as $key => $event)
+                        <tr>
+                            <td>{{ $key + 1 }}</td>
+                            <td><b>{{ $event->year }}</b></td>
+                            <td>
+                                <a href="{{ route('admin.thanksgiving.edit', $event) }}">{{ $event->title ?: 'Гарчиг ороогүй' }}</a>
+                            </td>
+                            <td>{{ $event->event_date ? \App\Support\Thanksgiving::formatDate($event->event_date->format('Y-m-d')) : '—' }}</td>
+                            <td>{{ $event->items_count }} зүйл</td>
+                            <td>
+                                @if($event->is_published)
+                                    <span class="status status_success">Нийтэд харагдана</span>
+                                @else
+                                    <span class="status status_waiting">Нуугдсан</span>
+                                @endif
+                                @if($event->is_featured)
+                                    <span class="status status_success">Нүүрэнд</span>
+                                @endif
+                            </td>
+                            <td>
+                                <div class="dfc">
+                                    <a href="{{ route('admin.thanksgiving.edit', $event) }}" class="f_f_button f_edit"><span></span>Засах</a>
+                                    <form action="{{ route('admin.thanksgiving.destroy', $event) }}" method="POST" style="display:inline-block;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="f_f_button f_delete ml1"
+                                            onclick="return confirm('{{ $event->year }} оны арга хэмжээг доторх {{ $event->items_count }} зүйлтэй нь устгах уу? Үүнийг буцаах боломжгүй.')"><span></span>Устгах</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="7">Энд арга хэмжээ алга</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            @empty
+            <p>Арга хэмжээ бүртгэгдээгүй байна.</p>
+            @endforelse
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addEvent" tabindex="-1" aria-labelledby="transfusionModal" aria-hidden="true" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="core_modal">
+            <div class="modal_header">
+                <h2>Арга хэмжээ нэмэх</h2>
+            </div>
+            <form action="{{ route('admin.thanksgiving.store') }}" method="POST">
                 @csrf
-                <div class="form_item">
-                    <label class="form-checkbox-label">
-                        <input type="checkbox" name="thanksgiving_active" value="1" class="form-checkbox hidden"
-                            {{ old('thanksgiving_active', $settings['thanksgiving_active']) == '1' ? 'checked' : '' }}>
-                        <span class="form-checkmark"></span>
-                        <span class="label-text">Нүүр хуудсанд буланг харуулах</span>
-                    </label>
-                    <div class="__text_desc">
-                        <small>Тэмдэглэхгүй бол нүүр хуудсанд харагдахгүй. Дэлгэрэнгүй хуудас нь линкээрээ үргэлж нээгдэнэ.</small>
+                <div class="modal_main">
+                    <div class="dg g2 gap1">
+                        <div class="form_item">
+                            <label class="form_label">Он</label>
+                            <input type="number" name="year" class="form_input" min="2000" max="2100"
+                                value="{{ old('year', $nextYear) }}">
+                        </div>
+                        <div class="form_item">
+                            <label class="form_label">Төлөв</label>
+                            <select name="mode" class="form_select">
+                                @foreach($modes as $key => $label)
+                                    <option value="{{ $key }}" {{ old('mode', 'upcoming') == $key ? 'selected' : '' }}>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
-                </div>
-
-                <div class="form_item">
-                    <label class="form_label">Арга хэмжээний төлөв</label>
-                    <select name="thanksgiving_mode" class="form_select">
-                        @foreach($modes as $key => $label)
-                            <option value="{{ $key }}" {{ old('thanksgiving_mode', $settings['thanksgiving_mode'] ?: 'past') == $key ? 'selected' : '' }}>{{ $label }}</option>
-                        @endforeach
-                    </select>
-                    <div class="__text_desc">
-                        <small>"Болж өнгөрсөн" үед видео, зураг нь эхэнд харагдаж, "Тоймыг үзэх" товч гарна. "Удахгүй болох" үед хөтөлбөр эхэнд харагдана.</small>
-                    </div>
-                </div>
-
-                <div class="dg g2 gap1">
                     <div class="form_item">
                         <label class="form_label">Гарчиг</label>
-                        <input type="text" name="thanksgiving_title" class="form_input"
-                            value="{{ old('thanksgiving_title', $settings['thanksgiving_title']) }}"
+                        <input type="text" name="title" class="form_input" value="{{ old('title') }}"
                             placeholder="Жишээ: Донорын талархлын өдөр">
                     </div>
                     <div class="form_item">
-                        <label class="form_label">Жижиг хаяг /badge/</label>
-                        <input type="text" name="thanksgiving_badge" class="form_input"
-                            value="{{ old('thanksgiving_badge', $settings['thanksgiving_badge']) }}"
-                            placeholder="Жишээ: Тойм, Арга хэмжээ">
-                    </div>
-                </div>
-
-                <div class="form_item">
-                    <label class="form_label">Товч тайлбар</label>
-                    <textarea name="thanksgiving_short_desc" class="form_textarea"
-                        placeholder="Нүүр хуудасны буланд харагдах 1-2 мөр тайлбар">{{ old('thanksgiving_short_desc', $settings['thanksgiving_short_desc']) }}</textarea>
-                </div>
-
-                <div class="dg g3 gap1">
-                    <div class="form_item">
                         <label class="form_label">Огноо</label>
-                        <input type="date" name="thanksgiving_event_date" class="form_input"
-                            value="{{ old('thanksgiving_event_date', $settings['thanksgiving_event_date']) }}">
+                        <input type="date" name="event_date" class="form_input" value="{{ old('event_date') }}">
                     </div>
                     <div class="form_item">
-                        <label class="form_label">Цаг</label>
-                        <input type="text" name="thanksgiving_event_time" class="form_input"
-                            value="{{ old('thanksgiving_event_time', $settings['thanksgiving_event_time']) }}"
-                            placeholder="Жишээ: 10:00 - 13:00">
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Байршил</label>
-                        <input type="text" name="thanksgiving_location" class="form_input"
-                            value="{{ old('thanksgiving_location', $settings['thanksgiving_location']) }}"
-                            placeholder="Жишээ: Төвийн хурлын танхим">
-                    </div>
-                </div>
-
-                <div class="form_item">
-                    <label class="form_label">Холбоо барих</label>
-                    <input type="text" name="thanksgiving_contact" class="form_input"
-                        value="{{ old('thanksgiving_contact', $settings['thanksgiving_contact']) }}"
-                        placeholder="Жишээ: 7011-2857 (Цус донор зохион байгуулалтын алба)">
-                </div>
-
-                <div class="form_item">
-                    <label class="form_label">Үндсэн зураг</label>
-                    @if($settings['thanksgiving_image'])
-                        <div class="admin_thumb">
-                            <div class="img_block"><img src="{{ asset($settings['thanksgiving_image']) }}" alt=""></div>
-                        </div>
                         <label class="form-checkbox-label">
-                            <input type="checkbox" name="remove_image" value="1" class="form-checkbox hidden">
+                            <input type="checkbox" name="is_published" value="1" class="form-checkbox hidden" checked>
                             <span class="form-checkmark"></span>
-                            <span class="label-text">Одоогийн зургийг устгах</span>
+                            <span class="label-text">Нийтэд харагдана</span>
                         </label>
-                    @endif
-                    <input type="file" name="image" class="form_input" accept="image/*">
+                    </div>
                     <div class="__text_desc">
-                        <small>jpg, png, webp. Хамгийн багадаа 1200px өргөнтэй зураг сонговол тод харагдана.</small>
+                        <small>Үүсгэсний дараа дэлгэрэнгүй мэдээлэл, хөтөлбөр, талархал хүртэгчид, видеог нь оруулна.</small>
                     </div>
                 </div>
-
-                <div class="form_item">
-                    <label class="form_label">Дэлгэрэнгүй агуулга</label>
-                    <textarea name="thanksgiving_content" id="thanksgiving_content">{{ old('thanksgiving_content', $settings['thanksgiving_content']) }}</textarea>
+                <div class="modal_footer">
+                    <div class="dfc jce">
+                        <button type="button" class="__btn" data-bs-dismiss="modal" aria-label="Close">Болих</button>
+                        <button type="submit" class="__btn btn_primary ml2">Үүсгэх</button>
+                    </div>
                 </div>
-
-                <button type="submit" class="__btn btn_primary">Хадгалах</button>
             </form>
         </div>
     </div>
 </div>
-
-<div class="section_container">
-    <div class="section_line">
-        <div class="admin_form">
-            <h1 class="title">Дэд мэдээлэл нэмэх</h1>
-            <p class="mb2">Хөтөлбөрийн хуваарь, талархал хүртэгчид, зургийн цомгийг нэг нэгээр нэмнэ.</p>
-
-            <form action="{{ route('admin.thanksgiving.items.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <div class="dg g2 gap1">
-                    <div class="form_item">
-                        <label class="form_label">Хэсэг</label>
-                        <select name="type" class="form_select">
-                            @foreach($types as $key => $label)
-                                <option value="{{ $key }}" {{ old('type') == $key ? 'selected' : '' }}>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Гарчиг / Нэр</label>
-                        <input type="text" name="title" class="form_input" value="{{ old('title') }}"
-                            placeholder="Жишээ: Нээлтийн үг">
-                    </div>
-                </div>
-                <div class="dg g3 gap1">
-                    <div class="form_item">
-                        <label class="form_label">Дэд гарчиг (цаг / албан тушаал)</label>
-                        <input type="text" name="subtitle" class="form_input" value="{{ old('subtitle') }}"
-                            placeholder="Жишээ: 10:00">
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Холбоос / YouTube линк</label>
-                        <input type="text" name="link" class="form_input" value="{{ old('link') }}"
-                            placeholder="https://www.youtube.com/watch?v=...">
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Дараалал</label>
-                        <input type="number" name="sort" class="form_input" value="{{ old('sort') }}" min="0" placeholder="Хоосон бол төгсгөлд">
-                    </div>
-                </div>
-                <div class="form_item">
-                    <label class="form_label">Байгууллага</label>
-                    <input type="text" name="organization" class="form_input" value="{{ old('organization') }}"
-                        placeholder="Жишээ: Эрүүл мэндийн яам">
-                    <div class="__text_desc">
-                        <small>Видеог байгууллага тус бүрээр нь бүлэглэж харуулахад ашиглана. Ижил нэрээр бичсэн видеонууд нэг бүлэгт орно.</small>
-                    </div>
-                </div>
-                <div class="form_item">
-                    <label class="form_label">Тайлбар</label>
-                    <textarea name="description" class="form_textarea" placeholder="Нэмэлт тайлбар">{{ old('description') }}</textarea>
-                </div>
-                <div class="dg g2 gap1">
-                    <div class="form_item">
-                        <label class="form_label">Зураг</label>
-                        <input type="file" name="image" class="form_input" accept="image/*">
-                        <div class="__text_desc">
-                            <small>Зургийн цомогт зураг шаардлагатай. Видеонд оруулбал гарчгийн дээр байгууллагын лого болж харагдана</small>
-                        </div>
-                    </div>
-                    <div class="form_item">
-                        <label class="form-checkbox-label">
-                            <input type="checkbox" name="is_active" value="1" class="form-checkbox hidden" checked>
-                            <span class="form-checkmark"></span>
-                            <span class="label-text">Идэвхтэй</span>
-                        </label>
-                    </div>
-                </div>
-                <button type="submit" class="__btn btn_primary">Нэмэх</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="section_container">
-    <div class="section_line">
-        <div class="admin_form">
-            <h1 class="title">Оруулсан дэд мэдээлэл</h1>
-        @foreach($types as $typeKey => $typeLabel)
-        <div class="tp_admin_group">
-            <h3 class="tp_admin_subtitle">{{ $typeLabel }}</h3>
-            <div class="table_wrap">
-            <table class="table_content">
-                <thead>
-                    <tr>
-                        <th style="width: 50px">#</th>
-                        <th style="width: 100px">Зураг</th>
-                        <th>Гарчиг</th>
-                        <th>Дэд гарчиг</th>
-                        <th>Байгууллага</th>
-                        <th style="width: 130px">Дараалал</th>
-                        <th style="width: 100px">Төлөв</th>
-                        <th style="width: 180px">Үйлдэл</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($items[$typeKey] as $key => $item)
-                    <tr>
-                        <td>{{ $key + 1 }}</td>
-                        <td>
-                            @if($item->image)
-                            <div class="img_block"><img src="{{ asset($item->image) }}" alt=""></div>
-                            @endif
-                        </td>
-                        <td>{{ $item->title }}</td>
-                        <td>{{ $item->subtitle }}</td>
-                        <td>{{ $item->organization }}</td>
-                        <td style="width: 130px">
-                            @include('admin.partials.order_move', [
-                                'type' => 'thanksgiving',
-                                'id' => $item->id,
-                                'first' => $key === 0,
-                                'last' => $key === count($items[$typeKey]) - 1,
-                            ])
-                        </td>
-                        <td>
-                            @if($item->is_active)
-                                <span class="status status_success">Идэвхтэй</span>
-                            @else
-                                <span class="status status_waiting">Идэвхгүй</span>
-                            @endif
-                        </td>
-                        <td>
-                            <div class="dfc">
-                                <a href="{{ route('admin.thanksgiving.items.edit', $item) }}" class="f_f_button f_edit"><span></span>Засах</a>
-                                <form action="{{ route('admin.thanksgiving.items.destroy', $item) }}" method="POST" style="display:inline-block;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="f_f_button f_delete ml1" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')"><span></span>Устгах</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="8">Мэдээлэл ороогүй байна</td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-            </div>
-        </div>
-        @endforeach
-        </div>
-    </div>
-</div>
-
-@include('admin.partials.tinymce', [
-    'selector' => '#thanksgiving_content',
-    'uploadUrl' => route('admin.thanksgiving.upload'),
-])
 @endsection

@@ -83,6 +83,9 @@ Route::get('/file/{id}', [PageController::class, 'fileShow'])->name('file.show')
 
 // Талархлын өдөр (дэлгэрэнгүй хуудас)
 Route::get('/talarkhal', [ThanksgivingController::class, 'show'])->name('thanksgiving.show');
+Route::get('/talarkhal/{year}', [ThanksgivingController::class, 'year'])
+    ->whereNumber('year')
+    ->name('thanksgiving.year');
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
 
@@ -191,13 +194,19 @@ Route::prefix('admin')
     Route::get('donor', [AdminDonorController::class, 'index'])->name('donor.index');
     Route::post('donor', [AdminDonorController::class, 'update'])->name('donor.update');
 
+    // Талархлын өдөр: жил бүрийн арга хэмжээ
     Route::get('thanksgiving', [AdminThanksgivingController::class, 'index'])->name('thanksgiving.index');
-    Route::post('thanksgiving', [AdminThanksgivingController::class, 'update'])->name('thanksgiving.update');
+    Route::post('thanksgiving', [AdminThanksgivingController::class, 'store'])->name('thanksgiving.store');
     Route::post('thanksgiving/upload', [AdminThanksgivingController::class, 'upload'])->name('thanksgiving.upload');
-    Route::post('thanksgiving/items', [AdminThanksgivingController::class, 'storeItem'])->name('thanksgiving.items.store');
+    // Дэд мэдээллийн замууд {event}-ээс өмнө байрлана, эс бөгөөс
+    // "items" гэсэн хэсгийг арга хэмжээний дугаар гэж уншина
     Route::get('thanksgiving/items/{item}/edit', [AdminThanksgivingController::class, 'editItem'])->name('thanksgiving.items.edit');
     Route::put('thanksgiving/items/{item}', [AdminThanksgivingController::class, 'updateItem'])->name('thanksgiving.items.update');
     Route::delete('thanksgiving/items/{item}', [AdminThanksgivingController::class, 'destroyItem'])->name('thanksgiving.items.destroy');
+    Route::get('thanksgiving/{event}', [AdminThanksgivingController::class, 'edit'])->whereNumber('event')->name('thanksgiving.edit');
+    Route::post('thanksgiving/{event}', [AdminThanksgivingController::class, 'update'])->whereNumber('event')->name('thanksgiving.update');
+    Route::delete('thanksgiving/{event}', [AdminThanksgivingController::class, 'destroy'])->whereNumber('event')->name('thanksgiving.destroy');
+    Route::post('thanksgiving/{event}/items', [AdminThanksgivingController::class, 'storeItem'])->whereNumber('event')->name('thanksgiving.items.store');
 
 });
 

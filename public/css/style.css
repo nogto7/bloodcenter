@@ -5290,6 +5290,33 @@ em i {
 .thanks_page .tp_block {
   margin-bottom: 50px;
 }
+/* Бусад жилийн жагсаалт */
+.thanks_page .tp_year_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.thanks_page .tp_year_list a {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--borderColor);
+  transition: border-color 0.15s linear;
+}
+.thanks_page .tp_year_list a:hover {
+  border-color: var(--primaryColor);
+}
+.thanks_page .tp_year_list strong {
+  display: block;
+  font-size: 20px;
+  color: var(--primaryColor);
+}
+.thanks_page .tp_year_list span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--textColor);
+}
+
 .thanks_page .tp_block_title {
   position: relative;
   font-size: 24px;

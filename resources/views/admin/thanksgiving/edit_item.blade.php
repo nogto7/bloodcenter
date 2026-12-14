@@ -5,6 +5,9 @@
         <div class="n_breadcrumb dfc">
             <ul>
                 <li><a href="{{ route('admin.thanksgiving.index') }}"><span class="bread_home"></span>Талархлын өдөр</a></li>
+                @if($event)
+                <li><a href="{{ route('admin.thanksgiving.edit', $event) }}">{{ $event->year }} он</a></li>
+                @endif
                 <li><p>Дэд мэдээлэл засах</p></li>
             </ul>
         </div>
@@ -91,7 +94,7 @@
                     </label>
                 </div>
                 <div class="dfc">
-                    <a href="{{ route('admin.thanksgiving.index') }}" class="__btn">Болих</a>
+                    <a href="{{ $event ? route('admin.thanksgiving.edit', $event) : route('admin.thanksgiving.index') }}" class="__btn">Болих</a>
                     <button type="submit" class="__btn btn_primary ml2">Хадгалах</button>
                 </div>
             </form>

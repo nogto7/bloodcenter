@@ -3,50 +3,67 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\SiteSetting;
+use App\Models\ThanksgivingEvent;
 use App\Models\ThanksgivingItem;
 use App\Services\ImageService;
+use App\Support\Ordering;
 use App\Support\Thanksgiving;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
-use App\Support\Ordering;
+use Illuminate\Validation\Rule;
 
 class AdminThanksgivingController extends Controller
 {
     /** Зураг хадгалах фолдер (public доторх) */
     private const IMAGE_DIR = 'uploads/thanksgiving';
 
-    /** Админы үндсэн хуудас: хуудасны тохиргоо + дэд жагсаалтууд */
+    /** Арга хэмжээнүүдийн жагсаалт: удахгүй болох нь дээр, өнгөрсөн нь доор */
     public function index()
     {
-        $settings = Thanksgiving::raw();
-        $items = Thanksgiving::items(false);
-        $types = ThanksgivingItem::types();
-        $modes = Thanksgiving::modes();
+        $events = ThanksgivingEvent::withCount('items')->newest()->get();
 
-        return view('admin.thanksgiving.index', compact('settings', 'items', 'types', 'modes'));
+        $groups = [
+            ThanksgivingEvent::MODE_UPCOMING => $events->where('mode', ThanksgivingEvent::MODE_UPCOMING)->values(),
+            ThanksgivingEvent::MODE_PAST => $events->where('mode', ThanksgivingEvent::MODE_PAST)->values(),
+        ];
+
+        $modes = ThanksgivingEvent::modes();
+        $nextYear = (int) (ThanksgivingEvent::max('year') ?: date('Y') - 1) + 1;
+
+        return view('admin.thanksgiving.index', compact('events', 'groups', 'modes', 'nextYear'));
     }
 
-    /** Хуудасны ерөнхий мэдээллийг хадгална */
-    public function update(Request $request, ImageService $imageService)
+    /** Нэг арга хэмжээний дэлгэрэнгүй: мэдээлэл + дэд жагсаалтууд */
+    public function edit(ThanksgivingEvent $event)
     {
-        $data = $request->validate([
-            'thanksgiving_active' => 'nullable|boolean',
-            'thanksgiving_mode' => 'nullable|in:'.implode(',', array_keys(Thanksgiving::modes())),
-            'thanksgiving_badge' => 'nullable|string|max:100',
-            'thanksgiving_title' => 'nullable|string|max:200',
-            'thanksgiving_short_desc' => 'nullable|string|max:500',
-            'thanksgiving_event_date' => 'nullable|date',
-            'thanksgiving_event_time' => 'nullable|string|max:100',
-            'thanksgiving_location' => 'nullable|string|max:300',
-            // site_settings.value нь TEXT (~64KB) тул хязгаар тавина
-            'thanksgiving_content' => 'nullable|string|max:60000',
-            'thanksgiving_contact' => 'nullable|string|max:300',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
-            'remove_image' => 'nullable|boolean',
-        ]);
+        $items = Thanksgiving::items($event, false);
+        $types = ThanksgivingItem::types();
+        $modes = ThanksgivingEvent::modes();
 
-        $image = SiteSetting::get('thanksgiving_image');
+        return view('admin.thanksgiving.edit', compact('event', 'items', 'types', 'modes'));
+    }
+
+    /** Шинэ арга хэмжээ үүсгэнэ */
+    public function store(Request $request)
+    {
+        $data = $this->validateEvent($request);
+
+        $event = ThanksgivingEvent::create($data);
+
+        $this->applyFeatured($request, $event);
+        Thanksgiving::forget();
+
+        return redirect()
+            ->route('admin.thanksgiving.edit', $event)
+            ->with('success', 'Арга хэмжээ үүслээ. Одоо мэдээллийг нь бөглөнө үү');
+    }
+
+    /** Арга хэмжээний мэдээллийг хадгална */
+    public function update(Request $request, ThanksgivingEvent $event, ImageService $imageService)
+    {
+        $data = $this->validateEvent($request, $event);
+
+        $image = $event->image;
 
         if ($request->boolean('remove_image')) {
             $this->deleteImage($image);
@@ -58,32 +75,45 @@ class AdminThanksgivingController extends Controller
             $image = $this->storeImage($request->file('image'), $imageService);
         }
 
-        SiteSetting::set('thanksgiving_image', $image);
-        SiteSetting::set('thanksgiving_active', $request->boolean('thanksgiving_active') ? '1' : '0');
+        $data['image'] = $image;
+        $event->update($data);
 
-        foreach (Thanksgiving::KEYS as $key) {
-            if (in_array($key, ['thanksgiving_image', 'thanksgiving_active'], true)) {
-                continue;
-            }
+        $this->applyFeatured($request, $event);
+        Thanksgiving::forget();
 
-            SiteSetting::set($key, $data[$key] ?? null);
+        return back()->with('success', 'Арга хэмжээний мэдээлэл хадгалагдлаа');
+    }
+
+    public function destroy(ThanksgivingEvent $event)
+    {
+        $this->deleteImage($event->image);
+
+        foreach ($event->items as $item) {
+            $this->deleteImage($item->image);
         }
+
+        $event->items()->delete();
+        $event->delete();
 
         Thanksgiving::forget();
 
-        return back()->with('success', 'Талархлын өдрийн мэдээлэл хадгалагдлаа');
+        return redirect()
+            ->route('admin.thanksgiving.index')
+            ->with('success', 'Арга хэмжээ устгагдлаа');
     }
 
-    /** Шинэ дэд мэдээлэл (хөтөлбөр / талархал хүртэгч / зураг) нэмэх */
-    public function storeItem(Request $request, ImageService $imageService)
+    /** Шинэ дэд мэдээлэл (хөтөлбөр / талархал хүртэгч / видео / зураг) нэмэх */
+    public function storeItem(Request $request, ThanksgivingEvent $event, ImageService $imageService)
     {
-        $data = $this->validateItem($request);
+        $data = $this->validateItem($request, $event);
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->storeImage($request->file('image'), $imageService);
         }
 
-        ThanksgivingItem::create($data);
+        $event->items()->create($data);
+
+        Thanksgiving::forget();
 
         return back()->with('success', 'Мэдээлэл нэмэгдлээ');
     }
@@ -91,13 +121,14 @@ class AdminThanksgivingController extends Controller
     public function editItem(ThanksgivingItem $item)
     {
         $types = ThanksgivingItem::types();
+        $event = $item->event;
 
-        return view('admin.thanksgiving.edit_item', compact('item', 'types'));
+        return view('admin.thanksgiving.edit_item', compact('item', 'types', 'event'));
     }
 
     public function updateItem(Request $request, ThanksgivingItem $item, ImageService $imageService)
     {
-        $data = $this->validateItem($request);
+        $data = $this->validateItem($request, $item->event);
 
         if ($request->boolean('remove_image')) {
             $this->deleteImage($item->image);
@@ -111,8 +142,10 @@ class AdminThanksgivingController extends Controller
 
         $item->update($data);
 
+        Thanksgiving::forget();
+
         return redirect()
-            ->route('admin.thanksgiving.index')
+            ->route('admin.thanksgiving.edit', $item->event_id)
             ->with('success', 'Мэдээлэл шинэчлэгдлээ');
     }
 
@@ -120,6 +153,8 @@ class AdminThanksgivingController extends Controller
     {
         $this->deleteImage($item->image);
         $item->delete();
+
+        Thanksgiving::forget();
 
         return back()->with('success', 'Мэдээлэл устгагдлаа');
     }
@@ -140,7 +175,60 @@ class AdminThanksgivingController extends Controller
         return response()->json(['location' => asset($path)]);
     }
 
-    private function validateItem(Request $request): array
+    /**
+     * Нүүр хуудсанд гарах арга хэмжээ ганц байна.
+     * Энийг онцолбол бусдынх нь тэмдэглэгээг авна.
+     */
+    private function applyFeatured(Request $request, ThanksgivingEvent $event): void
+    {
+        if (! $request->boolean('is_featured')) {
+            $event->update(['is_featured' => false]);
+
+            return;
+        }
+
+        ThanksgivingEvent::where('id', '!=', $event->id)->update(['is_featured' => false]);
+        $event->update(['is_featured' => true]);
+    }
+
+    private function validateEvent(Request $request, ?ThanksgivingEvent $event = null): array
+    {
+        $data = $request->validate([
+            'year' => [
+                'required',
+                'integer',
+                'min:2000',
+                'max:2100',
+                Rule::unique('thanksgiving_events', 'year')->ignore($event?->id),
+            ],
+            'title' => 'nullable|string|max:200',
+            'badge' => 'nullable|string|max:100',
+            'short_desc' => 'nullable|string|max:500',
+            'event_date' => 'nullable|date',
+            'event_time' => 'nullable|string|max:100',
+            'location' => 'nullable|string|max:300',
+            // content нь TEXT (~64KB) тул хязгаар тавина
+            'content' => 'nullable|string|max:60000',
+            'contact' => 'nullable|string|max:300',
+            'mode' => 'nullable|in:'.implode(',', array_keys(ThanksgivingEvent::modes())),
+            'is_published' => 'nullable|boolean',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+            'remove_image' => 'nullable|boolean',
+        ], [
+            'year.unique' => 'Тухайн онд арга хэмжээ аль хэдийн бүртгэгдсэн байна',
+        ]);
+
+        // Файл болон туслах талбарууд энд хадгалагдахгүй
+        unset($data['image'], $data['remove_image']);
+
+        $data['mode'] = $data['mode'] ?? ThanksgivingEvent::MODE_UPCOMING;
+        $data['is_published'] = $request->boolean('is_published');
+        $data['slug'] = (string) $data['year'];
+
+        return $data;
+    }
+
+    private function validateItem(Request $request, ?ThanksgivingEvent $event): array
     {
         $data = $request->validate([
             'type' => 'required|in:'.implode(',', array_keys(ThanksgivingItem::types())),
@@ -159,8 +247,11 @@ class AdminThanksgivingController extends Controller
         // Файл болон туслах талбарууд DB-д хадгалагдахгүй
         unset($data['image'], $data['remove_image']);
 
-        // Хоосон бол төрлийнхөө жагсаалтын төгсгөлд
-        $data['sort'] = $data['sort'] ?? Ordering::next(ThanksgivingItem::class, 'sort', ['type' => $data['type'] ?? null]);
+        // Хоосон бол тухайн арга хэмжээний төрлийн жагсаалтын төгсгөлд
+        $data['sort'] = $data['sort'] ?? Ordering::next(ThanksgivingItem::class, 'sort', [
+            'event_id' => $event?->id,
+            'type' => $data['type'] ?? null,
+        ]);
         $data['is_active'] = $request->boolean('is_active');
 
         return $data;
