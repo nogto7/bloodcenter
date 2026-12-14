@@ -2319,7 +2319,6 @@ section {
   bottom: 0px;
   background: linear-gradient(91.3deg, var(--primaryHoverColor) 0%, var(--primaryColor) 50%, #0188fd 100%);
   transition: all 0.15s linear;
-  border-radius: 10px;
   opacity: 0;
   z-index: 0;
 }
