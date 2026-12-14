@@ -16,7 +16,8 @@
     --ad-muted:#71717a;     /* тайлбар, шошго */
     --ad-line:#e4e4e7;      /* хүрээ, мөр хоорондын зураас */
     --ad-hover:#f4f4f5;     /* идэвхтэй ба hover дэвсгэр */
-    --ad-brand:#d10f1b;     /* үндсэн үйлдэл */
+    --ad-brand:#d10f1b;
+    --ad-focus:#3f3f46;     /* үндсэн үйлдэл */
     --ad-brand-ink:#ffffff;
     --ad-info-bg:#eff6ff;   /* шошгоны дэвсгэр */
     --ad-info-ink:#155dfc;
@@ -178,8 +179,10 @@ body.adminpanel{
 .adminpanel .form_textarea:focus,
 .adminpanel select:focus,
 .adminpanel textarea:focus{
-    border-color:var(--ad-brand);
-    box-shadow:0 0 0 1px var(--ad-brand);
+    /* Улаан нь энэ системд "алдаа" гэсэн утгатай тул фокуст
+       төвийг сахисан бараан хүрээ хэрэглэнэ */
+    border-color:var(--ad-focus);
+    box-shadow:0 0 0 1px var(--ad-focus);
     outline:none;
 }
 .adminpanel .form_hint,
@@ -289,10 +292,12 @@ body.adminpanel{
 /* Гарчиг ба доорх агуулгын хооронд */
 .adminpanel .title{ margin-bottom:18px }
 
-/* Цонхны дотоод зай */
-.adminpanel .core_modal .modal_header{ padding:20px 24px }
-.adminpanel .core_modal form,
-.adminpanel .core_modal .modal_body{ padding:24px }
+/* Цонхны дотоод зай.
+   style.css аль хэдийн хэсэг бүрт 40px хажуу зай өгдөг. Үүн дээр
+   form-д дахин зай нэмэхэд 64px болж хэтэрхий уужим болж байв. */
+.adminpanel .core_modal .modal_header{ padding:24px 24px 12px }
+.adminpanel .core_modal .modal_main{ padding:12px 24px }
+.adminpanel .core_modal .modal_footer{ padding:12px 24px 24px }
 
 /* Файлын удирдлагад уужим зай хуудсыг халиулахгүй:
    тэнд өндөр нь 100vh-ээс тооцогддог */
@@ -334,4 +339,23 @@ body.adminpanel{
 .adminpanel .form-checkbox-label + .form-checkbox-label,
 .adminpanel .form-radiobox-label + .form-radiobox-label{
     margin-top:10px;
+}
+
+/* ── Өргөн хуудас ──
+   .admin_form анхдагчаар 980px-ээр хязгаарлагддаг. Жагсаалт, олон
+   баганатай маягт бүхий хуудсанд тэр нь давчуу тул /admin/menus шиг
+   бүтэн өргөнтэй болгоно. */
+.adminpanel .admin_form_wide{
+    max-width:none;
+    /* .section_line аль хэдийн 24px хажуу зай өгдөг тул
+       .admin_form-ын 40px-ийг давхарлахгүй */
+    padding-left:0;
+    padding-right:0;
+}
+/* .section_container 90px хажуу зайтай. /admin/menus нь .admin_file_wrap
+   хэрэглэдэг тул баганыхаа бүтэн өргөнийг эзэлдэг — түүнтэй тэнцүүлнэ. */
+.adminpanel .section_container_wide{
+    width:auto;
+    margin-left:0;
+    margin-right:0;
 }
