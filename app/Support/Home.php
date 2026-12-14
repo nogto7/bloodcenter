@@ -43,7 +43,12 @@ class Home
             ),
             'image' => self::pick($slide?->highlight_image, 'home_hero_image', 'images/hero-donor.jpg'),
             'cta' => SiteSetting::get('home_hero_cta', 'Донор болох'),
-            'cta_url' => self::pick($slide?->url, 'home_hero_cta_url', '/donor'),
+            // Слайд байгаа үед түүний холбоос шийднэ: хоосон бол товч огт
+            // харагдахгүй. Өмнө нь /donor руу буцдаг байсан тул админаас
+            // холбоосыг нь хоослоод ч товчийг нуух боломжгүй байв.
+            'cta_url' => $slide
+                ? trim((string) $slide->url)
+                : (string) SiteSetting::get('home_hero_cta_url', ''),
         ];
     }
 
