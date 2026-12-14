@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Department;
+use App\Models\Employee;
 use App\Models\Faq;
 use App\Models\Folder;
 use App\Models\Group;
@@ -33,6 +34,7 @@ class OrderController extends Controller
         // ганцаараа үлдэж, хөрш олдохгүйгээс сум товч ажилладаггүй байв.
         // Админы жагсаалт нэг урсгал тул хүрээлэхгүй.
         'department' => [Department::class, 'order', []],
+        'employee' => [Employee::class, 'order', ['department_id']],
         'thanksgiving' => [ThanksgivingItem::class, 'sort', ['event_id', 'type']],
         'faq' => [Faq::class, 'sort', []],
         'folder' => [Folder::class, 'sort', ['parent_id']],

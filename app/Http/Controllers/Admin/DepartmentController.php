@@ -50,7 +50,9 @@ class DepartmentController extends Controller
             'order' => 'nullable|integer',
         ]);
 
-        $data['order'] = $data['order'] ?? 0;
+        // Бүгдийг 0 болгодог байсан тул дараалал гэж байхгүй байв.
+        // Харьяа албаныхаа төгсгөлд оруулна.
+        $data['order'] = Ordering::next(Employee::class, 'order', ['department_id' => $data['department_id']]);
 
         if ($request->hasFile('photo')) {
             $file = $request->file('photo');
@@ -106,6 +108,11 @@ class DepartmentController extends Controller
             $filename = time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/employees'), $filename);
             $data['photo'] = 'uploads/employees/'.$filename;
+        }
+
+        // Өөр алба руу шилжвэл хуучин дугаараараа орж ирж давхцдаг
+        if ((int) $data['department_id'] !== (int) $employee->department_id) {
+            $data['order'] = Ordering::next(Employee::class, 'order', ['department_id' => $data['department_id']]);
         }
 
         $employee->update($data);

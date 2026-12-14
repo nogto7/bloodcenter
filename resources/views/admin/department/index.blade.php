@@ -117,7 +117,15 @@
                         </div>
                     </div>
                     <div class="dfc mt1">
-                        <small class="emp_order_badge">№ {{ $emp->order }}</small>
+                        {{-- Дугаарыг гараар бичихийн оронд сумаар зөөнө.
+                             Байр нь өөрөө дарааллаа хэлж байгаа тул
+                             дугаарын тэмдэг илүүц. --}}
+                        @include('admin.partials.order_move', [
+                            'type' => 'employee',
+                            'id' => $emp->id,
+                            'first' => $loop->first,
+                            'last' => $loop->last,
+                        ])
                         <button type="button"
                                 class="f_f_button f_edit edit-employee-btn ml1"
                                 title="Засах"
@@ -186,10 +194,6 @@
                         <input type="file" name="cover_image" class="form_input">
                     </div>
                     <div class="form_item">
-                        <label class="form_label">Дараалал</label>
-                        <input type="text" name="order" class="form_input" placeholder="Дараалал">
-                    </div>
-                    <div class="form_item">
                         <div class="dfc">
                             <label class="form-checkbox-label">
                                 <input type="checkbox" name="is_active" value="1" class="form-checkbox hidden" checked>
@@ -238,10 +242,6 @@
                     <div class="form_item">
                         <label class="form_label">Албан тушаал</label>
                         <input type="text" name="position" class="form_input" placeholder="Албан тушаал (Дарга, Эмч, Сувилагч...)">
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Дараалал</label>
-                        <input type="number" name="order" class="form_input" value="{{ old('order') }}" placeholder="Хоосон бол төгсгөлд">
                     </div>
                     <div class="form_item">
                         <label class="form_label">Зураг</label>
@@ -300,10 +300,6 @@
                     <div class="form_item">
                         <label class="form_label">Албан тушаал</label>
                         <input type="text" name="position" id="edit_position" class="form_input" placeholder="Дарга, Эмч, Сувилагч...">
-                    </div>
-                    <div class="form_item">
-                        <label class="form_label">Дараалал</label>
-                        <input type="number" name="order" id="edit_order" class="form_input" placeholder="Бага тоо нь түрүүнд харагдана" value="0">
                     </div>
                     <div class="form_item">
                         <label class="form_label">Зураг</label>
@@ -433,7 +429,6 @@
                     document.getElementById('edit_emp_id').value = data.id;
                     document.getElementById('edit_fullname').value = data.fullname ?? '';
                     document.getElementById('edit_position').value = data.position ?? '';
-                    document.getElementById('edit_order').value = data.order ?? 0;
                     document.getElementById('edit_phone').value = data.phone ?? '';
                     document.getElementById('edit_email').value = data.email ?? '';
                     document.getElementById('edit_department_id').value = data.department_id;
