@@ -80,16 +80,6 @@
     </div>
 </section>
 @include('components.thanksgiving_home')
-<!-- <section class="">
-    <div class="section_container">
-        <h2>Статистик</h2>
-        <div class="dg g3 gap3">
-            <div class="stat_item">
-                <h1>28113</h1>
-            </div>
-        </div>
-    </div>
-</section> -->
 <section class="black_bg">
     <div class="section_container video_container">
         <h2>Видео</h2>

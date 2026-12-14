@@ -22,6 +22,9 @@ class Seo
     /** Тайлбарын хамгийн тохиромжтой урт (тэмдэгт) */
     private const DESC_MAX = 160;
 
+    /** Үүнээс богино тайлбарыг сайтын тайлбараар нөхнө */
+    private const DESC_MIN = 70;
+
     public static function keys(): array
     {
         return ['seo_description', 'seo_image', 'seo_keywords'];
@@ -75,8 +78,14 @@ class Seo
         $text = strip_tags(self::decode($raw));
         $text = trim(preg_replace('/\s+/u', ' ', self::decode($text)));
 
-        if ($text === '') {
-            return self::siteDescription();
+        // Хэт богино тайлбарыг хайлтын систем ашиггүй гэж үздэг. Хуудасны
+        // өөрийн текст хүрэлцэхгүй бол сайтын тайлбараар нөхнө.
+        if (mb_strlen($text) < self::DESC_MIN) {
+            $site = self::siteDescription();
+
+            $text = $text === ''
+                ? $site
+                : $text.' — '.$site;
         }
 
         return Str::limit($text, self::DESC_MAX, '…');
