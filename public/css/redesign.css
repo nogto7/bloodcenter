@@ -600,3 +600,28 @@ select{ border-radius:0 }
         align-items:center;
     }
 }
+
+/* ── Мэдээний зураг: өндрийг тогтоохгүй, харьцаагаар нь барина ──
+   Хуучин CSS 641px-ээс доош зургийг 200px өндөр болгож !important-оор
+   тогтоодог тул 92px өргөнтэй зураг босоо сунадаг байв. */
+.home_news .other_news .o_news_item .o_item_img,
+.home_news .other_news .o_news_item .o_item_img .item_img,
+.news_content .news_item .item_img,
+.news_content .news_item .o_item_img{
+    height:auto !important;
+}
+.home_news .other_news .o_item_img .img_block,
+.news_content .news_item .item_img .img_block,
+.news_content .news_item .o_item_img .img_block{
+    height:auto;
+    aspect-ratio:16/10;
+}
+/* 991px-ээс доош .news_content img{height:auto !important} гэсэн дүрэм
+   байдаг тул зураг хүрээгээ дүүргэхийн тулд мөн !important хэрэгтэй. */
+.home_news .other_news .o_item_img .img_block img,
+.news_content .news_item .img_block img{
+    width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:cover;
+}
