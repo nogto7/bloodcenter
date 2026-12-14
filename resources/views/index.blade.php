@@ -44,24 +44,6 @@
     </div>
 </section>
 
-@if(count($tiles))
-<section class="home_tasks">
-    <div class="section_container">
-        <div class="ht_grid dg">
-            @foreach($tiles as $tile)
-            <div class="ht_card">
-                <h3>{{ $tile['title'] }}</h3>
-                @if($tile['desc'])<p>{{ $tile['desc'] }}</p>@endif
-                @if($tile['label'] && $tile['url'])
-                <a href="{{ $tile['url'] }}">{{ $tile['label'] }}</a>
-                @endif
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
-
 <section class="pb6">
     <div class="section_container">
         <div class="title_row">

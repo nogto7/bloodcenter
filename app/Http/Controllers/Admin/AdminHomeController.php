@@ -21,7 +21,6 @@ class AdminHomeController extends Controller
             'settings' => $settings,
             'hero' => Home::hero(),
             'slide' => Home::slide(),
-            'tileCount' => Home::TILES,
             // Слайдер нь нүүрний нээлтийн хэсэг тул энд удирдана
             'sliderList' => Slider::orderBy('sort')->orderBy('id')->get(),
         ]);
@@ -32,13 +31,6 @@ class AdminHomeController extends Controller
         $rules = [
             'home_hero_cta' => 'nullable|string|max:60',
         ];
-
-        for ($i = 1; $i <= Home::TILES; $i++) {
-            $rules["home_tile{$i}_title"] = 'nullable|string|max:120';
-            $rules["home_tile{$i}_desc"] = 'nullable|string|max:300';
-            $rules["home_tile{$i}_label"] = 'nullable|string|max:60';
-            $rules["home_tile{$i}_url"] = 'nullable|string|max:300';
-        }
 
         $data = $request->validate($rules);
 

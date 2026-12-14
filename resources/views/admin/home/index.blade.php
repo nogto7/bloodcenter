@@ -102,39 +102,6 @@
                     <small class="form_hint">Бүх слайдад нэг бичиг. Товч хаашаа очихыг слайд бүрийн холбоосоор тогтооно; холбоосгүй слайдад товч гарахгүй.</small>
                 </div>
 
-                <h1 class="title mt3">Хурдан холбоос</h1>
-                <p class="mb2">Нээлтийн доор харагдах {{ $tileCount }} булан. Гарчгийг нь хоосон орхивол тухайн булан харагдахгүй.</p>
-
-                @for($i = 1; $i <= $tileCount; $i++)
-                <div class="tp_admin_group">
-                    <h3 class="tp_admin_subtitle">{{ $i }}-р булан</h3>
-                    <div class="dg g2 gap1">
-                        <div class="form_item">
-                            <label class="form_label">Гарчиг</label>
-                            <input type="text" name="home_tile{{ $i }}_title" class="form_input"
-                                value="{{ old('home_tile'.$i.'_title', $settings['home_tile'.$i.'_title']) }}">
-                        </div>
-                        <div class="form_item">
-                            <label class="form_label">Холбоос</label>
-                            <input type="text" name="home_tile{{ $i }}_url" class="form_input"
-                                value="{{ old('home_tile'.$i.'_url', $settings['home_tile'.$i.'_url']) }}" placeholder="/donor">
-                        </div>
-                    </div>
-                    <div class="dg g2 gap1">
-                        <div class="form_item">
-                            <label class="form_label">Тайлбар</label>
-                            <input type="text" name="home_tile{{ $i }}_desc" class="form_input"
-                                value="{{ old('home_tile'.$i.'_desc', $settings['home_tile'.$i.'_desc']) }}">
-                        </div>
-                        <div class="form_item">
-                            <label class="form_label">Холбоосын бичиг</label>
-                            <input type="text" name="home_tile{{ $i }}_label" class="form_input"
-                                value="{{ old('home_tile'.$i.'_label', $settings['home_tile'.$i.'_label']) }}" placeholder="Эхлэх">
-                        </div>
-                    </div>
-                </div>
-                @endfor
-
                 <div class="dfc jce mt2">
                     <button type="submit" class="__btn btn_primary">Хадгалах</button>
                 </div>

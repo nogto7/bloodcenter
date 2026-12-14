@@ -30,7 +30,6 @@ class HomeController extends Controller
     {
         $slides = HomeContent::slides();
         $hero = HomeContent::hero();
-        $tiles = HomeContent::tiles();
 
         // dd(Auth::check(), Auth::user());
         $sliderNews = Slider::where('active', 1)
@@ -70,6 +69,6 @@ class HomeController extends Controller
         // Талархлын өдрийн булан (админ идэвхжүүлээгүй бол null)
         $thanksgiving = Thanksgiving::homeCard();
 
-        return view('index', compact('slides', 'hero', 'tiles', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
+        return view('index', compact('slides', 'hero', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
     }
 }

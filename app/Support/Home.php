@@ -9,25 +9,14 @@ use App\Models\Slider;
  * Нүүр хуудасны нээлтийн хэсэг ба гурван хурдан холбоос.
  *
  * Нээлтийн гарчиг, тайлбар, зураг, холбоос нь админы "Слайдер" хэсгээс —
- * идэвхтэй эхний мөрөөс уншигдана. Товчны бичиг ба гурван булан нь
- * "Нүүр хуудас" хэсгээс. Слайдер хоосон бол доорх анхны утга харагдана.
+ * идэвхтэй эхний мөрөөс уншигдана. Товчны бичиг нь "Нүүр хуудас"
+ * хэсгээс. Слайдер хоосон бол доорх анхны утга харагдана.
  */
 class Home
 {
-    /** Хэдэн хурдан холбоос байх вэ */
-    public const TILES = 3;
-
     public static function keys(): array
     {
-        $keys = ['home_hero_title', 'home_hero_lede', 'home_hero_image', 'home_hero_cta', 'home_hero_cta_url'];
-
-        for ($i = 1; $i <= self::TILES; $i++) {
-            foreach (['title', 'desc', 'label', 'url'] as $field) {
-                $keys[] = "home_tile{$i}_{$field}";
-            }
-        }
-
-        return $keys;
+        return ['home_hero_title', 'home_hero_lede', 'home_hero_image', 'home_hero_cta', 'home_hero_cta_url'];
     }
 
     /** Нэг хүсэлтэд нэг удаа уншина */
@@ -97,31 +86,4 @@ class Home
     /**
      * Гурван хурдан холбоос. Гарчиггүй нь харагдахгүй.
      */
-    public static function tiles(): array
-    {
-        $defaults = [
-            1 => ['Донор болох', 'Шаардлага, цус өгөх явц, ойролцоох цэгүүд.', 'Эхлэх', '/donor'],
-            2 => ['Цус хэрэгтэй бол', 'Өвчтөний төлөө цус хүсэх журам, бүрдүүлэх бичиг.', 'Журам харах', ''],
-            3 => ['Явуулын цэг', 'Энэ долоо хоногт цус авах баг хаана ажиллах вэ.', 'Хуваарь харах', '/donor'],
-        ];
-
-        $tiles = [];
-
-        for ($i = 1; $i <= self::TILES; $i++) {
-            [$title, $desc, $label, $url] = $defaults[$i];
-
-            $tile = [
-                'title' => SiteSetting::get("home_tile{$i}_title", $title),
-                'desc' => SiteSetting::get("home_tile{$i}_desc", $desc),
-                'label' => SiteSetting::get("home_tile{$i}_label", $label),
-                'url' => SiteSetting::get("home_tile{$i}_url", $url),
-            ];
-
-            if ($tile['title'] !== null && $tile['title'] !== '') {
-                $tiles[] = $tile;
-            }
-        }
-
-        return $tiles;
-    }
 }
