@@ -39,12 +39,32 @@ class Youtube
         return null;
     }
 
-    /** Бичлэгийн зураг (thumbnail) */
-    public static function thumbnail(?string $value): ?string
+    /**
+     * Бичлэгийн зураг (thumbnail).
+     *
+     * hqdefault нь бичлэгийн ЭХНИЙ хэсгээс авсан кадр. Нэг загвараар
+     * эхэлдэг цуврал бичлэгийн хувьд бүгд ижил цагаан гарчгийн хуудас
+     * болж харагдана. hq2 нь бичлэгийн ДУНД хэсгийн кадр тул бичлэг
+     * бүр өөрийн агуулгаар ялгарна.
+     *
+     * @param  string  $frame  'mid' (анхдагч), 'start', 'end', 'max'
+     */
+    public static function thumbnail(?string $value, string $frame = 'mid'): ?string
     {
         $id = self::id($value);
 
-        return $id ? 'https://img.youtube.com/vi/'.$id.'/hqdefault.jpg' : null;
+        if (! $id) {
+            return null;
+        }
+
+        $file = match ($frame) {
+            'start' => 'hqdefault.jpg',
+            'end'   => 'hq3.jpg',
+            'max'   => 'maxresdefault.jpg',
+            default => 'hq2.jpg',
+        };
+
+        return 'https://img.youtube.com/vi/'.$id.'/'.$file;
     }
 
     /** Үзэх линк */

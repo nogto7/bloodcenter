@@ -36,7 +36,7 @@
                     @forelse ($videoList as $key => $item)
                     <tr>
                         <td style="width: 40px">{{ $videoList->firstItem() + $key }}</td>
-                        <td style="width: 130px"><div class="img_block"><img src="http://img.youtube.com/vi/{{ $item->url }}/hqdefault.jpg" alt=""></div></td>
+                        <td style="width: 130px"><div class="img_block"><img src="{{ $item->youtube_thumbnail }}" alt="{{ $item->title }}" onerror="this.onerror=null;this.src='{{ $item->youtube_thumbnail_fallback }}'"></div></td>
                         <td>{{ $item->title }}</td>
                         <td style="width: 160px">
                             <div class="dfc">

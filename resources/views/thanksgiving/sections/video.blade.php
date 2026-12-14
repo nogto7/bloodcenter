@@ -7,12 +7,14 @@
         @php
             $youtubeId = \App\Support\Youtube::id($item->link);
             $thumb = $youtubeId ? \App\Support\Youtube::thumbnail($youtubeId) : null;
+            $thumbFallback = $youtubeId ? \App\Support\Youtube::thumbnail($youtubeId, 'start') : null;
             $org = trim((string) $item->organization);
         @endphp
         <a href="{{ $item->link }}" class="tp_video" target="_blank" rel="noopener">
             <div class="tpv_img">
                 @if($thumb)
-                <div class="img_block"><img src="{{ $thumb }}" alt="{{ $item->title }}"></div>
+                <div class="img_block"><img src="{{ $thumb }}" alt="{{ $item->title }}"
+                     onerror="this.onerror=null;this.src='{{ $thumbFallback }}'"></div>
                 @endif
                 <span class="tpv_play"><i class="fa fa-play"></i></span>
             </div>

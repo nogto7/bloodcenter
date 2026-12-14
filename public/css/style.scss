@@ -1644,6 +1644,23 @@ section{
         margin: 0;
     }
 }
+// Хэсгийн гарчиг ба «Бүгдийг харах» холбоосыг нэг мөрөнд, хоёр захад байрлуулна.
+.title_row{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+}
+.title_more{
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--primaryColor);
+    white-space: nowrap;
+    &:hover{
+        text-decoration: underline;
+    }
+}
 .sub_title{
     font-size: $s2;
     font-weight: 500;
@@ -4940,8 +4957,9 @@ em{
 }
 .thanks_page .tpv_img{
     position: $pr;
-    height: 150px;
-    background-color: var(--lgrayColor);
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    overflow: hidden;
 }
 .thanks_page .tpv_play{
     position: $pa;

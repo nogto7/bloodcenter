@@ -27,6 +27,12 @@ class Video extends Model
         return Youtube::thumbnail($this->url);
     }
 
+    /** hq2 олдоогүй үед (маш богино бичлэг) буцах зураг */
+    public function getYoutubeThumbnailFallbackAttribute(): ?string
+    {
+        return Youtube::thumbnail($this->url, 'start');
+    }
+
     public function getYoutubeWatchUrlAttribute(): ?string
     {
         return Youtube::watchUrl($this->url);

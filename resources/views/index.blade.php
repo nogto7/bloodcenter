@@ -44,7 +44,10 @@
 
 <section class="pb6">
     <div class="section_container">
-        <h2 class="title">Мэдээ</h2>
+        <div class="title_row">
+            <h2 class="title">Мэдээ</h2>
+            <a href="{{ url('news') }}" class="title_more">Бүгдийг харах</a>
+        </div>
         <div class="home_news dg gap3">
             @if($highlightNews)
             <a href="{{ url('news/'.$highlightNews->slug) }}" class="popular_news">
@@ -90,7 +93,8 @@
                     <a href="{{ $item->youtube_watch_url ?? $item->url }}" class="swiper-slide slide_item" target="_blank" rel="noopener">
                         <div class="img_block">
                             @if($item->youtube_thumbnail)
-                            <img src="{{ $item->youtube_thumbnail }}" alt="{{ $item->title }}">
+                            <img src="{{ $item->youtube_thumbnail }}" alt="{{ $item->title }}"
+                                 onerror="this.onerror=null;this.src='{{ $item->youtube_thumbnail_fallback }}'">
                             @endif
                         </div>
                         <div class="y_item_title">{{ $item->title }}</div>

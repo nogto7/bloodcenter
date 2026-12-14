@@ -2118,6 +2118,24 @@ section {
   margin: 0;
 }
 
+.title_row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.title_more {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primaryColor);
+  white-space: nowrap;
+}
+.title_more:hover {
+  text-decoration: underline;
+}
+
 .sub_title {
   font-size: 20px;
   font-weight: 500;
@@ -5254,8 +5272,9 @@ em i {
 }
 .thanks_page .tpv_img {
   position: relative;
-  height: 150px;
-  background-color: var(--lgrayColor);
+  aspect-ratio: 16/9;
+  background-color: #000;
+  overflow: hidden;
 }
 .thanks_page .tpv_play {
   position: absolute;
