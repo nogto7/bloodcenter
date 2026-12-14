@@ -265,7 +265,6 @@ body.adminpanel{
 .adminpanel .file_list{ border-right:1px solid var(--ad-line) }
 .adminpanel .file_manager .table_content thead th{ background:var(--ad-surface) }
 
-
 /* ============================================================
    Зай — лавлагаа самбар шиг уужим
    ============================================================ */
@@ -303,7 +302,6 @@ body.adminpanel{
    тэнд өндөр нь 100vh-ээс тооцогддог */
 .adminpanel .file_manager .table_content thead tr th{ padding:12px 16px }
 .adminpanel .file_manager .table_content tbody tr td{ padding:12px 16px }
-
 
 /* ============================================================
    Өргөн хүснэгт хуудсыг түлхэхгүй байх
@@ -345,17 +343,24 @@ body.adminpanel{
    .admin_form анхдагчаар 980px-ээр хязгаарлагддаг. Жагсаалт, олон
    баганатай маягт бүхий хуудсанд тэр нь давчуу тул /admin/menus шиг
    бүтэн өргөнтэй болгоно. */
-.adminpanel .admin_form_wide{
-    max-width:none;
-    /* .section_line аль хэдийн 24px хажуу зай өгдөг тул
-       .admin_form-ын 40px-ийг давхарлахгүй */
-    padding-left:0;
-    padding-right:0;
-}
-/* .section_container 90px хажуу зайтай. /admin/menus нь .admin_file_wrap
-   хэрэглэдэг тул баганыхаа бүтэн өргөнийг эзэлдэг — түүнтэй тэнцүүлнэ. */
+
+/* Карт нь section_container > section_line > admin_form гэсэн гурван
+   давхар сав. Тус бүр нь зай нэмдэг тул дээрээсээ 86px, хажуугаасаа
+   50px болж тэгш бус болж байв. Зайг зөвхөн картад нэг удаа өгнө. */
 .adminpanel .section_container_wide{
     width:auto;
-    margin-left:0;
-    margin-right:0;
+    margin-left:24px;
+    margin-right:24px;
+    padding:24px;
+}
+.adminpanel .section_container_wide > .section_line{
+    padding:0;
+}
+.adminpanel .section_container_wide .admin_form_wide{
+    max-width:none;
+    padding:0;
+}
+/* Хоёр картын хооронд зай */
+.adminpanel .section_container_wide + .section_container_wide{
+    margin-top:24px;
 }
