@@ -138,7 +138,7 @@ class FolderController extends Controller
 
     public function allFiles(Request $request)
     {
-        $files = File::latest()->select('id','title','path','mime_type')->get();
+        $files = File::latest()->select('id','title','path','mime_type','number')->get();
 
         return response()->json($files);
     }

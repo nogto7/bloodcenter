@@ -147,8 +147,11 @@ Route::prefix('admin')
     Route::get('folders-search', [FolderController::class, 'search'])->name('folders.search');
     Route::delete('folders/{folder}', [FolderController::class, 'destroy'])->name('folders.destroy');
     
+    // GET admin/files-г доорх FolderController@allFiles (JSON жагсаалт) эзэмшдэг.
+    // Resource-д index/create/show үлдээвэл нэр нь дарагдаж, байхгүй
+    // маршрут руу чиглүүлэх алдаа дахин үүснэ.
     Route::resource('files', FileManagerController::class)
-    ->only(['index','create','store','show','update','destroy']);
+    ->only(['store','update','destroy']);
     Route::patch('files/{file}/move', [FileManagerController::class, 'moveFile'])->name('files.move');
     // Route::patch('files/{file}/move', [FileManagerController::class, 'moveFile']);
 

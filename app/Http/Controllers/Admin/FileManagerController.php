@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\File;
-use App\Models\Folder;
-use App\Models\Menu;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -95,27 +93,6 @@ class FileManagerController extends Controller
         ];
     }
 
-    public function index()
-    {
-        $folders = Folder::whereNull('parent_id')
-            ->with('children')
-            ->orderBy('sort')
-            ->get();
-        return view('admin.files.index', compact('folders'));
-    }
-
-    public function create()
-    {
-        $folders = Folder::all();
-        $menus   = Menu::whereNull('parent_id')
-            ->where('active',1)
-            ->with('children.children.children')
-            ->orderBy('sort')
-            ->get();
-
-        return view('admin.files.create', compact('folders','menus'));
-    }
-
     public function store(Request $request)
     {
         $this->guardPostSize($request);
@@ -162,11 +139,6 @@ class FileManagerController extends Controller
 
         // 5️⃣ Энгийн submit
         return redirect()->route('admin.folders.index')->with('success', 'Файл хадгалагдлаа');
-    }
-
-    public function show(File $file)
-    {
-        return view('admin.files.show', compact('file'));
     }
 
     public function update(Request $request, File $file)

@@ -584,21 +584,6 @@ function fallbackCopy(text, done) {
     document.body.removeChild(ta);
 }
 
-function editFile(id) {
-    window.location.href = `/admin/files/${id}/edit`;
-}
-
-function deleteFile(id) {
-    if(!confirm('Файлыг устгах уу?')) return;
-
-    fetch(`/admin/files/${id}`, {
-        method: 'DELETE',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-        }
-    }).then(() => location.reload());
-}
-
 function openFolderModal() {
     document.getElementById('folderModal').style.display = 'flex';
 }

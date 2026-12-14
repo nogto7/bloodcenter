@@ -315,45 +315,170 @@
 
 
 <script>
-    function loadFiles(type = 'add', search = '') {
-        fetch('/admin/files')
-            .then(res => res.json())
-            .then(files => {
-                const grid = document.getElementById(`filePicker_${type}`);
-                grid.innerHTML = '';
+    /* ──────────────────────────────────────────────────────────
+       Файл сонгогч: жагсаалтыг нэг удаа татаад санах ойноос шүүнэ.
+       Өмнө нь товчлуур дарах бүрт бүх файлыг дахин татдаг байв.
+       ────────────────────────────────────────────────────────── */
+    // onclick атрибутаас хандах тул window дээр тодорхой тавина
+    const FilePicker = window.FilePicker = (function () {
+        const PAGE_SIZE = 24;
+        let all = null, pending = null;
+        const state = { add: { q: '', page: 1 }, edit: { q: '', page: 1 } };
 
-                files
-                    .filter(f => f.title.toLowerCase().includes(search.toLowerCase()))
-                    .forEach(f => {
-                        const div = document.createElement('div');
-                        div.classList.add('file_item');
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
 
-                        div.innerHTML = f.mime_type.startsWith('image')
-                            ? `<img src="/storage/${f.path}" style="max-width:100px;"><p>${f.title}</p>`
-                            : `<p>📄 ${f.title}</p>`;
+        /** Нэг л удаа татна. Зэрэг дуудагдвал нэг хүсэлтийг хуваалцана. */
+        function load() {
+            if (all) return Promise.resolve(all);
+            if (pending) return pending;
 
-                        div.onclick = () => selectFile(f, div, type);
+            pending = fetch('/admin/files', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+                })
+                .then(res => res.json())
+                .then(files => {
+                    all = Array.isArray(files) ? files : [];
+                    pending = null;
+                    return all;
+                })
+                .catch(err => { pending = null; throw err; });
 
-                        grid.appendChild(div);
-                    });
+            return pending;
+        }
+
+        function matches(file, q) {
+            if (!q) return true;
+            return String(file.title || '').toLowerCase().includes(q)
+                || String(file.number || '').toLowerCase().includes(q);
+        }
+
+        function pageNumbers(current, total) {
+            if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+            const set = new Set([1, total, current]);
+            for (let d = 1; d <= 2; d++) {
+                if (current - d > 1) set.add(current - d);
+                if (current + d < total) set.add(current + d);
+            }
+            const list = [...set].sort((a, b) => a - b);
+            const out = [];
+            list.forEach((n, i) => {
+                if (i > 0 && n - list[i - 1] > 1) out.push('…');
+                out.push(n);
             });
-    }
+            return out;
+        }
+
+        /** Хуудаслагчийг сеткийн дараа нэг удаа үүсгэж, дараа нь дахин ашиглана */
+        function pagerBox(type) {
+            let box = document.getElementById(`filePager_${type}`);
+            if (!box) {
+                const grid = document.getElementById(`filePicker_${type}`);
+                box = document.createElement('div');
+                box.id = `filePager_${type}`;
+                box.className = 'file_pager';
+                grid.parentNode.insertBefore(box, grid.nextSibling);
+            }
+            return box;
+        }
+
+        function render(type) {
+            const grid = document.getElementById(`filePicker_${type}`);
+            if (!grid) return;
+
+            const st = state[type];
+            const hits = (all || []).filter(f => matches(f, st.q));
+            const pages = Math.max(1, Math.ceil(hits.length / PAGE_SIZE));
+            st.page = Math.min(Math.max(1, st.page), pages);
+
+            const chosen = document.getElementById(`file_id_${type}`);
+            const chosenId = chosen ? String(chosen.value || '') : '';
+
+            grid.innerHTML = '';
+
+            if (!hits.length) {
+                grid.innerHTML = `<p class="not_file">${st.q ? '"' + esc(st.q) + '" гэсэн утгаар файл олдсонгүй' : 'Файл алга'}</p>`;
+                pagerBox(type).innerHTML = '';
+                return;
+            }
+
+            hits.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE).forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'file_item' + (String(f.id) === chosenId ? ' active' : '');
+
+                // mime_type хоосон байж болно — өмнө нь энд бүх сонгогч унадаг байв
+                const isImage = String(f.mime_type || '').startsWith('image');
+                div.innerHTML = isImage
+                    ? `<img src="/storage/${esc(f.path)}" style="max-width:100px;" alt=""><p>${esc(f.title)}</p>`
+                    : `<p>📄 ${esc(f.title)}</p>`;
+
+                div.onclick = () => selectFile(f, div, type);
+                grid.appendChild(div);
+            });
+
+            const box = pagerBox(type);
+            if (pages <= 1) { box.innerHTML = ''; return; }
+
+            const from = (st.page - 1) * PAGE_SIZE + 1;
+            const to = Math.min(st.page * PAGE_SIZE, hits.length);
+            const nums = pageNumbers(st.page, pages).map(n =>
+                n === '…'
+                    ? '<span class="fp_gap">…</span>'
+                    : `<button type="button" onclick="FilePicker.goto('${type}', ${n})"${n === st.page ? ' aria-current="page"' : ''}>${n}</button>`
+            ).join('');
+
+            box.innerHTML = `<span>${hits.length} файлаас ${from}–${to}</span>
+                <span class="fp_pages">
+                    <button type="button" onclick="FilePicker.goto('${type}', ${st.page - 1})"${st.page === 1 ? ' disabled' : ''}>‹</button>
+                    ${nums}
+                    <button type="button" onclick="FilePicker.goto('${type}', ${st.page + 1})"${st.page === pages ? ' disabled' : ''}>›</button>
+                </span>`;
+        }
+
+        return {
+            open(type) {
+                const grid = document.getElementById(`filePicker_${type}`);
+                if (grid && !all) grid.innerHTML = '<p class="not_file">Ачаалж байна...</p>';
+
+                load()
+                    .then(() => render(type))
+                    .catch(err => {
+                        console.error('File list error:', err);
+                        if (grid) grid.innerHTML = '<p class="not_file">Файлын жагсаалт ачаалж чадсангүй</p>';
+                    });
+            },
+            search(type, q) {
+                state[type].q = String(q || '').trim().toLowerCase();
+                state[type].page = 1;
+                if (all) render(type); else this.open(type);
+            },
+            goto(type, n) {
+                state[type].page = n;
+                render(type);
+                const grid = document.getElementById(`filePicker_${type}`);
+                if (grid) grid.scrollTop = 0;
+            },
+        };
+    })();
 
     document.getElementById('fileSearch_add')
-        ?.addEventListener('input', e => loadFiles('add', e.target.value));
+        ?.addEventListener('input', e => FilePicker.search('add', e.target.value));
 
     document.getElementById('fileSearch_edit')
-        ?.addEventListener('input', e => loadFiles('edit', e.target.value));
+        ?.addEventListener('input', e => FilePicker.search('edit', e.target.value));
 
     $('#addItem').on('shown.bs.modal', function () {
-        loadFiles('add');
+        FilePicker.open('add');
 
         const type = document.getElementById('type').value;
         toggleFields(type, 'add');
     });
 
     $('#editItem').on('shown.bs.modal', function () {
-        loadFiles('edit');
+        FilePicker.open('edit');
 
         const type = document.getElementById('edit_type').value;
         toggleFields(type, 'edit');
@@ -373,14 +498,18 @@
 
         selected.classList.add('selected');
 
-        if (file.mime_type?.startsWith('image')) {
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+
+        if (String(file.mime_type || '').startsWith('image')) {
             selected.innerHTML = `
                 <div class="selected-box">
-                    <img src="/storage/${file.path}" style="max-width:100px;">
-                    <span>${file.title}</span>
+                    <img src="/storage/${esc(file.path)}" style="max-width:100px;" alt="">
+                    <span>${esc(file.title)}</span>
                 </div>`;
         } else {
-            selected.innerHTML = `<p>📄 ${file.title}</p><span></span>`;
+            selected.innerHTML = `<p>📄 ${esc(file.title)}</p><span></span>`;
         }
     }
 

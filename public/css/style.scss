@@ -3334,9 +3334,7 @@ section{
     display: flex;
     flex-direction: column;
 }
-.file_manager .file_pager{
-    position: sticky;
-    bottom: 0;
+.file_pager{
     margin-top: auto;
     display: flex;
     align-items: center;
@@ -3349,12 +3347,12 @@ section{
     font-size: $s1_4;
     color: var(--grayText);
 }
-.file_manager .file_pager .fp_pages{
+.file_pager .fp_pages{
     display: flex;
     align-items: center;
     gap: 4px;
 }
-.file_manager .file_pager button{
+.file_pager button{
     min-width: 30px;
     padding: 4px 8px;
     background-color: $wh;
@@ -3364,21 +3362,31 @@ section{
     line-height: 1.5;
     cursor: pointer;
 }
-.file_manager .file_pager button:hover:not(:disabled){
+.file_pager button:hover:not(:disabled){
     border-color: var(--primaryColor);
     color: var(--primaryColor);
 }
-.file_manager .file_pager button[aria-current="page"]{
+.file_pager button[aria-current="page"]{
     background-color: var(--primaryColor);
     border-color: var(--primaryColor);
     color: $wh;
 }
-.file_manager .file_pager button:disabled{
+.file_pager button:disabled{
     opacity: .45;
     cursor: default;
 }
-.file_manager .file_pager .fp_gap{
+.file_pager .fp_gap{
     padding: 0 2px;
+}
+/* Файлын удирдлагад хуудаслагч доод ирмэгтээ наалдана */
+.file_manager .file_pager{
+    position: sticky;
+    bottom: 0;
+}
+/* Файл сонгох цонхны жагсаалт хэт өндөр болохгүй */
+.file-picker{
+    max-height: 260px;
+    overflow-y: auto;
 }
 
 
