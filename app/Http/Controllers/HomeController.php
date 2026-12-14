@@ -28,6 +28,7 @@ class HomeController extends Controller
 
     public function index()
     {
+        $slides = HomeContent::slides();
         $hero = HomeContent::hero();
         $tiles = HomeContent::tiles();
 
@@ -69,6 +70,6 @@ class HomeController extends Controller
         // Талархлын өдрийн булан (админ идэвхжүүлээгүй бол null)
         $thanksgiving = Thanksgiving::homeCard();
 
-        return view('index', compact('hero', 'tiles', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
+        return view('index', compact('slides', 'hero', 'tiles', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
     }
 }

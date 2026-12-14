@@ -12,13 +12,13 @@ use Illuminate\Support\Str;
 
 class AdminSliderController extends Controller
 {
+    /**
+     * Слайдер нь нүүрний нээлтийн хэсэг тул "Нүүр хуудас" дэлгэцэнд
+     * нэгтгэсэн. Хуучин холбоос, хавчуургыг тэнд аваачна.
+     */
     public function index()
     {
-        $sliderList = Slider::latest()
-            ->orderBy('created_at', 'desc')
-            ->latest()
-            ->paginate(15);
-        return view('admin.slider.index', compact('sliderList'));
+        return redirect()->route('admin.home.index');
     }
 
     public function create()
@@ -86,7 +86,7 @@ class AdminSliderController extends Controller
 
         $slider->update($data);
 
-        return back()->with('success', 'Мэдээ амжилттай шинэчлэгдлээ');
+        return redirect()->route('admin.home.index')->with('success', 'Слайд шинэчлэгдлээ');
     }
 
     public function upload(Request $request)
@@ -126,6 +126,6 @@ class AdminSliderController extends Controller
 
         $slider->delete();
 
-        return back()->with('success', 'Мэдээ амжилттай устгагдлаа');
+        return redirect()->route('admin.home.index')->with('success', 'Слайд устгагдлаа');
     }
 }

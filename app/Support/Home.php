@@ -30,10 +30,40 @@ class Home
         return $keys;
     }
 
+    /** Нэг хүсэлтэд нэг удаа уншина */
+    private static ?array $cachedSlides = null;
+
+    /**
+     * Нүүрэнд эргэлдэх бүх слайд, дарааллаараа. Идэвхтэй слайд огт
+     * байхгүй бол нэг анхны слайд буцаана — нүүр хоосон харагдахгүй.
+     */
+    public static function slides(): array
+    {
+        if (self::$cachedSlides !== null) {
+            return self::$cachedSlides;
+        }
+
+        $rows = Slider::where('active', 1)->orderBy('sort')->orderBy('id')->get();
+
+        return self::$cachedSlides = $rows->isEmpty()
+            ? [self::toSlide(null)]
+            : $rows->map(fn (Slider $row) => self::toSlide($row))->all();
+    }
+
+    /** Эхний слайд — SEO-гийн гарчиг, тайлбар, зураг эндээс */
     public static function hero(): array
     {
-        $slide = self::slide();
+        return self::slides()[0];
+    }
 
+    /** Админд урьдчилан харуулах эхний слайд */
+    public static function slide(): ?Slider
+    {
+        return Slider::where('active', 1)->orderBy('sort')->orderBy('id')->first();
+    }
+
+    private static function toSlide(?Slider $slide): array
+    {
         return [
             'title' => self::pick($slide?->title, 'home_hero_title', 'Цус бол үйлдвэрлэдэг зүйл биш'),
             'lede' => self::pick(
@@ -43,19 +73,11 @@ class Home
             ),
             'image' => self::pick($slide?->highlight_image, 'home_hero_image', 'images/hero-donor.jpg'),
             'cta' => SiteSetting::get('home_hero_cta', 'Донор болох'),
-            // Слайд байгаа үед түүний холбоос шийднэ: хоосон бол товч огт
-            // харагдахгүй. Өмнө нь /donor руу буцдаг байсан тул админаас
-            // холбоосыг нь хоослоод ч товчийг нуух боломжгүй байв.
+            // Слайдын холбоос хоосон бол товч огт харагдахгүй
             'cta_url' => $slide
                 ? trim((string) $slide->url)
                 : (string) SiteSetting::get('home_hero_cta_url', ''),
         ];
-    }
-
-    /** Нээлтэд харагдах слайд: идэвхтэй эхний мөр */
-    public static function slide(): ?Slider
-    {
-        return Slider::where('active', 1)->orderBy('sort')->orderBy('id')->first();
     }
 
     /** Слайдераас, байхгүй бол тохиргооноос, эс бөгөөс анхны утгаас */

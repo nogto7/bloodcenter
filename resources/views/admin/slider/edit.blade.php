@@ -3,7 +3,7 @@
 <div class="section_container">
     <div class="section_line">
         <div class="admin_form">
-            <h1 class="title">Слайдер засах</h1>
+            <h1 class="title">Слайд засах</h1>
             <form action="{{ route('admin.slider.update', $slider) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PATCH')
@@ -40,12 +40,18 @@
                 </div>
                 <div class="form_item">
                     <label class="form-checkbox-label">
-                        <input type="checkbox" name="is_active" value="1" {{ old('active', $slider->active) ? 'checked' : '' }} class="form-checkbox hidden">
+                        {{-- Тэмдэглэгээг авахад 0 очиж, слайд идэвхгүй болно --}}
+                        <input type="hidden" name="active" value="0">
+                        <input type="checkbox" name="active" value="1" {{ old('active', $slider->active) ? 'checked' : '' }} class="form-checkbox hidden">
                         <span class="form-checkmark"></span>
                         <span class="label-text">Идэвхтэй эсэх</span>
                     </label>
+                    <small class="form_hint">Идэвхгүй слайд нүүрэнд харагдахгүй.</small>
                 </div>
-                <button type="submit" class="__btn btn_primary">Шинэчлэх</button>
+                <div class="dfc jce mt2">
+                    <a href="{{ route('admin.home.index') }}" class="__btn">Болих</a>
+                    <button type="submit" class="__btn btn_primary ml2">Шинэчлэх</button>
+                </div>
             </form>
         </div>
     </div>

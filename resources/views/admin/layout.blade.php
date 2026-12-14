@@ -56,7 +56,6 @@
                         <li><a href="/admin/news" class="icon_sidebar icon_news"><span></span><i>Мэдээлэл</i></a></li>
                         @endif
                         @if(auth()->check() && auth()->user()->role === 'admin')
-                        <li><a href="/admin/slider" class="icon_sidebar icon_slider"><span></span><i>Слайдер</i></a></li>
                         <li><a href="/admin/faq" class="icon_sidebar icon_slider"><span></span><i>Түгээмэл асуулт хариулт</i></a></li>
                         <li><a href="/admin/video" class="icon_sidebar icon_video"><span></span><i>Видео</i></a></li>
                         <li><a href="/admin/thanksgiving" class="icon_sidebar icon_slider"><span></span><i>Талархлын өдөр</i></a></li>

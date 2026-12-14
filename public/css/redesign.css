@@ -690,3 +690,58 @@ select{ border-radius:0 }
     .shilen_wrap .faq_answer,
     .shilen_wrap .shilen_content{ padding:14px 16px }
 }
+
+/* ── Нүүрний слайдер ──
+   Слайдууд нэг grid нүдэнд давхарлана: хайрцгийн өндөр хамгийн өндөр
+   слайдаар тогтох тул слайд солигдоход хуудас үсрэхгүй. */
+.home_hero{ position:relative }
+.home_hero .hh_stack{ display:grid }
+.home_hero .hh_slide{
+    grid-area:1 / 1;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .45s ease;
+}
+.home_hero .hh_slide.is_on{ opacity:1; visibility:visible }
+
+/* 2 дахь слайдаас цааш гарчиг нь h1 биш — нэг хуудсанд нэг h1 байна */
+.home_hero .hh_title{
+    font-size:54px;
+    line-height:1.06;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    max-width:14ch;
+    color:var(--rd-ink);
+}
+
+/* Цэгүүд текстийн баганын доор. Голлуулбал 50/50 хуваалтын яг заагт
+   таарч, зургийн ирмэг дээр бужигнаж харагдана. */
+.home_hero .hh_dots{
+    position:absolute;
+    bottom:34px;
+    display:flex;
+    gap:8px;
+}
+.home_hero .hh_dot{
+    width:28px;
+    height:3px;
+    padding:0;
+    border:0;
+    background:var(--rd-line);
+    cursor:pointer;
+    transition:background .2s ease;
+}
+.home_hero .hh_dot:hover{ background:var(--rd-muted) }
+.home_hero .hh_dot.is_on{ background:var(--primaryColor) }
+.home_hero .hh_dot:focus-visible{ outline:2px solid var(--primaryColor); outline-offset:3px }
+
+@media (max-width:980px){
+    .home_hero .hh_title{ font-size:38px }
+    /* Гар утсанд зураг доогуур ордог тул цэгийг урсгалд нь буцаана */
+    .home_hero .hh_dots{ position:static; margin:0 0 24px }
+}
+
+/* Хөдөлгөөн багасгах тохиргоотой хүнд шилжилт шууд */
+@media (prefers-reduced-motion: reduce){
+    .home_hero .hh_slide{ transition:none }
+}

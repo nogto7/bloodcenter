@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Models\Slider;
 use App\Support\Home;
 use Illuminate\Http\Request;
 
@@ -21,6 +22,8 @@ class AdminHomeController extends Controller
             'hero' => Home::hero(),
             'slide' => Home::slide(),
             'tileCount' => Home::TILES,
+            // Слайдер нь нүүрний нээлтийн хэсэг тул энд удирдана
+            'sliderList' => Slider::orderBy('sort')->orderBy('id')->get(),
         ]);
     }
 

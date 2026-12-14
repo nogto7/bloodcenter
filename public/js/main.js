@@ -1157,3 +1157,64 @@ $(document).ready(function(){
         });
     });
 });
+
+/* ── Нүүрний слайдер ──
+   Санг ачаалахгүй: нээлтийн хэсэг бол энгийн гүйлгэлт. Хулгана дээр
+   нь очиход, товч фокустай үед, таб нуугдсан үед зогсоно. Хөдөлгөөн
+   багасгах тохиргоотой хүнд өөрөө эргэлдэхгүй, зөвхөн товчоор солино. */
+(function () {
+    const hero = document.querySelector('[data-hero-slider]');
+    if (!hero) return;
+
+    const slides = [...hero.querySelectorAll('.hh_slide')];
+    const dots = [...hero.querySelectorAll('.hh_dot')];
+    if (slides.length < 2) return;
+
+    const INTERVAL = 7000;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer = null;
+
+    function show(next) {
+        if (next === current) return;
+
+        slides[current].classList.remove('is_on');
+        slides[current].setAttribute('aria-hidden', 'true');
+        slides[current].querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+        dots[current]?.classList.remove('is_on');
+        dots[current]?.setAttribute('aria-selected', 'false');
+
+        current = next;
+
+        slides[current].classList.add('is_on');
+        slides[current].removeAttribute('aria-hidden');
+        slides[current].querySelectorAll('a').forEach(a => a.removeAttribute('tabindex'));
+        dots[current]?.classList.add('is_on');
+        dots[current]?.setAttribute('aria-selected', 'true');
+    }
+
+    function start() {
+        if (still || timer) return;
+        timer = setInterval(() => show((current + 1) % slides.length), INTERVAL);
+    }
+
+    function stop() {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => { show(i); stop(); start(); });
+    });
+
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', start);
+
+    document.addEventListener('visibilitychange', () => {
+        document.hidden ? stop() : start();
+    });
+
+    start();
+})();

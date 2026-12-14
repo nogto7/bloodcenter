@@ -4,23 +4,43 @@
 @section('seo_image', $hero['image'])
 @section('content')
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<section class="home_hero">
+<section class="home_hero" @if(count($slides) > 1) data-hero-slider @endif>
     <div class="section_container">
-        <div class="hh_grid dg">
-            <div class="hh_text">
-                <h1>{{ $hero['title'] }}</h1>
-                @if($hero['lede'])<p class="hh_lede">{{ $hero['lede'] }}</p>@endif
-                @if($hero['cta'] && $hero['cta_url'])
-                <div class="hh_cta">
-                    <a href="{{ $hero['cta_url'] }}" class="__btn btn_primary">{{ $hero['cta'] }}</a>
+        <div class="hh_stack">
+            @foreach($slides as $i => $slide)
+            <div class="hh_slide @if($i === 0) is_on @endif"
+                 role="group" aria-roledescription="slide"
+                 aria-label="{{ $i + 1 }} / {{ count($slides) }}"
+                 @if($i > 0) aria-hidden="true" @endif>
+                <div class="hh_grid dg">
+                    <div class="hh_text">
+                        @if($i === 0)<h1>{{ $slide['title'] }}</h1>@else<p class="hh_title">{{ $slide['title'] }}</p>@endif
+                        @if($slide['lede'])<p class="hh_lede">{{ $slide['lede'] }}</p>@endif
+                        @if($slide['cta'] && $slide['cta_url'])
+                        <div class="hh_cta">
+                            <a href="{{ $slide['cta_url'] }}" class="__btn btn_primary"
+                               @if($i > 0) tabindex="-1" @endif>{{ $slide['cta'] }}</a>
+                        </div>
+                        @endif
+                    </div>
+                    @if($slide['image'])
+                    <figure class="hh_shot" role="img" aria-label="{{ $slide['title'] }}"
+                        style="background-image:url('{{ asset($slide['image']) }}')"></figure>
+                    @endif
                 </div>
-                @endif
             </div>
-            @if($hero['image'])
-            <figure class="hh_shot" role="img" aria-label="{{ $hero['title'] }}"
-                style="background-image:url('{{ asset($hero['image']) }}')"></figure>
-            @endif
+            @endforeach
         </div>
+
+        @if(count($slides) > 1)
+        <div class="hh_dots" role="tablist" aria-label="Слайд сонгох">
+            @foreach($slides as $i => $slide)
+            <button type="button" class="hh_dot @if($i === 0) is_on @endif"
+                    role="tab" aria-selected="{{ $i === 0 ? 'true' : 'false' }}"
+                    aria-label="{{ $i + 1 }}-р слайд"></button>
+            @endforeach
+        </div>
+        @endif
     </div>
 </section>
 
