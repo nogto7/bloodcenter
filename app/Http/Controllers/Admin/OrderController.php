@@ -29,7 +29,10 @@ class OrderController extends Controller
         'menu' => [Menu::class, 'sort', ['parent_id']],
         'group' => [Group::class, 'sort', ['menu_id']],
         'group_item' => [GroupItem::class, 'sort', ['group_id']],
-        'department' => [Department::class, 'order', ['menu_id']],
+        // Алба бүр өөрийн цэстэй тул menu_id-гаар хүрээлэхэд тус бүр нь
+        // ганцаараа үлдэж, хөрш олдохгүйгээс сум товч ажилладаггүй байв.
+        // Админы жагсаалт нэг урсгал тул хүрээлэхгүй.
+        'department' => [Department::class, 'order', []],
         'thanksgiving' => [ThanksgivingItem::class, 'sort', ['event_id', 'type']],
         'faq' => [Faq::class, 'sort', []],
         'folder' => [Folder::class, 'sort', ['parent_id']],

@@ -19,9 +19,12 @@ class DepartmentController extends Controller
         // Админ жагсаалтад идэвхгүйг нь ч харуулна, эс бөгөөс дахин удирдах боломжгүй болдог
         // Самбар бүр ажилчдаа бүтнээр нь гаргадаг тул урьдчилж ачаална,
         // эс бөгөөс алба бүрт нэг нэмэлт query явна
+        // latest()-ээр эрэмбэлдэг байсан тул сум товч order-ыг өөрчилсөн ч
+        // жагсаалт хөдөлдөггүй, юу ч болоогүй мэт харагддаг байв
         $departmentList = Department::withCount('employees')
             ->with(['employees', 'menu'])
-            ->latest()
+            ->orderBy('order')
+            ->orderBy('id')
             ->paginate(20);
         $departments = Department::all();
 
@@ -141,8 +144,8 @@ class DepartmentController extends Controller
             'order' => 'nullable|integer',
         ]);
 
-        // Хоосон бол харьяа цэсийнхээ жагсаалтын төгсгөлд
-        $data['order'] = $data['order'] ?? Ordering::next(Department::class, 'order', ['menu_id' => $data['menu_id'] ?? null]);
+        // Хоосон бол жагсаалтын төгсгөлд
+        $data['order'] = $data['order'] ?? Ordering::next(Department::class, 'order');
 
         if ($request->hasFile('cover_image')) {
             $file = $request->file('cover_image');

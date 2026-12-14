@@ -78,12 +78,13 @@
                     </p>
                 </div>
                 <div class="dept_actions dfc">
-                    {{-- Жагсаалт хуудаслагдсан тул ирмэгийг урьдчилж мэдэхгүй --}}
+                    {{-- Жагсаалтын хоёр үзүүрт сум идэвхгүй болно. Хуудаслалтыг
+                         тооцно: 2-р хуудасны эхний мөр жагсаалтын эхнийх биш. --}}
                     @include('admin.partials.order_move', [
                         'type' => 'department',
                         'id' => $item->id,
-                        'first' => false,
-                        'last' => false,
+                        'first' => $departmentList->onFirstPage() && $loop->first,
+                        'last' => $departmentList->onLastPage() && $loop->last,
                     ])
                     <a href="{{ route('admin.department.edit', $item->id) }}" class="f_f_button f_edit ml1"><span></span>Засах</a>
                     <form action="{{ route('admin.department.destroy', $item) }}" method="POST">
