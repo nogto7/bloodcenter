@@ -315,14 +315,7 @@ select{ border-radius:0 }
 .home_news .other_news .o_item_img .item_img,
 .home_news .other_news .o_item_img .img_block{ width:100% }
 .home_news .other_news .o_item_img img{ max-width:100% }
-/* Баруун жагсаалт зүүн баганын өндөрт жигд хуваагдана */
-.home_news .other_news ul{
-    display:flex;
-    flex-direction:column;
-    height:100%;
-}
 .home_news .other_news li{
-    flex:1 1 0;
     display:flex;
     border-bottom:1px solid var(--rd-line);
 }
@@ -373,7 +366,6 @@ select{ border-radius:0 }
         border-right:0;
         border-bottom:1px solid var(--rd-line);
     }
-    .home_news .other_news ul{ display:block; height:auto }
     .home_news .other_news li{ display:block }
     .home_news .other_news .o_item_img{ flex:0 0 92px }
 }
