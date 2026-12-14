@@ -384,8 +384,12 @@ body.adminpanel{
    Файлын удирдлага (.file_manager) нь 100vh-ээс тооцсон өндөртэй
    тусдаа зохиомжтой тул үүнд хамаарахгүй. */
 .adminpanel .admin_file_wrap:not(.file_manager){
-    margin-left:16px;
-    margin-right:16px;
+    /* .section_container-тэй ижил: 1320px-ээр тогтоод голлоно,
+       нарийн дэлгэцэнд 16px хажуугийн зай үлдэнэ. */
+    width:calc(100% - 32px);
+    max-width:1320px;
+    margin-left:auto;
+    margin-right:auto;
 }
 .adminpanel .admin_file_wrap:not(.file_manager) > .file_content{
     padding:24px;
