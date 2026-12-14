@@ -17,7 +17,8 @@
     --ad-line:#e4e4e7;      /* хүрээ, мөр хоорондын зураас */
     --ad-hover:#f4f4f5;     /* идэвхтэй ба hover дэвсгэр */
     --ad-brand:#d10f1b;
-    --ad-focus:#3f3f46;     /* үндсэн үйлдэл */
+    --ad-focus:#3f3f46;
+    --ad-warn:#b45309;     /* анхааруулга */     /* үндсэн үйлдэл */
     --ad-brand-ink:#ffffff;
     --ad-info-bg:#eff6ff;   /* шошгоны дэвсгэр */
     --ad-info-ink:#155dfc;
@@ -191,6 +192,33 @@ body.adminpanel{
 }
 .adminpanel .form_hint,
 .adminpanel small{ color:var(--ad-muted) }
+
+/* Санамж талбартаа наалдаж байв */
+.adminpanel .form_hint,
+.adminpanel .__text_desc{
+    display:block;
+    margin-top:6px;
+    font-size:12px;
+    line-height:1.5;
+}
+/* Анхааруулга: алдагдал гарч болзошгүйг өнгө нь хэлнэ */
+.adminpanel .form_hint.is_warn,
+.adminpanel .__text_desc.is_warn,
+.adminpanel .form_hint.is_warn small,
+.adminpanel .__text_desc.is_warn small{
+    color:var(--ad-warn);
+}
+
+/* Хайлтын мөрөнд гурван өөр өндөр зэрэгцэж байв: талбар 42,
+   .__btn 36, .f_f_button 32. Бүгдийг нэг өндөрт оруулна. */
+.adminpanel .fline_header .form_input,
+.adminpanel .fline_header .__btn,
+.adminpanel .fline_header .f_f_button,
+.adminpanel .folder_header .form_input,
+.adminpanel .folder_header .__btn,
+.adminpanel .folder_header .f_f_button{
+    height:36px;
+}
 
 /* ── Товч ── */
 .adminpanel .__btn{

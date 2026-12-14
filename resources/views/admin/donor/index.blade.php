@@ -72,7 +72,7 @@
                 <div class="form_item">
                     <label class="form_label">Донор болох шаардлага</label>
                     <textarea name="donor_requirements" id="donor_requirements">{{ old('donor_requirements', $settings['donor_requirements']) }}</textarea>
-                    <small class="form_hint">Нас, жин, цус өгөх хоорондын хугацаа зэрэг шаардлагыг төвийн эмнэлгийн мэргэжилтний баталсан эх сурвалжаас оруулна уу.</small>
+                    <small class="form_hint is_warn">Нас, жин, цус өгөх хоорондын хугацаа зэрэг шаардлагыг төвийн эмнэлгийн мэргэжилтний баталсан эх сурвалжаас оруулна уу.</small>
                 </div>
 
                 <div class="dfc jce mt2">

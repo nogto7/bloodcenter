@@ -57,7 +57,7 @@
                             <span class="form-checkmark"></span>
                             <span class="label-text">Нүүр хуудсанд харуулах</span>
                         </label>
-                        <div class="__text_desc">
+                        <div class="__text_desc is_warn">
                             <small>Нүүр хуудсанд ганц арга хэмжээ гарна. Үүнийг тэмдэглэвэл өмнөхийнх нь тэмдэглэгээ арилна.</small>
                         </div>
                     </div>
