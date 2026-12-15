@@ -1151,9 +1151,23 @@ select{ border-radius:0 }
 
 /* ── Хөл хэсгийн хандалтын тоолуур ── */
 .footer_wrap .footer_visits{
+    position:relative;
     padding:16px 0;
-    border-top:1px solid var(--rd-line);
+    /* Хөлийн өөрийн бүтэн өргөний зураас яг дээр нь тул энд дахиж
+       зурвал 1px зайтай хоёр зураас болно. Зураасыг доош нь авч,
+       хөлийнхтэй адил хоёр хөвөөнд тултал нь сунгана. */
 }
+.footer_wrap .footer_visits::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:calc(50% - 50vw);
+    right:calc(50% - 50vw);
+    height:1px;
+    background-color:var(--rd-line);
+}
+/* 50vw нь гүйлтийн мөрийг оролцуулдаг тул хөндлөн халилт үүсэхээс сэргийлнэ */
+.footer_wrap{ overflow-x:clip }
 .footer_wrap .fv_title{
     margin:0 0 10px;
     font-size:13px;
