@@ -445,8 +445,11 @@ select{ border-radius:0 }
     line-height:1.55;
     color:var(--rd-muted);
 }
-/* Утгын текстээс ялгарахын тулд 600 — сайтын бусад шошготой нэг жинтэй */
-.feedback_form .form_label{ font-size:14px; font-weight:600 }
+/* Шошго: өнгөөрөө (муут саарал) утгын текстээс ялгарна, жин нь 500 */
+.feedback_form .form_label{ font-size:14px; font-weight:500; margin-bottom:8px }
+/* Шошго оролтдоо наалдаж, мөр хоорондын зай баганын зайнаас (20px)
+   хоёр дахин бага байв. Босоо, хэвтээ хоёр чиглэлд нэг хэмнэлтэй болгоно. */
+.feedback_form .form_item{ margin-bottom:20px }
 .feedback_form .__btn{
     min-width:200px;
     padding-left:32px;
@@ -455,6 +458,10 @@ select{ border-radius:0 }
 
 @media (max-width:980px){
     .contact_page .dg.g2{ grid-template-columns:1fr }
+    /* Хоёр баганат мөр нэг багана болж нурахдаа торны мөрийн зайгаа
+       авч үлддэг тул зарим зай 32, зарим нь 20 болж тэгш бус байв.
+       Нэг багана болсон хойно мөрийн зайг талбарын өөрийн 20px шийднэ. */
+    .feedback_form .dg.g2{ row-gap:0 }
     .show_page_wrap .show_content{ padding-top:24px }
     .show_page_wrap .show_content h1{ font-size:26px }
     .feedback_form .__btn{ width:100%; min-width:0 }
