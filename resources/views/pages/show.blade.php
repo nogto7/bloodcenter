@@ -60,44 +60,40 @@
                         <div class="show_text">{!! $department->description !!}</div>
                         <div class="employees">
                             @if($department && $department->employees->count())
-                                @php
-                                    $isChief = fn ($e) => mb_stripos((string) $e->position, 'дарга') !== false;
-                                    $chiefs = $department->employees->filter($isChief);
-                                    $others = $department->employees->reject($isChief);
-                                @endphp
-
+                                {{-- Өмнө нь албан тушаалд "дарга" гэсэн үг байгаа
+                                     эсэхээр хүнийг таслан урагш гаргадаг байсан нь
+                                     админаас сумаар тогтоосон дарааллыг дардаг байв.
+                                     Одоо дараалал нь шийднэ: эхнийх нь толгойд. --}}
                                 <h2 class="emp_heading">Албаны бүрэлдэхүүн</h2>
 
-                                @foreach($chiefs as $emp)
-                                    <div class="emp_lead">
-                                        <div class="emp_info">
-                                            <h4>{{ $emp->fullname }}</h4>
-                                            <p>{{ $emp->position }}</p>
+                                @foreach($department->employees as $emp)
+                                    @if($loop->first)
+                                        <div class="emp_lead">
+                                            <div class="emp_info">
+                                                <h4>{{ $emp->fullname }}</h4>
+                                                <p>{{ $emp->position }}</p>
+                                            </div>
                                             @if($emp->phone || $emp->email)
                                             <p class="emp_contact">
                                                 @if($emp->phone)<a href="tel:{{ $emp->phone }}">{{ $emp->phone }}</a>@endif
                                                 @if($emp->email)<a href="mailto:{{ $emp->email }}">{{ $emp->email }}</a>@endif
                                             </p>
                                             @endif
+                                            {{-- Албаны өнгийг бүтэн зураасаар биш, жижиг тэмдгээр --}}
+                                            <span class="emp_mark" style="background-color: {{ $department->color }}"></span>
                                         </div>
-                                        {{-- Албаны өнгийг бүтэн зураасаар биш, жижиг тэмдгээр --}}
-                                        <span class="emp_mark" style="background-color: {{ $department->color }}"></span>
-                                    </div>
-                                @endforeach
-
-                                @if($others->isNotEmpty())
-                                    <div class="employee_list">
-                                        @foreach($others as $emp)
-                                            <div class="employee_item">
-                                                <div class="emp_info">
-                                                    <h4>{{ $emp->fullname }}</h4>
-                                                    <p>{{ $emp->position }}</p>
-                                                </div>
-                                                <span class="emp_mark" style="background-color: {{ $department->color }}"></span>
+                                        @if(! $loop->last)<div class="employee_list">@endif
+                                    @else
+                                        <div class="employee_item">
+                                            <div class="emp_info">
+                                                <h4>{{ $emp->fullname }}</h4>
+                                                <p>{{ $emp->position }}</p>
                                             </div>
-                                        @endforeach
-                                    </div>
-                                @endif
+                                            <span class="emp_mark" style="background-color: {{ $department->color }}"></span>
+                                        </div>
+                                        @if($loop->last)</div>@endif
+                                    @endif
+                                @endforeach
                             @else
                                 <div class="empty_text">Ажилтан бүртгэгдээгүй байна</div>
                             @endif

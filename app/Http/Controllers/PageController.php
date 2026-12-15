@@ -66,9 +66,10 @@ class PageController extends Controller
                 ]);
                 // $menu->load('groups.items.file');
                 
-                $department = Department::with(['employees' => function($q){
-                    $q->orderBy('order');
-                }])
+                // Ажилчдын эрэмбийг employees() хамаарал өөрөө (order, id)-гаар
+                // тогтоодог. Энд дахин orderBy('order') бичих нь тэнцүү утгатай
+                // мөрүүдийн id-гийн таслагчийг алдагдуулах эрсдэлтэй.
+                $department = Department::with('employees')
                 ->where('menu_id', $menu->id)
                 ->where('is_active', 1)
                 ->latest()
