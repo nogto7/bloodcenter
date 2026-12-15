@@ -25,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Аюулгүй байдлын толгойг бүх хариуд нэмнэ
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
+        // Нийтийн хуудасны хандалтыг тоолно (админ, робот ороогүй)
+        $middleware->web(append: [
+            \App\Http\Middleware\CountVisit::class,
+        ]);
+
         // 🔐 Role & Permission aliases
         $middleware->alias([
             // 'role' => RoleMiddleware::class,

@@ -59,6 +59,37 @@
     </div>
     <footer class="footer_wrap">
         <div class="section_container">
+            @php $v = \App\Support\Visits::stats(); @endphp
+            @if($v['total'] > 0)
+            <div class="footer_visits">
+                <h4 class="fv_title">Сайтын хандалт</h4>
+                <ul class="fv_list">
+                    <li>
+                        <span class="fv_label">Өнөөдөр</span>
+                        <b>{{ number_format($v['today']) }}</b>
+                        @include('partials.visit_trend', ['t' => $v['today_trend'], 'against' => 'өчигдөртэй харьцуулахад'])
+                    </li>
+                    <li>
+                        <span class="fv_label">7 хоног</span>
+                        <b>{{ number_format($v['week']) }}</b>
+                    </li>
+                    <li>
+                        <span class="fv_label">Сар</span>
+                        <b>{{ number_format($v['month']) }}</b>
+                        @include('partials.visit_trend', ['t' => $v['month_trend'], 'against' => 'өмнөх 30 хоногтой харьцуулахад'])
+                    </li>
+                    <li>
+                        <span class="fv_label">Жил</span>
+                        <b>{{ number_format($v['year']) }}</b>
+                    </li>
+                    <li class="fv_total">
+                        <span class="fv_label">Нийт</span>
+                        <b>{{ number_format($v['total']) }}</b>
+                    </li>
+                </ul>
+            </div>
+            @endif
+
             <div class="footer_bottom dcsb">
                 <p>© 1963{{ date('Y') != 1963 ? ' - ' . date('Y') : '' }}. Цус сэлбэлт судлалын үндэсний төв</p>
                 <p>Зохиогчийн эрх хуулиар хамгаалагдсан. Мэдээлэл хуулбарлах хориотой.</p>
@@ -66,14 +97,7 @@
         </div>
     </footer>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DK2QWZXTT5"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DK2QWZXTT5');
-    </script>
+    @include('partials.analytics')
     <script type="text/javascript" src="{{ \App\Support\Asset::v('js/bootstrap.min.js') }}"></script>
     <script type="text/javascript" src="{{ \App\Support\Asset::v('js/main.js') }}"></script>
 </body>

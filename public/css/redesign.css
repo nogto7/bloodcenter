@@ -1148,3 +1148,64 @@ select{ border-radius:0 }
     .employees .employee_list{ grid-template-columns:repeat(2, 1fr) }
     .employees .emp_heading{ margin-top:32px }
 }
+
+/* ── Хөл хэсгийн хандалтын тоолуур ── */
+.footer_wrap .footer_visits{
+    padding:16px 0;
+    border-top:1px solid var(--rd-line);
+}
+.footer_wrap .fv_title{
+    margin:0 0 10px;
+    font-size:13px;
+    font-weight:600;
+    opacity:.75;
+}
+.footer_wrap .fv_list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 28px;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+.footer_wrap .fv_list li{
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+    margin:0;
+    font-size:13px;
+}
+.footer_wrap .fv_label{ opacity:.6 }
+.footer_wrap .fv_list b{
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+}
+/* Нийт дүн баруун хөвөөнд тусдаа зогсоно */
+.footer_wrap .fv_list .fv_total{ margin-left:auto }
+
+/* Өсөлт, бууралт */
+.footer_wrap .fv_trend{
+    display:inline-flex;
+    align-items:baseline;
+    gap:3px;
+    font-size:12px;
+    font-variant-numeric:tabular-nums;
+}
+.footer_wrap .fv_trend.is_up{ color:#1a7f37 }
+.footer_wrap .fv_trend.is_down{ color:#b3261e }
+
+/* Дэлгэцийн уншигчид зориулсан тайлбар */
+.footer_wrap .sr_only{
+    position:absolute;
+    width:1px; height:1px;
+    padding:0; margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+}
+
+@media (max-width:640px){
+    .footer_wrap .fv_list{ gap:8px 20px }
+    .footer_wrap .fv_list .fv_total{ margin-left:0 }
+}

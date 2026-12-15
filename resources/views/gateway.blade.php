@@ -68,5 +68,6 @@
     </div>
 </div>
 
+@include('partials.analytics')
 </body>
 </html>
