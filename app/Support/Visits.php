@@ -91,10 +91,32 @@ class Visits
                 // суухаас өмнөх хугацааных тул өдөр, сарын мужид хамаарахгүй.
                 'total' => self::baseline() + (int) $row->d_total,
 
-                'today_trend' => self::trend((int) $row->d_today, (int) $row->d_yesterday),
-                'month_trend' => self::trend((int) $row->d_month, (int) $row->d_prev_month),
+                // Харьцуулах муж нь суурь тоонд хүрч байвал заалт гаргахгүй:
+                // бодит хэмжилтийг эзний тогтоосон тоотой жишиж болохгүй.
+                'today_trend' => self::measured(now()->subDay())
+                    ? self::trend((int) $row->d_today, (int) $row->d_yesterday)
+                    : null,
+                'month_trend' => self::measured(now()->subDays(59))
+                    ? self::trend((int) $row->d_month, (int) $row->d_prev_month)
+                    : null,
             ];
         });
+    }
+
+    /**
+     * Тухайн өдрөөс хойш бүх өгөгдөл бодит хэмжилт үү?
+     *
+     * Тоолуур 2026-12-15-нд ажиллаж эхэлсэн; түүнээс өмнөх өдрүүд нь
+     * эзний тогтоосон суурь тоо тул хоёрыг харьцуулахад хувь нь
+     * хандалтын өөрчлөлт биш, суурь тооны зөрүүг л харуулна.
+     *
+     * Огноог тэмдэглээгүй бол (хуучин суулгац) заалтыг хааж хязгаарлахгүй.
+     */
+    private static function measured(\Carbon\Carbon $from): bool
+    {
+        $realFrom = SiteSetting::get('visit_real_from');
+
+        return $realFrom === null || $from->toDateString() >= $realFrom;
     }
 
     /**
