@@ -53,9 +53,13 @@
         <div class="home_news dg gap3">
             @if($highlightNews)
             <a href="{{ url('news/'.$highlightNews->slug) }}" class="popular_news">
+                {{-- Зураггүй үед хоосон src бичигдэж, браузер хуудсыг
+                     өөрийг нь дахин татдаг тул нүдийг огт гаргахгүй. --}}
+                @if($highlightNews->highlight_image)
                 <div class="item_img">
                     <div class="img_block"><img src="{{ $highlightNews->highlight_image }}" alt="{{ $highlightNews->title }}"></div>
                 </div>
+                @endif
                 <div class="item_desc">
                     <h3>{{ $highlightNews->title }}</h3>
                     <p>{{ strip_tags(Str::limit($highlightNews->content, 300)) }}</p>
@@ -68,9 +72,11 @@
                     @foreach ($homeNews as $news)
                     <li>
                         <a href="{{ url('news/'.$news->slug) }}" class="o_news_item">
+                            @if($news->highlight_image)
                             <div class="o_item_img">
                                 <div class="item_img"><div class="img_block"><img src="{{ $news->highlight_image }}" alt="{{ $news->title }}"></div></div>
                             </div>
+                            @endif
                             <div class="item_desc">
                                 <h3>{{ strip_tags(Str::limit($news->title, 80)) }}</h3>
                                 <p>{{ strip_tags(Str::limit($news->content, 250)) }}</p>

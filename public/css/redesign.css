@@ -542,6 +542,8 @@ select{ border-radius:0 }
     padding:16px 0;
 }
 .news_content .news_item:last-child{ border-bottom:0 }
+/* Зураггүй мөр: 160px-ийн зургийн багана үлдвэл текст тийш шахагдана */
+.news_content .news_item.no_img{ grid-template-columns:1fr }
 .news_content .news_item .item_img,
 .news_content .news_item .img_block,
 .news_content .news_item img{ border-radius:0 }
