@@ -265,7 +265,10 @@ select{ border-radius:0 }
 .home_news .item_img,
 .home_news .img_block,
 .home_news .item_img img,
-.home_news .img_block img{ border-radius:0 }
+.home_news .img_block img{
+    border-radius:0;
+    max-height:410px;
+}
 .item_desc{ margin:0 }
 .home_news .popular_news .item_desc{ padding-top:16px }
 .home_news .popular_news h2{
