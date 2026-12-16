@@ -130,7 +130,7 @@ h1.title{
 .home_hero{ padding:0; border-bottom:1px solid var(--rd-line) }
 .home_hero .hh_grid{
     grid-template-columns:1fr 1fr;
-    gap:64px;
+    gap:0;
     align-items:center;
     min-height:50vh;
 }
