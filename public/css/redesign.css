@@ -135,7 +135,7 @@ h1.title{
     min-height:50vh;
 }
 /* Текстийн багана зайгаа өөртөө авна — зураг хэсгийн хөвөөнд тулна */
-.home_hero .hh_text{ padding:48px 0 }
+.home_hero .hh_text{ padding:48px 30px 48px 0 }
 .home_hero h1{
     font-size:54px;
     line-height:1.06;
