@@ -725,29 +725,54 @@ body.adminpanel{
 
 /* ── Үйлдлийн товч мөрөн дээрээ ──
    Хүснэгт өргөссөн үед "Засах, Устгах" багана баруун тийш гарч,
-   хүрэхийн тулд хөндлөн гүйлгэх шаардлагатай байв. Одоо тэр нүд
-   баруун хөвөөнд наалдаж, хулгана мөрөн дээр очиход мөрний
-   өндөртэй, мөрийн hover өнгөтэй дэвсгэр дээр гарч ирнэ.
+   хүрэхийн тулд хөндлөн гүйлгэх шаардлагатай байв.
+
+   Одоо тэр багана зай эзлэхээ больж (өргөн 0), нүд нь зөвхөн баруун
+   хөвөөний зангуу болно. Товчнууд түүнээс гарч зүүн тийш тэлэх тул
+   хүснэгтийн бусад багана чөлөөтэй болно. Хулгана мөрөн дээр очиход
+   мөрний өндөртэй, мөрийн hover өнгөтэй дэвсгэр дээр гарч ирнэ.
 
    colspan-тай нүдийг хасав: цэсний үүрлэсэн хүснэгт, бүлгийн зүйлс,
    "олдсонгүй" мөр нь бас сүүлийн нүд бөгөөд товч агуулдаг. */
 .adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn){
     position:sticky;
     right:0;
+    width:0;
+    max-width:0;
+    /* Суурь дүрэм бүх нүдэнд min-width:20px өгдөг тул тэглэнэ */
+    min-width:0;
+    padding:0;
+    border-left:0;
     background-color:transparent;
 }
-/* Харагдахгүй атлаа товшигдох товч үлдээхгүйн тулд pointer-events.
+/* Толгойн "Үйлдэл" нэр: багана алга болсон тул гарчиг ч хэрэггүй.
+   font-size:0 нь үсгийг нуугаад өргөний нөлөөг нь мөн арилгана. */
+.adminpanel .table_wrap .table_content thead th:last-child{
+    width:0;
+    max-width:0;
+    min-width:0;
+    padding:0;
+    font-size:0;
+    border-left:0;
+}
+/* Товчнууд нүднээс гарч, баруун хөвөөнөөс зүүн тийш тэлнэ.
+   Харагдахгүй атлаа товшигдох товч үлдээхгүйн тулд pointer-events.
    opacity нь фокусын дарааллыг хөндөхгүй тул гараар tab дарахад
    товч хүртээмжтэй хэвээр, доорх :focus-within түүнийг харуулна. */
 .adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn) > *{
+    position:absolute;
+    top:0;
+    right:0;
+    height:100%;
+    display:flex;
+    align-items:center;
+    white-space:nowrap;
+    padding:0 12px;
+    background-color:var(--ad-hover);
+    border-left:1px solid var(--ad-line);
     opacity:0;
     pointer-events:none;
     transition:opacity .12s ease;
-}
-.adminpanel .table_wrap .table_content tr:hover > td:last-child:not([colspan]):has(.f_f_button, .__btn),
-.adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn):focus-within{
-    background-color:var(--ad-hover);
-    border-left:1px solid var(--ad-line);
 }
 .adminpanel .table_wrap .table_content tr:hover > td:last-child:not([colspan]):has(.f_f_button, .__btn) > *,
 .adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn):focus-within > *{
@@ -756,4 +781,35 @@ body.adminpanel{
 }
 @media (prefers-reduced-motion:reduce){
     .adminpanel .table_wrap .table_content td:last-child > *{ transition:none }
+}
+
+/* ── Хөндлөн гүйлгэх мөр ──
+   Суурь CSS гүйлгүүрийг 4px болгож нимгэрүүлдэг тул Windows дээр бараг
+   мэдэгдэхгүй байв.
+
+   Chrome 121-ээс хойш scrollbar-width зааж өгсөн бол ::-webkit-scrollbar
+   дүрмийг бүхэлд нь үл тоодог. Иймд стандарт шинжийг нь "auto" гэж тавьж
+   суурийн 4px-ийг хүчингүй болгоод, өнгийг нь л өөрчилнө: Windows-ийн
+   Chrome, Edge, Firefox дээр үйлдлийн системийн бүтэн өргөнтэй, байнга
+   харагддаг мөр гарна. Доорх ::-webkit- дүрмүүд нь scrollbar-width-ийг
+   дэмждэггүй хуучин хөтчид зориулсан нөөц. */
+.adminpanel .table_wrap{
+    scrollbar-width:auto;
+    scrollbar-color:#b9bcc3 var(--ad-page);
+}
+.adminpanel .table_wrap::-webkit-scrollbar{
+    height:10px;
+    background-color:var(--ad-page);
+    border-radius:0;
+}
+.adminpanel .table_wrap::-webkit-scrollbar-track{
+    background-color:var(--ad-page);
+    border-top:1px solid var(--ad-line);
+}
+.adminpanel .table_wrap::-webkit-scrollbar-thumb{
+    background-color:#b9bcc3;
+    border-radius:0;
+}
+.adminpanel .table_wrap::-webkit-scrollbar-thumb:hover{
+    background-color:#9ca0a8;
 }
