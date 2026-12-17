@@ -307,9 +307,11 @@ body.adminpanel{
     padding:24px;
 }
 
-/* Хүснэгтийн нүд өндөр, хажуу тийшээ уужим */
-.adminpanel .table_content thead tr th{ padding:14px 20px }
-.adminpanel .table_content tbody tr td{ padding:16px 20px }
+/* Хүснэгтийн нүдний зай. Толгойн хажуугийн зай биеийнхтэй таарах
+   ёстой, эс бөгөөс баганын гарчиг доорх өгөгдлөөсөө хажуу тийш
+   зөрнө. Босоо зай нь толгойд илүү уужим үлдэнэ. */
+.adminpanel .table_content thead tr th{ padding:14px 12px }
+.adminpanel .table_content tbody tr td{ padding:8px 12px }
 
 /* Маягтын талбар хоорондын зай */
 .adminpanel .form_item{ margin-bottom:18px }
