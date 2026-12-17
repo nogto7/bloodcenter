@@ -1,5 +1,22 @@
 @extends('admin/layout')
 @section('content')
+{{-- Засах хуудаснаас жагсаалт руу буцах зам: зүүн талд нь эрэмбэ,
+     баруун талд нь шууд буцах товч. Хадгалах нь энэ хуудасны үндсэн
+     үйлдэл тул буцах товчийг хоёрдогч хэлбэрээр үлдээв. --}}
+<div class="admin_root folder_header">
+    <div class="dcsb">
+        <div class="n_breadcrumb dfc">
+            <ul>
+                <li><a href="{{ route('admin.menus.index') }}"><span class="bread_home"></span>Эхлэл</a></li>
+                <li><a href="{{ route('admin.news.index') }}">Мэдээ мэдээллийн жагсаалт</a></li>
+                <li><p>Засах</p></li>
+            </ul>
+        </div>
+        <div class="fline_header dfc">
+            <a href="{{ route('admin.news.index') }}" class="__btn">Жагсаалт руу буцах</a>
+        </div>
+    </div>
+</div>
 <div class="section_container">
     <div class="section_line">
         <div class="admin_form">
