@@ -722,3 +722,38 @@ body.adminpanel{
         justify-content:flex-end;
     }
 }
+
+/* ── Үйлдлийн товч мөрөн дээрээ ──
+   Хүснэгт өргөссөн үед "Засах, Устгах" багана баруун тийш гарч,
+   хүрэхийн тулд хөндлөн гүйлгэх шаардлагатай байв. Одоо тэр нүд
+   баруун хөвөөнд наалдаж, хулгана мөрөн дээр очиход мөрний
+   өндөртэй, мөрийн hover өнгөтэй дэвсгэр дээр гарч ирнэ.
+
+   colspan-тай нүдийг хасав: цэсний үүрлэсэн хүснэгт, бүлгийн зүйлс,
+   "олдсонгүй" мөр нь бас сүүлийн нүд бөгөөд товч агуулдаг. */
+.adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn){
+    position:sticky;
+    right:0;
+    background-color:transparent;
+}
+/* Харагдахгүй атлаа товшигдох товч үлдээхгүйн тулд pointer-events.
+   opacity нь фокусын дарааллыг хөндөхгүй тул гараар tab дарахад
+   товч хүртээмжтэй хэвээр, доорх :focus-within түүнийг харуулна. */
+.adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn) > *{
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .12s ease;
+}
+.adminpanel .table_wrap .table_content tr:hover > td:last-child:not([colspan]):has(.f_f_button, .__btn),
+.adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn):focus-within{
+    background-color:var(--ad-hover);
+    border-left:1px solid var(--ad-line);
+}
+.adminpanel .table_wrap .table_content tr:hover > td:last-child:not([colspan]):has(.f_f_button, .__btn) > *,
+.adminpanel .table_wrap .table_content td:last-child:not([colspan]):has(.f_f_button, .__btn):focus-within > *{
+    opacity:1;
+    pointer-events:auto;
+}
+@media (prefers-reduced-motion:reduce){
+    .adminpanel .table_wrap .table_content td:last-child > *{ transition:none }
+}
