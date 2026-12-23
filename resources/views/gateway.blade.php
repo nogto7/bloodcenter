@@ -32,7 +32,7 @@
                     <h1>Таны өгсөн цус бусдад амьдрал бэлэглэнэ</h1>
                 </div>
                 <div class="img_block">
-                    <img src="{{ asset('images/blood_transfusion.png') }}" alt="Цус сэлбэж буй эмч, донор">
+                    <img src="{{ asset('images/blood-donation.jpg') }}" alt="Цэргийн алба хаагчдаас донорын цус авч байгаа нь">
                 </div>
             </div>
             <div class="guide_content">

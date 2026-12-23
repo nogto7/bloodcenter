@@ -2252,7 +2252,7 @@ section {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 50vw;
+  right: 0;
   padding: 80px;
   background: linear-gradient(to top, rgba(178, 17, 20, 0.5647058824), rgba(33, 62, 134, 0.5019607843));
   z-index: 3;
@@ -5982,4 +5982,14 @@ em i {
 /* Холбоосгүй цэс: дарагдахгүй гэдэг нь курсороор мэдэгдэнэ */
 .menu_wrap li > a.no_link {
   cursor: default;
+}
+
+/* Нүүр (gateway) хуудас: утсан дээр гарчиг захаасаа халихгүй */
+@media (max-width: 768px) {
+  .guide_main .guide_home .home_abs h1 {
+    left: 24px;
+    right: 24px;
+    bottom: 32px;
+    font-size: 34px;
+  }
 }
