@@ -157,6 +157,7 @@
                             <p>Зураг сонгох</p>
                         </div>
                     </div>
+                    @include('admin.slider._color', ['image' => null, 'color' => null])
                     <div class="form_item">
                         <div class="dfc">
                             <label class="form-radiobox-label">

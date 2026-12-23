@@ -36,7 +36,8 @@ class AdminSliderController extends Controller
             'desc' => 'nullable',
             'highlight_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'active' => 'nullable|boolean',
-        ]);
+            'bg_color' => ['nullable', 'regex:/^#[0-9a-f]{6}$/i'],
+        ], ['bg_color.regex' => 'Өнгийг зураг дээр дарж дахин сонгоно уу.']);
 
         if ($request->hasFile('highlight_image')) {
             // Жижигрүүлж хадгална. Өмнө нь эх файлыг хэвээр нь, клиентийн
@@ -71,7 +72,8 @@ class AdminSliderController extends Controller
             'desc' => 'nullable',
             'highlight_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'active' => 'nullable|boolean',
-        ]);
+            'bg_color' => ['nullable', 'regex:/^#[0-9a-f]{6}$/i'],
+        ], ['bg_color.regex' => 'Өнгийг зураг дээр дарж дахин сонгоно уу.']);
 
         if ($request->hasFile('highlight_image')) {
 

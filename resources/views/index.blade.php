@@ -8,7 +8,8 @@
     <div class="section_container">
         <div class="hh_stack">
             @foreach($slides as $i => $slide)
-            <div class="hh_slide @if($i === 0) is_on @endif"
+            <div class="hh_slide @if($i === 0) is_on @endif @if($slide['bg_color']) has_side @endif"
+                 @if($slide['bg_color']) style="--hh-side:{{ $slide['bg_color'] }}" @endif
                  role="group" aria-roledescription="slide"
                  aria-label="{{ $i + 1 }} / {{ count($slides) }}"
                  @if($i > 0) aria-hidden="true" @endif>

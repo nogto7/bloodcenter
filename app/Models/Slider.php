@@ -17,6 +17,7 @@ class Slider extends Model
         'content',
         'sort',
         'highlight_image',
+        'bg_color',
         'active',
     ];
 }

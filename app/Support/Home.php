@@ -69,6 +69,8 @@ class Home
                 ),
             'image' => $image,
             'is_banner' => self::isBanner($image),
+            // style дотор хэвлэгддэг тул хэлбэрийг нь дахин шалгана
+            'bg_color' => preg_match('/^#[0-9a-f]{6}$/i', (string) $slide?->bg_color) ? $slide->bg_color : null,
             'cta' => SiteSetting::get('home_hero_cta', 'Донор болох'),
             // Слайдын холбоос хоосон бол товч огт харагдахгүй
             'cta_url' => $slide

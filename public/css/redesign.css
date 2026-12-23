@@ -146,7 +146,7 @@ h1.title{
     bottom:0;
     left:calc(50% - 50vw);
     right:calc(50% - 50vw);
-    background:linear-gradient(89.31deg, var(--primaryColor) 0%, #0188fd 100%);
+    background:var(--hh-side, linear-gradient(89.31deg, var(--primaryColor) 0%, #0188fd 100%));
 }
 /* Текстийн багана зайгаа өөртөө авна — зураг хэсгийн хөвөөнд тулна */
 .home_hero .hh_text{
@@ -207,6 +207,13 @@ h1.title{
     padding-left:20%;
     background-size:contain;
     background-origin:content-box;
+}
+/* Зургаас сонгосон өнгө: зургийн баруун зах дэвсгэр рүүгээ уусаж үргэлжилнэ */
+@media (min-width:981px){
+    .home_hero .has_side .hh_shot:not(.is_banner){
+        -webkit-mask-image:linear-gradient(to left, transparent, #000 12%);
+        mask-image:linear-gradient(to left, transparent, #000 12%);
+    }
 }
 /* Бичвэргүй слайд: зураг бүтэн өргөнөөр */
 .home_hero .hh_slide:has(> .hh_full){ align-self:center }

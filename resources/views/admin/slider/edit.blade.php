@@ -35,8 +35,9 @@
                         </div>
                     </div>
                     @endif
-                    @error('images')<p>{{ $message }}</p>@enderror
+                    @error('highlight_image')<small class="form_hint is_warn">{{ $message }}</small>@enderror
                 </div>
+                @include('admin.slider._color', ['image' => $slider->highlight_image, 'color' => old('bg_color', $slider->bg_color)])
                 <div class="form_item">
                     <label class="form-checkbox-label">
                         {{-- Тэмдэглэгээг авахад 0 очиж, слайд идэвхгүй болно --}}
