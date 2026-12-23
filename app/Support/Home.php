@@ -10,7 +10,8 @@ use App\Models\Slider;
  *
  * Нээлтийн гарчиг, тайлбар, зураг, холбоос нь админы "Слайдер" хэсгээс —
  * идэвхтэй эхний мөрөөс уншигдана. Товчны бичиг нь "Нүүр хуудас"
- * хэсгээс. Слайдер хоосон бол доорх анхны утга харагдана.
+ * хэсгээс. Слайд огт байхгүй бол л доорх анхны утга харагдана: слайдын
+ * хоосон талбарыг нөхвөл админд засах юм нь харагдахгүй болно.
  */
 class Home
 {
@@ -53,20 +54,38 @@ class Home
 
     private static function toSlide(?Slider $slide): array
     {
+        $image = self::pick($slide?->highlight_image, 'home_hero_image', 'images/hero-donor.jpg');
+
         return [
-            'title' => self::pick($slide?->title, 'home_hero_title', 'Цус бол үйлдвэрлэдэг зүйл биш'),
-            'lede' => self::pick(
-                $slide?->desc,
-                'home_hero_lede',
-                'Эмнэлэгт хэрэглэгдэж буй цус бүр хэн нэгний сайн дураараа өгсөн цус юм.'
-            ),
-            'image' => self::pick($slide?->highlight_image, 'home_hero_image', 'images/hero-donor.jpg'),
+            'title' => $slide
+                ? trim((string) $slide->title)
+                : self::pick(null, 'home_hero_title', 'Цус бол үйлдвэрлэдэг зүйл биш'),
+            'lede' => $slide
+                ? trim((string) $slide->desc)
+                : self::pick(
+                    null,
+                    'home_hero_lede',
+                    'Эмнэлэгт хэрэглэгдэж буй цус бүр хэн нэгний сайн дураараа өгсөн цус юм.'
+                ),
+            'image' => $image,
+            'is_banner' => self::isBanner($image),
             'cta' => SiteSetting::get('home_hero_cta', 'Донор болох'),
             // Слайдын холбоос хоосон бол товч огт харагдахгүй
             'cta_url' => $slide
                 ? trim((string) $slide->url)
                 : (string) SiteSetting::get('home_hero_cta_url', ''),
         ];
+    }
+
+    /**
+     * Өргөн баннер эсэх. Ийм зураг ихэвчлэн өөр дээрээ бичвэртэй тул
+     * хагас баганад тайрч дүүргэвэл үг нь тасарна — бүтнээр нь багтаана.
+     */
+    private static function isBanner(string $image): bool
+    {
+        $size = is_file(public_path($image)) ? @getimagesize(public_path($image)) : false;
+
+        return $size && $size[1] > 0 && $size[0] / $size[1] >= 2;
     }
 
     /** Слайдераас, байхгүй бол тохиргооноос, эс бөгөөс анхны утгаас */

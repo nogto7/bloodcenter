@@ -8,10 +8,9 @@
                 @csrf
                 @method('PATCH')
                 <div class="form_item">
-                </div>
-                <div class="form_item">
                     <label class="form_label">Гарчиг</label>
                     <input type="text" name="title" class="form_input" value="{{ old('title', $slider->title) }}">
+                    <small class="form_hint">Гарчиг, тайлбар хоёуланг нь хоосон орхивол зөвхөн зураг бүтэн өргөнөөрөө харагдана.</small>
                     @error('title')<p>{{ $message }}</p>@enderror
                 </div>
                 <div class="form_item">
@@ -23,7 +22,7 @@
                     <input name="url" value="{{ old('url', $slider->url) }}" class="form_input" placeholder="Дэлгэрэнгүй орох мэдээний URL">
                 </div>
                 <div class="form_item">
-                    <label class="form_label">Мэдээний товч агуулга</label>
+                    <label class="form_label">Тайлбар</label>
                     <textarea name="desc" id="" class="form_textarea">{{ old('desc', $slider->desc) }}</textarea>
                 </div>
                 <div class="form_item">

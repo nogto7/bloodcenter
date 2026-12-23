@@ -90,7 +90,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7">Слайд алга — нүүрэнд түр зуурын анхны бичиг, зураг харагдана.</td>
+                            <td colspan="7">Слайд алга. Нүүрэнд түр зуурын анхны бичиг, зураг харагдана.</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -144,8 +144,9 @@
                         <input name="url" class="form_input" placeholder="Дэлгэрэнгүй орох мэдээний URL">
                     </div>
                     <div class="form_item">
-                        <label class="form_label">Мэдээний товч агуулга</label>
-                        <textarea name="desc" id="" class="form_textarea" placeholder="Мэдээний товч агуулга"></textarea>
+                        <label class="form_label">Тайлбар</label>
+                        <textarea name="desc" id="" class="form_textarea" placeholder="Тайлбар"></textarea>
+                        <small class="form_hint">Гарчиг, тайлбар хоёуланг нь хоосон орхивол зөвхөн зураг бүтэн өргөнөөрөө харагдана.</small>
                     </div>
                     <div class="form_item">
                         <label class="form_label">Зураг</label>

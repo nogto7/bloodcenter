@@ -12,9 +12,22 @@
                  role="group" aria-roledescription="slide"
                  aria-label="{{ $i + 1 }} / {{ count($slides) }}"
                  @if($i > 0) aria-hidden="true" @endif>
+                @if($slide['title'] === '' && $slide['lede'] === '')
+                {{-- Бичвэргүй слайд: зураг бүтэн өргөнөөр, тайралгүй --}}
+                @if($i === 0)<h1 class="sr_only">Цус сэлбэлт судлалын үндэсний төв</h1>@endif
+                <div class="hh_full">
+                    @if($slide['cta_url'])<a href="{{ $slide['cta_url'] }}" aria-label="{{ $slide['cta'] ?: 'Дэлгэрэнгүй' }}" @if($i > 0) tabindex="-1" @endif>@endif
+                    <img src="{{ asset($slide['image']) }}" alt="">
+                    @if($slide['cta_url'])</a>@endif
+                </div>
+                @else
                 <div class="hh_grid dg">
                     <div class="hh_text">
-                        @if($i === 0)<h1>{{ $slide['title'] }}</h1>@else<p class="hh_title">{{ $slide['title'] }}</p>@endif
+                        @if($i === 0)
+                        <h1 @if($slide['title'] === '') class="sr_only" @endif>{{ $slide['title'] ?: 'Цус сэлбэлт судлалын үндэсний төв' }}</h1>
+                        @elseif($slide['title'])
+                        <p class="hh_title">{{ $slide['title'] }}</p>
+                        @endif
                         @if($slide['lede'])<p class="hh_lede">{{ $slide['lede'] }}</p>@endif
                         @if($slide['cta'] && $slide['cta_url'])
                         <div class="hh_cta">
@@ -24,10 +37,11 @@
                         @endif
                     </div>
                     @if($slide['image'])
-                    <figure class="hh_shot" role="img" aria-label="{{ $slide['title'] }}"
+                    <figure class="hh_shot @if($slide['is_banner']) is_banner @endif" role="img" aria-label="{{ $slide['title'] }}"
                         style="background-image:url('{{ asset($slide['image']) }}')"></figure>
                     @endif
                 </div>
+                @endif
             </div>
             @endforeach
         </div>
