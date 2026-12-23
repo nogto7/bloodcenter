@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomeQrCode;
 use App\Models\News;
 use App\Models\SiteSetting;
 use App\Models\Slider;
@@ -70,6 +71,9 @@ class HomeController extends Controller
         // Талархлын өдрийн булан (админ идэвхжүүлээгүй бол null)
         $thanksgiving = Thanksgiving::homeCard();
 
-        return view('index', compact('slides', 'hero', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving'));
+        // QR булан (админ код нэмээгүй бол харагдахгүй)
+        $qrCodes = HomeQrCode::ordered()->take(HomeQrCode::MAX)->get();
+
+        return view('index', compact('slides', 'hero', 'sliderNews', 'highlightNews', 'homeNews', 'faqs', 'slideVideo', 'thanksgiving', 'qrCodes'));
     }
 }

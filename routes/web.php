@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminSliderController;
 use App\Http\Controllers\Admin\AdminDonorController;
 use App\Http\Controllers\Admin\AdminHomeController;
+use App\Http\Controllers\Admin\AdminHomeQrController;
 use App\Http\Controllers\Admin\AdminSeoController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\AdminThanksgivingController;
@@ -190,6 +191,9 @@ Route::prefix('admin')
     Route::post('seo', [AdminSeoController::class, 'update'])->name('seo.update');
     Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
     Route::post('home', [AdminHomeController::class, 'update'])->name('home.update');
+    Route::resource('home-qr', AdminHomeQrController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->parameters(['home-qr' => 'homeQr']);
 
     Route::get('donor', [AdminDonorController::class, 'index'])->name('donor.index');
     Route::post('donor', [AdminDonorController::class, 'update'])->name('donor.update');

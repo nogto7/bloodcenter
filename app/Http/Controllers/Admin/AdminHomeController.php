@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\HomeQrCode;
 use App\Models\SiteSetting;
 use App\Models\Slider;
 use App\Support\Home;
@@ -25,6 +26,7 @@ class AdminHomeController extends Controller
             // Слайдер нь нүүрний нээлтийн хэсэг тул энд удирдана
             'nextSort' => Ordering::next(Slider::class, 'sort'),
             'sliderList' => Slider::orderBy('sort')->orderBy('id')->get(),
+            'qrCodes' => HomeQrCode::ordered()->get(),
         ]);
     }
 

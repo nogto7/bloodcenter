@@ -113,9 +113,12 @@
                     <button type="submit" class="__btn btn_primary">Хадгалах</button>
                 </div>
             </form>
+
+            @include('admin.home._qr')
         </div>
     </div>
 </div>
+@include('admin.home._qr_modal')
 <div class="modal fade" id="addSlider" tabindex="-1" aria-labelledby="transfusionModal" aria-hidden="true" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="core_modal">

@@ -9,6 +9,7 @@ use App\Models\Faq;
 use App\Models\Folder;
 use App\Models\Group;
 use App\Models\GroupItem;
+use App\Models\HomeQrCode;
 use App\Models\Menu;
 use App\Models\Slider;
 use App\Models\ThanksgivingItem;
@@ -27,6 +28,7 @@ class OrderController extends Controller
     /** төрөл => [загвар, эрэмбийн багана, хүрээлэх багана] */
     private const TYPES = [
         'slider' => [Slider::class, 'sort', []],
+        'home_qr' => [HomeQrCode::class, 'sort', []],
         'menu' => [Menu::class, 'sort', ['parent_id']],
         'group' => [Group::class, 'sort', ['menu_id']],
         'group_item' => [GroupItem::class, 'sort', ['group_id']],

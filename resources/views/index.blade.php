@@ -91,6 +91,7 @@
     </div>
 </section>
 @include('components.thanksgiving_home')
+@include('components.home_qr')
 <section class="black_bg">
     <div class="section_container video_container">
         <h2>Видео</h2>
