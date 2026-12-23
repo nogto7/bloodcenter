@@ -9,9 +9,6 @@
             </ul>
         </div>
         <div class="fline_header dfc">
-            <div class="file_options dfc">
-                <button class="f_f_button f_delete" id="btnDelete" disabled><span></span>Устгах</button>
-            </div>
             <div class="folder_file dfc">
                 <button class="f_f_button f_file" data-bs-toggle="modal" data-bs-target="#addDepartment"><span></span>Алба нэмэх</button>
                 <button class="f_f_button f_file ml1" data-bs-toggle="modal" data-bs-target="#addEmployee"><span></span>Ажилчид нэмэх</button>
@@ -90,7 +87,9 @@
                     <form action="{{ route('admin.department.destroy', $item) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="f_f_button f_delete ml1" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')"><span></span>Устгах</button>
+                        <button type="submit" class="f_f_button f_delete ml1"
+                                data-confirm="«{{ $item->name }}»-г {{ $item->employees_count ? $item->employees_count.' ажилтны хамт ' : '' }}устгах уу? Буцаах боломжгүй."
+                                onclick="return confirm(this.dataset.confirm)"><span></span>Устгах</button>
                     </form>
                 </div>
             </div>
@@ -134,7 +133,9 @@
                         <form action="{{ route('admin.employee.destroy', $emp) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="f_f_button f_delete ml1" title="Устгах" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')">
+                            <button type="submit" class="f_f_button f_delete ml1" title="Устгах"
+                                    data-confirm="«{{ $emp->fullname }}»-г устгах уу? Буцаах боломжгүй."
+                                    onclick="return confirm(this.dataset.confirm)">
                                 <span></span>
                             </button>
                         </form>

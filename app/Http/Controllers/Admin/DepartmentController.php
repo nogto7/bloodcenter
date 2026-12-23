@@ -8,6 +8,7 @@ use App\Models\Employee;
 use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
 use App\Support\Ordering;
@@ -125,18 +126,24 @@ class DepartmentController extends Controller
     }
 
     // 🔹 Delete
-    public function employeeDestroy(Employee $employee)
+    public function employeeDestroy(Request $request, Employee $employee)
     {
-        if ($employee->photo && File::exists(public_path($employee->photo))) {
-            File::delete(public_path($employee->photo));
-        }
-        
+        $name = $employee->fullname;
+        $photo = $employee->photo;
+
         $employee->delete();
-        return response()->json([
-            'success' => true,
-            'employee' => $employee,
-            'message' => 'Ажилчин амжилттай засагдлаа'
-        ]);
+        $this->deleteFile($photo);
+
+        // Жагсаалтын товч энгийн маягт илгээдэг: JSON буцаавал хөтөч дээр
+        // түүхий бичвэр гардаг тул жагсаалт руу нь буцаана.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Ажилтан устгагдлаа',
+            ]);
+        }
+
+        return back()->with('success', "«{$name}» устгагдлаа");
     }
 
     // Store
@@ -246,11 +253,29 @@ class DepartmentController extends Controller
 
     public function destroy(Department $department)
     {
-        if ($department->cover_image && File::exists(public_path($department->cover_image))) {
-            File::delete(public_path($department->cover_image));
-        }
+        $name = $department->name;
 
-        $department->delete();
-        return back();
+        // Ажилчид албатайгаа хамт устдаг тул зургийг нь урьдчилж цуглуулна,
+        // эс бөгөөс файлууд нь эзэнгүй үлдэнэ.
+        $files = $department->employees()->pluck('photo')->push($department->cover_image);
+
+        DB::transaction(function () use ($department) {
+            $department->employees()->delete();
+            $department->delete();
+        });
+
+        // Файлыг мөр нь амжилттай устсаны дараа л устгана
+        $files->each(fn ($path) => $this->deleteFile($path));
+
+        return redirect()->route('admin.department.index')
+            ->with('success', "«{$name}» устгагдлаа");
+    }
+
+    /** Байршуулсан зургийг устгана. uploads/ хавтаснаас гадуурхыг хөндөхгүй. */
+    private function deleteFile(?string $path): void
+    {
+        if ($path && Str::startsWith($path, 'uploads/') && File::exists(public_path($path))) {
+            File::delete(public_path($path));
+        }
     }
 }

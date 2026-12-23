@@ -544,6 +544,8 @@ body.adminpanel{
 
 /* ── Нэг албаны самбар ── */
 .adminpanel .dept_panel[hidden]{ display:none }
+/* style.css-ийн section{ padding-top:60px } энд хамаарахгүй */
+.adminpanel .dept_panel{ padding-top:0 }
 .adminpanel .dept_head{
     display:flex;
     align-items:center;
