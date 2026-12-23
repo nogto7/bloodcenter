@@ -186,7 +186,11 @@ class AdminNewsController extends Controller
         $data['slug'] = $this->uniqueSlug($request->title, $news->id);
 
         // editor-ийн засвар дахин хянагдана, бусдынх checkbox-оор шийдэгдэнэ
-        $data['is_active'] = $user->role === 'editor' ? 0 : ($request->has('is_active') ? 1 : 0);
+        // Жагсаалтад харуулахгүй гэвэл холбоос нь заавал нээгдэх ёстой тул
+        // «Нийтлэх»-ийг тэмдэглээгүй байсан ч нийтэлсэнд тооцно.
+        $data['is_active'] = $user->role === 'editor'
+            ? 0
+            : ($request->has('is_active') || $request->has('unlisted') ? 1 : 0);
         $data['status'] = $data['is_active'] ? 'published' : 'pending';
         // Editor-т энэ сонголт харагддаггүй тул түүний засвар хуучин утгыг
         // дарж болохгүй: эс бөгөөс QR-оор тараах мэдээ санамсаргүй нээгдэнэ.
