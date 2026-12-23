@@ -168,7 +168,7 @@
                     </div>
                     <div class="form_item">
                         <input type="file" class="form_input" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.gif" required>
-                        <small class="form_hint is_warn">PDF, Word, Excel, PowerPoint, зураг. Хэт том файл серверийн хязгаараас хэтэрч болно.</small>
+                        <small class="form_hint is_warn">PDF, Word, Excel, PowerPoint, зураг. Дээд хэмжээ 30 MB.</small>
                     </div>
                 </div>
                 <div class="modal_footer">
@@ -229,7 +229,7 @@
                     <div class="form_item">
                         <label class="form_label">Файл солих (заавал биш)</label>
                         <input type="file" class="form_input" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.gif">
-                        <small class="form_hint is_warn">PDF, Word, Excel, PowerPoint, зураг. Хэт том файл серверийн хязгаараас хэтэрч болно.</small>
+                        <small class="form_hint is_warn">PDF, Word, Excel, PowerPoint, зураг. Дээд хэмжээ 30 MB.</small>
                     </div>
                 </div>
                 <div class="modal_footer">

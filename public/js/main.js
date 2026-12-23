@@ -844,9 +844,20 @@ $(document).ready(function(){
         });
     }
 
+    // Том файлыг бүтэн илгээсний дараа биш, илгээхээс өмнө хэлнэ.
+    // Серверийн FileManagerController::MAX_KB-тэй ижил байна.
+    const MAX_FILE_MB = 30;
+    function fileTooBig(form) {
+        const file = form.querySelector('input[type="file"]')?.files[0];
+        if (!file || file.size <= MAX_FILE_MB * 1024 * 1024) return false;
+        alert(`Файл хэт том байна (${(file.size / 1048576).toFixed(1)} MB). Дээд хэмжээ ${MAX_FILE_MB} MB.`);
+        return true;
+    }
+
     if(fileForm){
         fileForm.addEventListener('submit', function (e) {
             e.preventDefault();
+            if (fileTooBig(this)) return;
 
             const formData = new FormData(this);
 
@@ -881,6 +892,7 @@ $(document).ready(function(){
     if(editFileForm){
         editFileForm.addEventListener('submit', function (e) {
             e.preventDefault();
+            if (fileTooBig(this)) return;
 
             const id = document.getElementById('edit_file_id').value;
             const formData = new FormData(this);

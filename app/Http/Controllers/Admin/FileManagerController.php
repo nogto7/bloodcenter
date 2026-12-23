@@ -20,7 +20,10 @@ class FileManagerController extends Controller
      */
     private const ALLOWED = 'pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png,webp,gif';
 
-    /** Серверийн жинхэнэ хязгаар (upload_max_filesize ба post_max_size-ийн бага нь), КБ-аар */
+    /** Файлын санд оруулах дээд хэмжээ: 30 MB */
+    private const MAX_KB = 30 * 1024;
+
+    /** Дээд хэмжээ КБ-аар. Серверийн тохиргоо үүнээс бага бол тэр нь үйлчилнэ */
     private function uploadLimitKb(): int
     {
         $toKb = function (string $value): int {
@@ -36,7 +39,7 @@ class FileManagerController extends Controller
             };
         };
 
-        return max(1, min($toKb(ini_get('upload_max_filesize')), $toKb(ini_get('post_max_size'))));
+        return max(1, min(self::MAX_KB, $toKb(ini_get('upload_max_filesize')), $toKb(ini_get('post_max_size'))));
     }
 
     /**
