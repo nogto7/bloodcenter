@@ -25,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Аюулгүй байдлын толгойг бүх хариуд нэмнэ
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
+        // Word-оос буцааж наасан file:/// холбоосыг хадгалахын өмнө цэвэрлэнэ
+        $middleware->web(append: [
+            \App\Http\Middleware\NormalizeEditorHtml::class,
+        ]);
+
         // Нийтийн хуудасны хандалтыг тоолно (админ, робот ороогүй)
         $middleware->web(append: [
             \App\Http\Middleware\CountVisit::class,

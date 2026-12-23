@@ -22,6 +22,17 @@ tinymce.init({
     // эс бөгөөс ../storage/... болж edit болон бусад хуудсанд зураг харагдахгүй
     relative_urls: false,
     remove_script_host: true,
+    // Word-оос наасан агуулгыг цэвэрлэнэ. Word харьцангуй холбоосыг
+    // өөрийн компьютерын зам болгон дахин бичдэг тул
+    // /storage/files/x.pdf нь file:///storage/files/x.pdf болж ирдэг.
+    // Серверт ч барьдаг ч энд цэвэрлэвэл бичигч зөв холбоосыг шууд харна.
+    paste_preprocess: function (editor, args) {
+        args.content = args.content.replace(
+            /(href|src)=(["'])file:\/\/\/(?:[a-z]:\/)?(?=(?:storage|uploads|images|news)\/)/gi,
+            '$1=$2/'
+        );
+    },
+
     images_upload_url: "{{ $uploadUrl }}",
     automatic_uploads: true,
     file_picker_types: 'image',
