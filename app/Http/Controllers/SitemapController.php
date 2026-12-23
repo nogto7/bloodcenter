@@ -76,7 +76,7 @@ class SitemapController extends Controller
             // "custom" цэс нь өөртөө холбогдсон мэдээгээр харагддаг: мэдээгүй
             // бол хуудас нь 404 өгдөг тул sitemap-д оруулахгүй.
             if ($menu->type === 'custom'
-                && ! News::where('menu_id', $menu->id)->where('is_active', 1)->exists()) {
+                && ! News::listable()->where('menu_id', $menu->id)->exists()) {
                 continue;
             }
 
@@ -94,8 +94,9 @@ class SitemapController extends Controller
     /** Нийтлэгдсэн мэдээ */
     private function news(): array
     {
-        return News::query()
-            ->where('is_active', 1)
+        // listable() нь жагсаалтад харуулахгүй мэдээг хасна: QR-оор
+        // тараах мэдээг хайлтын системд өгвөл нуусны учир алдагдана.
+        return News::listable()
             ->whereNotNull('slug')
             ->orderByDesc('publish_at')
             ->get(['slug', 'publish_at', 'updated_at'])

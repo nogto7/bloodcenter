@@ -45,8 +45,8 @@ class PageController extends Controller
         switch ($menu->type) {
 
             case 'news':
-                $news = News::where('menu_id', $menu->id)
-                ->where('is_active', 1)
+                $news = News::listable()
+                ->where('menu_id', $menu->id)
                 ->orderBy('publish_at','desc')
                 ->paginate(10);
 
@@ -94,8 +94,10 @@ class PageController extends Controller
                 return view('pages.shilen', compact('menu','menuItems', 'items'));
 
             case 'custom':
-                $news = News::where('menu_id', $menu->id)
-                    ->where('is_active', 1)
+                // Жагсаалтад харуулахгүй мэдээ энэ хуудсыг ч дүүргэхгүй:
+                // цэс нь мэдээгүй custom цэстэй адил 404 өгнө.
+                $news = News::listable()
+                    ->where('menu_id', $menu->id)
                     ->firstOrFail();
             
                 return view('pages.custom', compact('menu','news'));

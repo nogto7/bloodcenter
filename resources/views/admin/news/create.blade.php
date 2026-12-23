@@ -62,11 +62,17 @@
                             <span class="label-text">Нийтлэх</span>
                         </label>
                         <label class="form-checkbox-label ml2">
+                            <input type="checkbox" name="unlisted" value="1" {{ old('unlisted') ? 'checked' : '' }} class="form-checkbox hidden">
+                            <span class="form-checkmark"></span>
+                            <span class="label-text">Жагсаалтад харуулахгүй</span>
+                        </label>
+                        <label class="form-checkbox-label ml2">
                             <input type="checkbox" name="highlight" value="0" class="form-checkbox hidden" >
                             <span class="form-checkmark"></span>
                             <span class="label-text">Онцлох эсэх</span>
                         </label>
                     </div>
+                    <small class="form_hint is_warn">«Жагсаалтад харуулахгүй» гэвэл мэдээ сайтын жагсаалт, хайлтын системд гарахгүй, зөвхөн холбоос буюу QR кодоор нээгдэнэ. «Нийтлэх» хамт тэмдэглэгдсэн байх ёстой.</small>
                 </div>
                 <button class="__btn btn_primary" type="submit">Хадгалах</button>
             </form>

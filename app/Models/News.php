@@ -17,6 +17,7 @@ class News extends Model
         'image',
         'highlight_image',
         'is_active',
+        'unlisted',
         'highlight',
         'publish_at',
         'user_id',
@@ -25,8 +26,24 @@ class News extends Model
     ];
     
     protected $casts = [
+        'unlisted' => 'boolean',
         'publish_at' => 'datetime',
     ];
+
+    /**
+     * Нийтийн жагсаалтад гарч болох мэдээ.
+     *
+     * Жагсаалт долоон өөр газраас (нүүр, цэс, донор, мэдээ, sitemap…)
+     * үүсдэг тул нөхцөлийг энд нэг удаа бичив: нэгийг нь нэмэхэд
+     * нөгөө нь хоцрох эрсдэлгүй.
+     *
+     * Дэлгэрэнгүй хуудас үүнийг ХЭРЭГЛЭХГҮЙ — QR уншуулсан хүн
+     * жагсаалтад байхгүй мэдээг нээж чадах ёстой.
+     */
+    public function scopeListable($query)
+    {
+        return $query->where('is_active', 1)->where('unlisted', 0);
+    }
 
     public function menu()
     {

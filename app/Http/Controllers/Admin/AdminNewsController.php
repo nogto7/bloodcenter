@@ -132,6 +132,7 @@ class AdminNewsController extends Controller
         }
 
         $data['highlight'] = $request->has('highlight') ? 1 : 0;
+        $data['unlisted'] = $request->has('unlisted') ? 1 : 0;
         $data['menu_id'] = $request->menu_id ?: null; // хоосон мөрийг null болгоно (bigint багана)
         $data['user_id'] = $user->id;
         $data['department_id'] = $user->department_id; // editor-ийн алба
@@ -176,6 +177,7 @@ class AdminNewsController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:6144',
             'highlight_image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:8192',
             'is_active' => 'nullable|boolean',
+            'unlisted' => 'nullable|boolean',
             'highlight' => 'nullable|boolean',
             'publish_at' => 'nullable|date',
             'menu_id' => 'nullable|string',
@@ -186,6 +188,11 @@ class AdminNewsController extends Controller
         // editor-ийн засвар дахин хянагдана, бусдынх checkbox-оор шийдэгдэнэ
         $data['is_active'] = $user->role === 'editor' ? 0 : ($request->has('is_active') ? 1 : 0);
         $data['status'] = $data['is_active'] ? 'published' : 'pending';
+        // Editor-т энэ сонголт харагддаггүй тул түүний засвар хуучин утгыг
+        // дарж болохгүй: эс бөгөөс QR-оор тараах мэдээ санамсаргүй нээгдэнэ.
+        $data['unlisted'] = $user->role === 'editor'
+            ? (int) $news->unlisted
+            : ($request->has('unlisted') ? 1 : 0);
         $data['highlight'] = $request->has('highlight') ? 1 : 0;
         $data['menu_id'] = $request->menu_id ?: null; // хоосон мөрийг null болгоно (bigint багана)
 

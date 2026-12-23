@@ -9,7 +9,7 @@ class NewsController extends Controller
 {
     public function index()
     {
-        $news = News::where('is_active', true)
+        $news = News::listable()
             ->where('status', 'published') // 👈 ЭНЭ ЧУХАЛ
             ->where('publish_at', '<=', now()) // (optional - future post block)
             ->orderBy('publish_at', 'desc')

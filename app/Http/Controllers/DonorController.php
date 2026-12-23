@@ -18,7 +18,7 @@ class DonorController extends Controller
         // Цэгүүд дотоод системээс ирнэ. Холболт тохируулаагүй бол хоосон — хуудас хэвийн ажиллана.
         $collectionPoints = BloodSystem::collectionPoints();
 
-        $donorNews = News::where('is_active', 1)
+        $donorNews = News::listable()
             ->latest()
             ->take(3)
             ->get();

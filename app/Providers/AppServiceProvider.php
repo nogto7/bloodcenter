@@ -38,7 +38,9 @@ class AppServiceProvider extends ServiceProvider
             ->orderBy('sort')
             ->get());
 
-        $this->app->singleton('site.latestNews', fn () => News::where('is_active', 1)
+        // Энэ хэсэг View::composer('*')-оор бүх хуудсанд тараагддаг тул
+        // жагсаалтад харуулахгүй мэдээг эндээс ч хасна.
+        $this->app->singleton('site.latestNews', fn () => News::listable()
             ->whereHas('menu', fn ($q) => $q->where('type', 'news'))
             ->orderBy('publish_at', 'desc')
             ->latest('publish_at')

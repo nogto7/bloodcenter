@@ -815,3 +815,12 @@ body.adminpanel{
 .adminpanel .table_wrap::-webkit-scrollbar-thumb:hover{
     background-color:#9ca0a8;
 }
+
+/* ── Сонголтын мөр ──
+   style.css:485 нь шошго бүрт flex-grow:1 өгдөг тул нэг мөрөнд хэд
+   байна тэр хэрээр тарж, сонголт өөрийн тайлбараасаа хол унадаг.
+   Админд тэднийг зэрэгцүүлж, зүүн гар талаас нь эхлүүлнэ. */
+.adminpanel .form_item > .dfc > .form-checkbox-label{
+    flex-grow:0;
+    margin-top:0;   /* босоо дараалалд зориулсан 10px энд хэрэггүй */
+}

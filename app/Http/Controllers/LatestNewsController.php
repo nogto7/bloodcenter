@@ -9,7 +9,7 @@ class LatestNewsController extends Controller
 {
     public function index()
     {
-        $latestNews = News::where('is_active', 1)->get();
+        $latestNews = News::listable()->get();
         return view('index', compact('latestNews'));
     }
 }

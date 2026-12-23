@@ -5,6 +5,12 @@
 @if($news->highlight_image)
 @section('seo_image', $news->highlight_image)
 @endif
+{{-- Жагсаалтад харуулахгүй мэдээ: QR уншуулсан хүнд нээгдэнэ, гэхдээ
+     хайлтын системд өгөхгүй. Бүтэцчилсэн өгөгдөл нь өөрөө индексжүүлэх
+     урилга тул түүнийг ч гаргахгүй. --}}
+@if($news->unlisted)
+@section('seo_robots', 'noindex, nofollow')
+@else
 @section('seo_schema')
 <script type="application/ld+json">{!! \App\Support\Seo::articleJsonLd(
     $news->title,
@@ -19,6 +25,7 @@
     ['name' => $news->title, 'url' => url()->current()],
 ]) !!}</script>
 @endsection
+@endif
 @section('content')
 <div class="page_header">
     <div class="section_container">

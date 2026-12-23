@@ -90,6 +90,9 @@
                                 @elseif ($item->status === 'published')
                                     <span class="status status_success">Нийтлэгдсэн</span>
                                 @endif
+                                @if ($item->unlisted)
+                                    <span class="status status_waiting">Зөвхөн холбоосоор</span>
+                                @endif
                             </td>
                             <td>{{ $item->department->name ?? '-' }}</td>
                             <td>{{ $item->editor->name ?? '-' }}</td>
@@ -192,6 +195,11 @@
                                 <span class="form-checkmark"></span>
                                 <span class="label-text">Нийтлэх</span>
                             </label>
+                            <label class="form-checkbox-label ml2">
+                                <input type="checkbox" name="unlisted" value="1" class="form-checkbox hidden">
+                                <span class="form-checkmark"></span>
+                                <span class="label-text">Жагсаалтад харуулахгүй</span>
+                            </label>
                             @if(auth()->user()->role === 'admin')
                             <label class="form-checkbox-label ml2">
                                 <input type="checkbox" name="highlight" value="0" class="form-checkbox hidden" {{ auth()->user()->role === 'editor' || auth()->user()->role === 'publisher' ? 'disabled' : '' }}>
@@ -200,6 +208,7 @@
                             </label>
                             @endif
                         </div>
+                        <small class="form_hint is_warn">«Жагсаалтад харуулахгүй» гэвэл мэдээ сайтын жагсаалт, хайлтын системд гарахгүй, зөвхөн холбоос буюу QR кодоор нээгдэнэ. «Нийтлэх» хамт тэмдэглэгдсэн байх ёстой.</small>
                     </div>
                     @endif
                 </div>

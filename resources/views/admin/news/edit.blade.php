@@ -90,6 +90,11 @@
                             <span class="form-checkmark"></span>
                             <span class="label-text">Нийтлэх</span>
                         </label>
+                        <label class="form-checkbox-label ml2">
+                            <input type="checkbox" name="unlisted" value="1" {{ old('unlisted', $news->unlisted) ? 'checked' : '' }} class="form-checkbox hidden">
+                            <span class="form-checkmark"></span>
+                            <span class="label-text">Жагсаалтад харуулахгүй</span>
+                        </label>
                         @if(auth()->user()->role === 'admin')
                         <label class="form-checkbox-label ml2">
                             <input type="checkbox" name="highlight" value="0" {{ old('highlight', $news->highlight) ? 'checked' : '' }} class="form-checkbox hidden">
@@ -98,6 +103,7 @@
                         </label>
                         @endif
                     </div>
+                    <small class="form_hint is_warn">«Жагсаалтад харуулахгүй» гэвэл мэдээ сайтын жагсаалт, хайлтын системд гарахгүй, зөвхөн холбоос буюу QR кодоор нээгдэнэ. «Нийтлэх» хамт тэмдэглэгдсэн байх ёстой.</small>
                 </div>
                 @endif
                 <button type="submit" class="__btn btn_primary">Шинэчлэх</button>

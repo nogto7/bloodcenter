@@ -36,15 +36,17 @@ class HomeController extends Controller
             ->latest()
             ->get();
 
-        $latestHighlight = News::where('highlight', 1)
+        $latestHighlight = News::listable()
+            ->where('highlight', 1)
             ->orderBy('created_at', 'desc')
             ->first();
-            
-        $highlightNews = News::where('highlight', 1)->where('is_active', 1)
+
+        $highlightNews = News::listable()
+            ->where('highlight', 1)
             ->latest()
             ->first();
 
-            $homeNews = News::where(function ($q) use ($latestHighlight) {
+            $homeNews = News::listable()->where(function ($q) use ($latestHighlight) {
                 $q->where('highlight', 0);
         
                 if ($latestHighlight) {
@@ -54,7 +56,6 @@ class HomeController extends Controller
                     });
                 }
             })
-            ->where('is_active', 1)
             ->whereHas('menu', function ($q) {
                 $q->where('type', 'news');
             })
