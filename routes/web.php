@@ -58,7 +58,7 @@ Route::get('/donor', [DonorController::class, 'index'])->name('donor');
 
 // Нүүр хуудасны шинэ загварын туршилт. Үндсэн сайтад нөлөөлөхгүй, индексжихгүй.
 Route::get('/shine', function () {
-    $news = \App\Models\News::where('is_active', 1)->latest()->take(4)->get();
+    $news = \App\Models\News::listable()->latest()->take(4)->get();
 
     return view('shine', compact('news'));
 });
@@ -77,6 +77,7 @@ Route::post('/send-feedback', [FeedbackController::class, 'store'])
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/news/{slug}', [NewsController::class, 'show'])->name('news.detail');
+Route::post('/news/{slug}/unlock', [NewsController::class, 'unlock'])->name('news.unlock');
 Route::get('/file/{id}', [PageController::class, 'fileShow'])->name('file.show');
 // /department/{id} нь байхгүй departments.show view рүү заадаг тул 500 өгдөг
 // байсан. Алба, тасгийн хуудас цэсний хаягаар (/department-4) ажилладаг,

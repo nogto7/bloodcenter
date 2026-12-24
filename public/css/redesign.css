@@ -1373,3 +1373,42 @@ select{ border-radius:0 }
     .home_qr{ padding:36px 0 }
     .home_qr .hq_list{ gap:32px }
 }
+
+/* ── Нууц үгтэй мэдээ ── */
+.news_lock{
+    max-width:400px;
+    margin:72px auto 96px;
+    text-align:center;
+}
+.news_lock > i{ font-size:28px; color:var(--primaryColor) }
+.news_lock h1{
+    margin-top:16px;
+    font-size:26px;
+    font-weight:700;
+    line-height:1.25;
+    letter-spacing:-0.01em;
+    color:var(--rd-ink);
+}
+.news_lock p{ margin-top:8px; font-size:15px; line-height:1.6; color:var(--rd-muted) }
+.news_lock form{ margin-top:24px }
+.news_lock .nl_field{ position:relative }
+/* 16px-ээс бага бол iPhone талбар дээр дарахад хуудсыг томруулдаг */
+.news_lock .nl_field .form_input{ width:100%; height:48px; padding-right:76px; font-size:16px }
+.news_lock .nl_show{
+    position:absolute;
+    top:0;
+    right:0;
+    height:48px;
+    padding:0 14px;
+    border:0;
+    background:none;
+    font-size:14px;
+    font-weight:500;
+    color:var(--rd-link);
+    cursor:pointer;
+}
+.news_lock .nl_error{ text-align:left; font-size:14px; color:var(--rd-red) }
+.news_lock .__btn{ width:100%; height:48px; margin-top:16px; font-size:16px }
+@media (max-width:641px){
+    .news_lock{ margin:48px auto 64px }
+}

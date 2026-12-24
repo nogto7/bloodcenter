@@ -18,6 +18,7 @@ class News extends Model
         'highlight_image',
         'is_active',
         'unlisted',
+        'access_password',
         'highlight',
         'publish_at',
         'user_id',
@@ -25,8 +26,12 @@ class News extends Model
         'status'        // нэмлээ
     ];
     
+    /** JSON хариунд нууц үг гарахгүй */
+    protected $hidden = ['access_password'];
+
     protected $casts = [
         'unlisted' => 'boolean',
+        'access_password' => 'encrypted',
         'publish_at' => 'datetime',
     ];
 
@@ -43,6 +48,21 @@ class News extends Model
     public function scopeListable($query)
     {
         return $query->where('is_active', 1)->where('unlisted', 0);
+    }
+
+    /** Нууц үг зөвхөн жагсаалтад харуулахгүй мэдээнд үйлчилнэ. */
+    public function isLocked(): bool
+    {
+        return $this->unlisted && (string) $this->access_password !== '';
+    }
+
+    /**
+     * Нууц үгээ зөв оруулсныг session-д тэмдэглэх утга. Нууц үгээс
+     * хамаардаг тул солигдоход өмнөх зөвшөөрөл өөрөө хүчингүй болно.
+     */
+    public function accessToken(): string
+    {
+        return hash_hmac('sha256', $this->id.'|'.$this->access_password, (string) config('app.key'));
     }
 
     public function menu()

@@ -91,7 +91,7 @@
                                     <span class="status status_success">Нийтлэгдсэн</span>
                                 @endif
                                 @if ($item->unlisted)
-                                    <span class="status status_waiting">Зөвхөн холбоосоор</span>
+                                    <span class="status status_waiting">{{ $item->isLocked() ? 'Холбоос + нууц үг' : 'Зөвхөн холбоосоор' }}</span>
                                 @endif
                             </td>
                             <td>{{ $item->department->name ?? '-' }}</td>
@@ -210,6 +210,7 @@
                         </div>
                         <small class="form_hint is_warn">«Жагсаалтад харуулахгүй» гэвэл мэдээ сайтын жагсаалт, хайлтын системд гарахгүй, зөвхөн холбоос буюу QR кодоор нээгдэнэ. «Нийтлэх»-ийг тэмдэглэх шаардлагагүй.</small>
                     </div>
+                    @include('admin.news._password', ['password' => null])
                     @endif
                 </div>
                 <div class="modal_footer">

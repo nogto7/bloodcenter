@@ -105,6 +105,7 @@
                     </div>
                     <small class="form_hint is_warn">«Жагсаалтад харуулахгүй» гэвэл мэдээ сайтын жагсаалт, хайлтын системд гарахгүй, зөвхөн холбоос буюу QR кодоор нээгдэнэ. «Нийтлэх»-ийг тэмдэглэх шаардлагагүй.</small>
                 </div>
+                @include('admin.news._password', ['password' => old('access_password', $news->access_password)])
                 @endif
                 <button type="submit" class="__btn btn_primary">Шинэчлэх</button>
             </form>

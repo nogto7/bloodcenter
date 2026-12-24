@@ -74,6 +74,7 @@
                     </div>
                     <small class="form_hint is_warn">«Жагсаалтад харуулахгүй» гэвэл мэдээ сайтын жагсаалт, хайлтын системд гарахгүй, зөвхөн холбоос буюу QR кодоор нээгдэнэ. «Нийтлэх»-ийг тэмдэглэх шаардлагагүй.</small>
                 </div>
+                @include('admin.news._password', ['password' => old('access_password')])
                 <button class="__btn btn_primary" type="submit">Хадгалах</button>
             </form>
         </div>

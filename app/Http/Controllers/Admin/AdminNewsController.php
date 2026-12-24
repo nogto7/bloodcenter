@@ -16,6 +16,11 @@ use Illuminate\Support\Str;
 
 class AdminNewsController extends Controller
 {
+    private const PASSWORD_MESSAGES = [
+        'access_password.min' => 'Нууц үг доод тал нь 6 тэмдэгттэй байна.',
+        'access_password.max' => 'Нууц үг 100 тэмдэгтээс хэтрэхгүй.',
+    ];
+
     public function index(Request $request)
     {
         $user = Auth::user();
@@ -113,7 +118,8 @@ class AdminNewsController extends Controller
             'highlight_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
             'menu_id' => 'nullable|string',
             'publish_at' => 'nullable|date',
-        ]);
+            'access_password' => 'nullable|string|min:6|max:100',
+        ], self::PASSWORD_MESSAGES);
 
         $data['slug'] = $this->uniqueSlug($request->title);
         $data['publish_at'] = !empty($data['publish_at']) ? $data['publish_at'] : now();
@@ -133,6 +139,7 @@ class AdminNewsController extends Controller
 
         $data['highlight'] = $request->has('highlight') ? 1 : 0;
         $data['unlisted'] = $request->has('unlisted') ? 1 : 0;
+        $data['access_password'] = $data['unlisted'] ? ($data['access_password'] ?? null) : null;
         $data['menu_id'] = $request->menu_id ?: null; // хоосон мөрийг null болгоно (bigint багана)
         $data['user_id'] = $user->id;
         $data['department_id'] = $user->department_id; // editor-ийн алба
@@ -181,7 +188,8 @@ class AdminNewsController extends Controller
             'highlight' => 'nullable|boolean',
             'publish_at' => 'nullable|date',
             'menu_id' => 'nullable|string',
-        ]);
+            'access_password' => 'nullable|string|min:6|max:100',
+        ], self::PASSWORD_MESSAGES);
 
         $data['slug'] = $this->uniqueSlug($request->title, $news->id);
 
@@ -197,6 +205,13 @@ class AdminNewsController extends Controller
         $data['unlisted'] = $user->role === 'editor'
             ? (int) $news->unlisted
             : ($request->has('unlisted') ? 1 : 0);
+        // Нууц үгийг editor хардаггүй тул түүний засвар хөндөхгүй.
+        // Жагсаалтад буцааж гаргавал нууц үг хэрэггүй болно.
+        if ($user->role === 'editor') {
+            unset($data['access_password']);
+        } elseif (! $data['unlisted']) {
+            $data['access_password'] = null;
+        }
         $data['highlight'] = $request->has('highlight') ? 1 : 0;
         $data['menu_id'] = $request->menu_id ?: null; // хоосон мөрийг null болгоно (bigint багана)
 

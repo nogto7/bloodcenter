@@ -850,3 +850,6 @@ body.adminpanel{
     border-radius:8px;
     cursor:crosshair;
 }
+
+/* «Жагсаалтад харуулахгүй» сонгоогүй үед нууц үгийн талбар нуугдана */
+.adminpanel .news_password[hidden]{ display:none }
