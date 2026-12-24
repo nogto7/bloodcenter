@@ -37,7 +37,7 @@
             @endif
         </h2>
         <div class="admin_tabs">
-            @foreach(['all' => 'Бүгд', 'news' => 'Мэдээ', 'other' => 'Бусад цэс', 'none' => 'Цэс холбоогүй'] as $key => $label)
+            @foreach(['all' => 'Бүгд', 'news' => 'Мэдээ', 'other' => 'Бусад цэс', 'none' => 'Цэс холбоогүй', 'unlisted' => 'Жагсаалтад харуулахгүй'] as $key => $label)
                 <a href="{{ route('admin.news.index', array_filter(['tab' => $key, 'q' => $q])) }}"
                     class="admin_tab {{ $tab === $key ? 'active' : '' }}">
                     {{ $label }} <small>({{ $tabCounts[$key] }})</small>

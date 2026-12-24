@@ -42,23 +42,24 @@ class AdminNewsController extends Controller
             });
         }
 
-        // Tab бүрийн тоог tab-аас бусад шүүлтүүр дээр тооцно
-        $tabCounts = [
-            'all' => (clone $query)->count(),
-            'news' => (clone $query)->whereHas('menu', fn ($m) => $m->where('type', 'news'))->count(),
-            'other' => (clone $query)->whereHas('menu', fn ($m) => $m->where('type', '!=', 'news'))->count(),
-            'none' => (clone $query)->whereNull('menu_id')->count(),
+        // Жагсаалтад харуулахгүй мэдээ зөвхөн өөрийн tab-д (болон «Бүгд»-д)
+        // орно, тиймээс бусад tab-ын тоо нийлээд «Бүгд»-тэй тэнцэнэ.
+        $tabs = [
+            'all' => fn ($w) => $w,
+            'news' => fn ($w) => $w->where('unlisted', 0)->whereHas('menu', fn ($m) => $m->where('type', 'news')),
+            'other' => fn ($w) => $w->where('unlisted', 0)->whereHas('menu', fn ($m) => $m->where('type', '!=', 'news')),
+            'none' => fn ($w) => $w->where('unlisted', 0)->whereNull('menu_id'),
+            'unlisted' => fn ($w) => $w->where('unlisted', 1),
         ];
 
-        if ($tab === 'news') {
-            $query->whereHas('menu', fn ($m) => $m->where('type', 'news'));
-        } elseif ($tab === 'other') {
-            $query->whereHas('menu', fn ($m) => $m->where('type', '!=', 'news'));
-        } elseif ($tab === 'none') {
-            $query->whereNull('menu_id');
-        } else {
+        if (! is_string($tab) || ! isset($tabs[$tab])) {
             $tab = 'all';
         }
+
+        // Tab бүрийн тоог tab-аас бусад шүүлтүүр дээр тооцно
+        $tabCounts = array_map(fn ($filter) => $filter(clone $query)->count(), $tabs);
+
+        $tabs[$tab]($query);
 
         $perPage = $user->role === 'editor' ? 20 : 15;
 
