@@ -7,7 +7,7 @@
     <label class="form_label" for="accessPassword">Нууц үг (заавал биш)</label>
     <input type="text" name="access_password" id="accessPassword" class="form_input" value="{{ $password }}"
         minlength="6" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Доод тал нь 6 тэмдэгт">
-    <small class="form_hint">Бичвэл QR уншуулсан хүн нууц үгээ оруулж байж мэдээг харна. Хоосон бол холбоостой хүн бүр шууд харна. Солиход өмнө нь орсон хүмүүсээс дахин асууна.</small>
+    <small class="form_hint">Бичвэл QR уншуулах бүрд нууц үг асууна. Хоосон бол холбоостой хүн бүр шууд харна.</small>
     @error('access_password')<small class="form_hint is_warn">{{ $message }}</small>@enderror
 </div>
 <script>
