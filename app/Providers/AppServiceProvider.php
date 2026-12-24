@@ -38,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
             ->orderBy('sort')
             ->get());
 
+        $this->app->scoped(\App\Support\MenuContent::class);
+
         // Энэ хэсэг View::composer('*')-оор бүх хуудсанд тараагддаг тул
         // жагсаалтад харуулахгүй мэдээг эндээс ч хасна.
         $this->app->singleton('site.latestNews', fn () => News::listable()

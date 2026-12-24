@@ -19,7 +19,8 @@
     // Холбоосгүй цэс хуудас дуудахгүй. Өмнө нь хоосон url нь гадаад
     // цэсэнд '#', дотоод цэсэнд '/' болж нүүр хуудас руу үсэрдэг байв.
     $slug = trim((string) ($item->url ?? ''));
-    $href = $slug === ''
+    // Агуулга холбоогүй цэс ч мөн адил: хоосон хуудас, 404 руу явуулахгүй.
+    $href = ! app(\App\Support\MenuContent::class)->has($item)
         ? null
         : ($item->type === 'url' ? $slug : '/'.ltrim($slug, '/'));
 
@@ -48,7 +49,7 @@
     @else
         {{-- Холбоосгүй: href огт байхгүй тул дарахад юу ч болохгүй.
              Дэд цэстэй бол гарнаас хүрэхийн тулд tabindex өгнө. --}}
-        <a class="no_link" @if($hasChildren) tabindex="0" aria-haspopup="true" @endif>{{ $item->title }}</a>
+        <a class="no_link{{ $active ? ' active' : '' }}{{ $hasChildren ? '' : ' is_off' }}" @if($hasChildren) tabindex="0" aria-haspopup="true" @else aria-disabled="true" @endif>{{ $item->title }}</a>
     @endif
     @if($hasChildren)
         <div class="{{ $wrapClass }}">

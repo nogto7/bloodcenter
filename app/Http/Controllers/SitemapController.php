@@ -73,10 +73,9 @@ class SitemapController extends Controller
                 continue;
             }
 
-            // "custom" цэс нь өөртөө холбогдсон мэдээгээр харагддаг: мэдээгүй
-            // бол хуудас нь 404 өгдөг тул sitemap-д оруулахгүй.
-            if ($menu->type === 'custom'
-                && ! News::listable()->where('menu_id', $menu->id)->exists()) {
+            // Агуулгагүй цэс хоосон хуудас эсвэл 404 өгдөг: sitemap-д
+            // оруулахгүй. Сайтын цэс ч мөн үүгээр шийддэг.
+            if (! app(\App\Support\MenuContent::class)->has($menu)) {
                 continue;
             }
 

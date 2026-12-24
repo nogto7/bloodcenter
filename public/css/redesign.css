@@ -1412,3 +1412,15 @@ select{ border-radius:0 }
 @media (max-width:641px){
     .news_lock{ margin:48px auto 64px }
 }
+
+/* ── Агуулга холбоогүй цэс ──
+   Дарагдахгүй, саарал. Утсан дээр цэс .menu_wrap-аас гарч .mobile_wrap руу
+   шилждэг тул эцэг классгүй бичив; hover-ийн олон давхар дүрмийг дарахад
+   !important хэрэгтэй. */
+a.no_link{ cursor:default }
+a.no_link.is_off,
+li:hover > a.no_link.is_off{
+    color:var(--rd-muted) !important;
+    background:none !important;
+    opacity:.65;
+}
