@@ -3,7 +3,7 @@
 @section('seo_description', $hero['lede'])
 @section('seo_image', $hero['image'])
 @section('content')
-@include('components.new_year_link', ['margin' => '0'])
+@include('components.new_year_link')
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <section class="home_hero" @if(count($slides) > 1) data-hero-slider @endif>
     <div class="section_container">
