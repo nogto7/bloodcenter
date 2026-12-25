@@ -309,43 +309,40 @@ const shake=(p,x)=>{if(still)return;gust=Math.max(-3,Math.min(3,gust+p));
 addEventListener('pointerdown',e=>{if(!e.target.closest('button'))shake(e.clientX>W/2?1.7:-1.7,e.clientX)});
 let mx=null;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&mx!==null&&Math.abs(e.clientX-mx)>45)gust=Math.max(-1.2,Math.min(1.2,gust-(e.clientX-mx)*.0012));mx=e.clientX});
 
-// Хөгжим: энэ мэндчилгээнд зориулж зохиосон намуухан таван эгшгийн ая.
-// Аялгуу морин хуурын зөөлөн өнгөөр, дагалдаа ятгын чавхдас, холын хонх. Ямар ч бичлэг ашиглаагүй.
+// Хөгжим: Auld Lang Syne, шинэ жил угтдаг Шотландын ардын аялгуу (зохиогчийн эрх дууссан).
+// Зөөлөн төгөлдөр хуурын өнгө, намуухан дагалдаа. Бичлэг ашиглаагүй, хөтөч өөрөө тоглоно.
 const Song=(()=>{
-  const Q=.74,pent=[0,2,4,7,9],hz=s=>293.66*2**(s/12),deg=i=>pent[(i%5+5)%5]+12*Math.floor(i/5);
-  // [шат, цохилт]; 0 = ре, 5 = дээд ре
-  const head=[[3,2],[4,1],[5,2],[6,1],[7,1.5],[6,.5],[5,1],[4,3]];
-  const A=[...head,[5,2],[4,1],[3,1],[2,1],[3,1],[1,2],[2,1],[3,3]];
-  const Z=[...head,[5,1],[6,1],[7,1],[6,1],[5,1],[4,1],[3,1],[4,1],[6,1],[5,3]];
-  const M=[[8,2],[7,1],[8,1],[9,1],[8,1],[7,2],[6,1],[7,3],[6,2],[5,1],[6,1],[7,1],[6,1],[5,1],[4,1],[3,1],[4,3]];
-  const bass=[0,0,0,9,9,0,7,0, 0,0,0,9,0,5,7,0, 0,0,9,9,5,7,5,5, 0,0,0,9,0,5,7,0];
-  const beats=bass.length*3,lead=Array(beats).fill().map(()=>[]);
-  let b=0;for(const[d,l]of[...A,...Z,...M,...Z]){lead[Math.floor(b)].push([d,l,b%1]);b+=l}
-  const env=(ac,out,t,a,v,len)=>{const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(out);return g};
-  const osc=(ac,type,f,t,len,to)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);o.stop(t+len);return o};
-  // Морин хуур: нум татах зөөлөн эхлэл, чичирхийлэл, урт эгшигт доороос гулсах чимэг
-  const khuur=(ac,out,s,t,len)=>{
-    const f=hz(s),g=ac.createGain(),lp=ac.createBiquadFilter(),pk=ac.createBiquadFilter(),end=t+len;
-    lp.type='lowpass';lp.frequency.value=1150;lp.Q.value=.3;pk.type='peaking';pk.frequency.value=480;pk.gain.value=3;
-    g.gain.setValueAtTime(0,t);const at=Math.min(.2,len*.4);g.gain.linearRampToValueAtTime(.075,t+at);g.gain.linearRampToValueAtTime(.055,end-.1);g.gain.linearRampToValueAtTime(0,end+.22);
-    lp.connect(pk).connect(g).connect(out);
-    const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=4.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.005,t+Math.min(.45,len*.7));vib.connect(vg);vib.start(t);vib.stop(end+.24);
-    for(const[type,k,v]of[['sawtooth',1,.32],['triangle',1.003,.5],['sine',.5,.22]]){
-      const m=ac.createGain();m.gain.value=v;m.connect(lp);const o=osc(ac,type,f*k,t,len+.24,m);vg.connect(o.frequency);
-      if(len>Q*1.8){o.frequency.setValueAtTime(f*k*2**(-2/12),t);o.frequency.exponentialRampToValueAtTime(f*k,t+.2)}
-    }
-  };
-  const yatga=(ac,out,s,t,v)=>{const f=hz(s),g=env(ac,out,t,.008,v,2.6);osc(ac,'triangle',f,t,2.6,g);const h=env(ac,out,t,.002,v*.18,.5);osc(ac,'sine',f*2,t,.55,h)};
-  const bell=(ac,out,s,t)=>{const f=hz(s);osc(ac,'sine',f,t,2.4,env(ac,out,t,.012,.018,2.4))};
+  const Q=.92,hz=s=>311.13*2**(s/12);
+  // [хагас өнгө, цохилт]; 0 = тулгуур эгшиг. Мөр бүр өмнөх хэмжээний сүүлийн цохилтоос эхэлнэ
+  const v1=[[-5,1],[0,1.5],[0,.5],[0,1],[4,1],[2,1.5],[0,.5],[2,1],[4,1],[0,1.5],[0,.5],[4,1],[7,1],[9,3]];
+  const end=[[9,1],[7,1.5],[4,.5],[4,1],[0,1],[2,1.5],[0,.5],[2,1],[4,1],[0,1.5],[-3,.5],[-3,1],[-5,1],[0,3]];
+  const ch=[[9,1],[7,1.5],[4,.5],[4,1],[0,1],[2,1.5],[0,.5],[2,1],[9,1],[7,1.5],[4,.5],[4,1],[7,1],[9,3]];
+  const I=[0,7,12,16],V=[-5,2,7,11],IV=[-7,0,5,9],vi=[-3,4,9,12];
+  // Хоёр хэмжээ оршил, бадаг, дахилт, хоёр хэмжээ төгсгөл
+  const bars=[I,I, I,V,I,IV,I,V,IV,I, I,V,I,IV,I,V,IV,I, IV,I],beats=bars.length*4;
+  const lead=Array(beats).fill().map(()=>[]);
+  let b=7;for(const[n,l]of[...v1,...end,...ch,...end]){lead[Math.floor(b)].push([n,l,b%1]);b+=l}
+  const tone=(ac,o,f,t,v,a,len)=>{const s=ac.createOscillator(),g=ac.createGain();s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(o);s.start(t);s.stop(t+len+.02)};
+  // Эсгий алхтай төгөлдөр хуур шиг: дээд өнгө нь сул, түрүүлж замхарна
+  const key=(ac,o,n,t,v,len)=>{const f=hz(n);tone(ac,o,f,t,v,.018,len);tone(ac,o,f*2,t,v*.2,.014,len*.55);tone(ac,o,f*3,t,v*.06,.01,len*.3)};
+  const pad=(ac,o,n,t,len)=>{const s=ac.createOscillator(),g=ac.createGain();s.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.014,t+len*.45);g.gain.linearRampToValueAtTime(0,t+len*1.25);s.connect(g).connect(o);s.start(t);s.stop(t+len*1.25+.02)};
   // Нэг цохилтыг t агшинд товлоно
-  const beat=(ac,out,k,t)=>{
-    k%=beats;const r=bass[Math.floor(k/3)],q=k%3,low=r>4?r-24:r-12;
-    yatga(ac,out,low+[0,7,12][q],t,[.13,.06,.05][q]);
-    for(const[d,l,o]of lead[k]){khuur(ac,out,deg(d),t+o*Q,l*Q);if(l>=2)bell(ac,out,deg(d)+12,t+o*Q)}
+  const beat=(ac,o,k,t)=>{
+    k%=beats;const c=bars[k>>2],q=k%4;
+    key(ac,o,c[[0,2,3,2][q]]-12,t,q?.032:.06,q?2.4:4);
+    if(q<3||k<8)key(ac,o,c[[1,1,2,1][q]]-(q===2?0:12)+(q===1?12:0),t+Q/2,.022,2.2);
+    if(q===0)for(const n of c.slice(1))pad(ac,o,n-12,t,4*Q);
+    const v=k<40?.11:k<56?.13:.115;
+    for(const[n,l,d]of lead[k])key(ac,o,n,t+d*Q+.012,v*(l<1?.8:1),1.6+l*1.1);
   };
-  // Гаралт: зөөлөн цуурай, хэт чанга болохоос хамгаалах шахагч
-  const output=ac=>{const m=ac.createGain(),c=ac.createDynamicsCompressor(),d=ac.createDelay(1),fb=ac.createGain(),w=ac.createGain();m.gain.value=.9;d.delayTime.value=.31;fb.gain.value=.42;w.gain.value=.3;m.connect(c);m.connect(d);d.connect(fb).connect(d);d.connect(w).connect(c);c.connect(ac.destination);return m};
-  return{Q,beats,beat,output};
+  // Танхимын зөөлөн цуурай; эхний 9 секундэд дуу бараг сонсогдохгүйгээс аажмаар тодорно
+  const output=(ac,t=ac.currentTime)=>{
+    const m=ac.createGain(),f=ac.createGain(),lp=ac.createBiquadFilter(),r=ac.createConvolver(),w=ac.createGain(),n=Math.floor(ac.sampleRate*2.8),ir=ac.createBuffer(2,n,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=((Math.random()*2-1)-y)*.22;d[i]=y*(1-i/n)**3*Math.min(1,i/600)}}
+    r.buffer=ir;w.gain.value=.55;lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.2;
+    f.gain.setValueAtTime(0,t);f.gain.linearRampToValueAtTime(.12,t+2);f.gain.linearRampToValueAtTime(1,t+9);
+    m.connect(lp);lp.connect(f);lp.connect(r).connect(w).connect(f);f.connect(ac.destination);return m};
+  return{Q,beats,beat,output,lead};
 })();
 let ac,out,timer=0,pos=0,next=0;
 const pump=()=>{while(next<ac.currentTime+.35){Song.beat(ac,out,pos++,next);next+=Song.Q}};
