@@ -12,7 +12,7 @@
 <meta property="og:title" content="Шинэ жилийн мэндчилгээ | Цус сэлбэлт судлалын үндэсний төв">
 <meta property="og:description" content="Цус сэлбэлт судлалын үндэсний төвийн хамт олноос шинэ жилийн мэнд хүргэе.">
 <meta property="og:url" content="https://bloodcenter.mn/shine-jil-2027/">
-<meta property="og:image" content="https://bloodcenter.mn/shine-jil-2027/og.jpg?v=2">
+<meta property="og:image" content="https://bloodcenter.mn/shine-jil-2027/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -29,9 +29,8 @@ main>:nth-child(2){animation-delay:.35s}main>:nth-child(3){animation-delay:.7s}m
 .logo{display:block;width:clamp(122px,min(12.6vw,22.4vh),244px);height:auto;padding:.45vw;border-radius:50%;background:#fff;box-shadow:0 .25vw 1vw #7855204d}
 h1{margin:min(2.2vw,3.9vh) 0 min(2vw,3.5vh);font:700 clamp(32px,min(3.6vw,6.4vh),71px)/1.1 "Playfair Display",Georgia,serif;text-transform:uppercase;background:linear-gradient(100deg,#8c5f1f,#c0903a 30%,#e6c67c 48%,#b07f33 66%,#94661f) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent}
 p{margin:0 0 .72em;max-width:39em;text-wrap:balance}
-p:nth-of-type(2){max-width:36.5em}
+p:nth-of-type(1){max-width:36.5em}
 .sign{margin:.45em 0 0;font-weight:700;color:#8a5d20}
-#name{pointer-events:auto;font:inherit;font-weight:700;color:inherit;text-align:center;width:11.7em;max-width:60vw;height:1.5em;min-height:32px;border:0;border-bottom:.08em solid;border-radius:0;background:none;padding:0 .2em;outline-offset:4px}
 #music{position:fixed;left:50%;bottom:max(10px,1.6vh);translate:-50% 0;min-height:44px;padding:0 20px;border:1.5px solid #b98a3c;border-radius:22px;background:#fffaf0;color:#6d4715;font:700 16px/1 Roboto,sans-serif;cursor:pointer}
 :focus-visible{outline:3px solid #b98a3c;outline-offset:3px}
 @media(max-width:700px){main{padding:26px 24px 120px}h1{margin:26px 0 24px}p{margin-bottom:.8em;line-height:1.38}.sign{margin-top:.4em}}
@@ -47,7 +46,6 @@ h1{animation:in 1s .35s both ease-out,shine 7s 2s ease-in-out infinite alternate
 <main>
 <img class="logo" src="logo.png" width="400" height="400" alt="Цус сэлбэлт судлалын үндэсний төвийн лого">
 <h1>Шинэ жилийн мэндчилгээ</h1>
-<p>Эрхэм хүндэт <input id="name" autocomplete="off" spellcheck="false" aria-label="Хүлээн авагчийн нэр"> танаа,</p>
 <p>Угтан ирж буй шинэ жилийн баярын мэндийг өргөн дэвшүүлж, Танд болон танай гэр бүлд эрүүл энх, аз жаргал, сайн сайхан бүхнийг хүсэн ерөөе!</p>
 <p>Эрүүл мэндийн салбарын хөгжил, хүн ардынхаа эрүүл мэндийн төлөөх үйлсэд үнэтэй хувь нэмэр оруулж, манай төвтэй үргэлж дэмжин хамтран ажилладагт гүнээ талархаж байна.</p>
 <p>Шинэ ондоо ажил үйлс тань өөдрөг, амжилт бүтээлээр арвин байж, хамтын ажиллагаа маань улам бүр өргөжин бэхжих болтугай!</p>
@@ -211,7 +209,7 @@ function size(){
   // алхан хээ
   const u=Math.max(13,27*K),key=new Path2D(S.keyUnit(u));
   // нүднүүдийг цагийн зүүний дагуу дараална: дээд, баруун, доод, зүүн
-  const m=u*.7,L=[],run=(x,y,len,ver,back)=>{const n=Math.floor(len/u),r=[];for(let i=0;i<n;i++){const e=Math.min(1,Math.min(i+.5,n-.5-i)/(n*.16));r.push([x+(ver?0:(len-n*u)/2+i*u),y+(ver?i*u:0),e])}L.push(...(back?r.reverse():r))};
+  const m=u*.7,L=[],run=(x,y,len,ver,back)=>{const n=Math.floor(len/u),r=[];for(let i=0;i<n;i++){const e=Math.min(1,Math.min(i+.5,n-.5-i)/(n*.16));r.push([x+(ver?0:(len-n*u)/2+i*u),y+(ver?i*u:0),e,ver?(back?-1:1)*Math.PI/2:0])}L.push(...(back?r.reverse():r))};
   run(W*.12,m,W*.66,0);run(W-m-u,H*.36,H*.42,1);run(W*.22,H-m-u,W*.66,0,1);run(m,H*.3,H*.45,1,1);
   const spr=(c,w,blur)=>{const v=canvas(u*1.6*D,u*1.6*D),q=v.getContext('2d');q.scale(D,D);q.translate(u*.3,u*.3);if(blur){q.shadowColor='#ffc650';q.shadowBlur=u*.3*D}q.strokeStyle=c;q.lineWidth=w;q.stroke(key);return v};
   B={u,key,L,dim:spr('#c3a265',u*.105),lit:spr('#e9a01c',u*.135,true)};
@@ -220,15 +218,18 @@ function size(){
 // Алхан хээ: нүд бүр өөрөө зурагдаж, дараа нь алтан гэрэл эргэлтээр нь дамжин хүрээг тойрно
 function border(t){
   const{u,key,L,dim,lit}=B,n=L.length,z=u*1.6,gap=n/3,go=(t-3.2)*13;
-  const seg=(x,y,a,b,al,w,c)=>{ctx.save();ctx.translate(x,y);ctx.globalAlpha=al;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.setLineDash([Math.max(.01,b-a),99*u]);ctx.lineDashOffset=-a;ctx.stroke(key);ctx.restore()};
-  L.forEach(([x,y,e],i)=>{
+  // Хажуугийн нүд 90° эргэнэ: суурь зураас нь дээд талынх шиг дотогшоо харж, тасралтгүй үргэлжилнэ
+  const put=(x,y,r)=>{ctx.translate(x+u/2,y+u/2);ctx.rotate(r);ctx.translate(-u/2,-u/2)};
+  const tile=(img,x,y,r)=>{ctx.save();put(x,y,r);ctx.drawImage(img,-u*.3,-u*.3,z,z);ctx.restore()};
+  const seg=(x,y,a,b,al,w,c,r)=>{ctx.save();put(x,y,r);ctx.globalAlpha=al;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.setLineDash([Math.max(.01,b-a),99*u]);ctx.lineDashOffset=-a;ctx.stroke(key);ctx.restore()};
+  L.forEach(([x,y,e,r],i)=>{
     const q=still?1:(t-.2-(i%Math.ceil(n/4))*.055)/.9;if(q<=0)return;
-    if(q<1){const k=q*q*(3-2*q)*3.2*u;seg(x,y,0,k,e*.75,u*.105,'#c3a265');seg(x,y,Math.max(0,k-.5*u),k,e,u*.15,'#eba21c');return}
-    ctx.globalAlpha=e*.75;ctx.drawImage(dim,x-u*.3,y-u*.3,z,z);
+    if(q<1){const k=q*q*(3-2*q)*3.2*u;seg(x,y,0,k,e*.75,u*.105,'#c3a265',r);seg(x,y,Math.max(0,k-.5*u),k,e,u*.15,'#eba21c',r);return}
+    ctx.globalAlpha=e*.75;tile(dim,x,y,r);
     if(still||go<0)return;
     const f=(go-i%gap+gap)%gap;if(go<i%gap)return;
-    const glow=Math.exp(-f*.42);if(glow>.03){ctx.globalAlpha=glow*(.35+.65*e);ctx.drawImage(lit,x-u*.3,y-u*.3,z,z)}
-    if(f<9){const h=f/9*4*u;seg(x,y,Math.max(0,h-.9*u),Math.min(h,3.2*u),(.4+.6*e)*(1-f/11),u*.17,'#f7b52c')}
+    const glow=Math.exp(-f*.42);if(glow>.03){ctx.globalAlpha=glow*(.35+.65*e);tile(lit,x,y,r)}
+    if(f<9){const h=f/9*4*u;seg(x,y,Math.max(0,h-.9*u),Math.min(h,3.2*u),(.4+.6*e)*(1-f/11),u*.17,'#f7b52c',r)}
   });
   ctx.globalAlpha=1;
 }
@@ -305,20 +306,51 @@ let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{size()
 const shake=(p,x)=>{if(still)return;gust=Math.max(-3,Math.min(3,gust+p));
   const near=x>W/2?'tr':'bl';for(const n of S.corners[near].items)if(n.kind==='ball')n.v+=p*.5*(200/n.L);
   const[ox,oy]=org(near);for(let i=0;i<Math.abs(p)*26&&dust.length<260;i++){const u=Math.random();dust.push({x:ox+(near==='tr'?-u*460:u*470)*K,y:oy+(near==='tr'?u<.4?300*Math.random():120*Math.random():-Math.random()*230)*K,vx:-p*30+Math.random()*50-25,vy:Math.random()*40,r:(1.4+Math.random()*3)*Math.max(.7,K),l:1.2+Math.random()*1.5})}};
-addEventListener('pointerdown',e=>{if(!e.target.closest('button,input'))shake(e.clientX>W/2?1.7:-1.7,e.clientX)});
+addEventListener('pointerdown',e=>{if(!e.target.closest('button'))shake(e.clientX>W/2?1.7:-1.7,e.clientX)});
 let mx=null;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&mx!==null&&Math.abs(e.clientX-mx)>45)gust=Math.max(-1.2,Math.min(1.2,gust-(e.clientX-mx)*.0012));mx=e.clientX});
 
-// Нэр
-const nm=$('name'),fit=()=>{nm.style.width=Math.max(11.7,nm.value.length*.62+1)+'em'};nm.addEventListener('input',()=>{fit();window.claude?.hot?.snapshot(()=>({n:nm.value}))});
-window.claude?.hot?.ready?.(d=>{if(d?.n){nm.value=d.n;fit()}});
-
-// Хөгжим
-let ac,timer,n=0;
-const tune=[0,2,4,7,4,2,5,null,4,3,2,4,1,null,2,null,0,2,4,7,9,7,5,null,4,2,3,1,0,null,null,null],pent=[0,2,4,7,9];
-const note=(i,v,len)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=392*2**((pent[i%5]+12*Math.floor(i/5))/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start();o.stop(t+len)};
-const beat=()=>{const i=tune[n%32];if(i!==null){note(i,.13,2);note(i+5,.04,1)}if(n%8===0){note(0,.06,3.4);note(2,.04,3.4)}n++};
-const stop=()=>{clearInterval(timer);timer=0;$('music').textContent='Хөгжим';$('music').setAttribute('aria-pressed','false')};
-$('music').onclick=async()=>{if(timer)return stop();try{ac??=new AudioContext();await ac.resume();beat();timer=setInterval(beat,430);$('music').textContent='Зогсоох';$('music').setAttribute('aria-pressed','true')}catch{}};
+// Хөгжим: энэ мэндчилгээнд зориулж зохиосон намуухан таван эгшгийн ая.
+// Аялгуу морин хуурын зөөлөн өнгөөр, дагалдаа ятгын чавхдас, холын хонх. Ямар ч бичлэг ашиглаагүй.
+const Song=(()=>{
+  const Q=.74,pent=[0,2,4,7,9],hz=s=>293.66*2**(s/12),deg=i=>pent[(i%5+5)%5]+12*Math.floor(i/5);
+  // [шат, цохилт]; 0 = ре, 5 = дээд ре
+  const head=[[3,2],[4,1],[5,2],[6,1],[7,1.5],[6,.5],[5,1],[4,3]];
+  const A=[...head,[5,2],[4,1],[3,1],[2,1],[3,1],[1,2],[2,1],[3,3]];
+  const Z=[...head,[5,1],[6,1],[7,1],[6,1],[5,1],[4,1],[3,1],[4,1],[6,1],[5,3]];
+  const M=[[8,2],[7,1],[8,1],[9,1],[8,1],[7,2],[6,1],[7,3],[6,2],[5,1],[6,1],[7,1],[6,1],[5,1],[4,1],[3,1],[4,3]];
+  const bass=[0,0,0,9,9,0,7,0, 0,0,0,9,0,5,7,0, 0,0,9,9,5,7,5,5, 0,0,0,9,0,5,7,0];
+  const beats=bass.length*3,lead=Array(beats).fill().map(()=>[]);
+  let b=0;for(const[d,l]of[...A,...Z,...M,...Z]){lead[Math.floor(b)].push([d,l,b%1]);b+=l}
+  const env=(ac,out,t,a,v,len)=>{const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(out);return g};
+  const osc=(ac,type,f,t,len,to)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);o.stop(t+len);return o};
+  // Морин хуур: нум татах зөөлөн эхлэл, чичирхийлэл, урт эгшигт доороос гулсах чимэг
+  const khuur=(ac,out,s,t,len)=>{
+    const f=hz(s),g=ac.createGain(),lp=ac.createBiquadFilter(),pk=ac.createBiquadFilter(),end=t+len;
+    lp.type='lowpass';lp.frequency.value=1150;lp.Q.value=.3;pk.type='peaking';pk.frequency.value=480;pk.gain.value=3;
+    g.gain.setValueAtTime(0,t);const at=Math.min(.2,len*.4);g.gain.linearRampToValueAtTime(.075,t+at);g.gain.linearRampToValueAtTime(.055,end-.1);g.gain.linearRampToValueAtTime(0,end+.22);
+    lp.connect(pk).connect(g).connect(out);
+    const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=4.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.005,t+Math.min(.45,len*.7));vib.connect(vg);vib.start(t);vib.stop(end+.24);
+    for(const[type,k,v]of[['sawtooth',1,.32],['triangle',1.003,.5],['sine',.5,.22]]){
+      const m=ac.createGain();m.gain.value=v;m.connect(lp);const o=osc(ac,type,f*k,t,len+.24,m);vg.connect(o.frequency);
+      if(len>Q*1.8){o.frequency.setValueAtTime(f*k*2**(-2/12),t);o.frequency.exponentialRampToValueAtTime(f*k,t+.2)}
+    }
+  };
+  const yatga=(ac,out,s,t,v)=>{const f=hz(s),g=env(ac,out,t,.008,v,2.6);osc(ac,'triangle',f,t,2.6,g);const h=env(ac,out,t,.002,v*.18,.5);osc(ac,'sine',f*2,t,.55,h)};
+  const bell=(ac,out,s,t)=>{const f=hz(s);osc(ac,'sine',f,t,2.4,env(ac,out,t,.012,.018,2.4))};
+  // Нэг цохилтыг t агшинд товлоно
+  const beat=(ac,out,k,t)=>{
+    k%=beats;const r=bass[Math.floor(k/3)],q=k%3,low=r>4?r-24:r-12;
+    yatga(ac,out,low+[0,7,12][q],t,[.13,.06,.05][q]);
+    for(const[d,l,o]of lead[k]){khuur(ac,out,deg(d),t+o*Q,l*Q);if(l>=2)bell(ac,out,deg(d)+12,t+o*Q)}
+  };
+  // Гаралт: зөөлөн цуурай, хэт чанга болохоос хамгаалах шахагч
+  const output=ac=>{const m=ac.createGain(),c=ac.createDynamicsCompressor(),d=ac.createDelay(1),fb=ac.createGain(),w=ac.createGain();m.gain.value=.9;d.delayTime.value=.31;fb.gain.value=.42;w.gain.value=.3;m.connect(c);m.connect(d);d.connect(fb).connect(d);d.connect(w).connect(c);c.connect(ac.destination);return m};
+  return{Q,beats,beat,output};
+})();
+let ac,out,timer=0,pos=0,next=0;
+const pump=()=>{while(next<ac.currentTime+.35){Song.beat(ac,out,pos++,next);next+=Song.Q}};
+const stop=()=>{clearInterval(timer);timer=0;const o=out;o.gain.setTargetAtTime(0,ac.currentTime,.18);setTimeout(()=>o.disconnect(),1200);$('music').textContent='Хөгжим';$('music').setAttribute('aria-pressed','false')};
+$('music').onclick=async()=>{if(timer)return stop();try{ac??=new AudioContext();await ac.resume();if(timer)return;out=Song.output(ac);pos=0;next=ac.currentTime+.08;pump();timer=setInterval(pump,100);$('music').textContent='Зогсоох';$('music').setAttribute('aria-pressed','true')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop()});
 }
 </script>
