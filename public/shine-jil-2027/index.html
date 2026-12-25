@@ -338,7 +338,7 @@ const Song=(()=>{
   const output=(ac,t=ac.currentTime)=>{
     const m=ac.createGain(),f=ac.createGain(),lp=ac.createBiquadFilter(),r=ac.createConvolver(),w=ac.createGain(),n=Math.floor(ac.sampleRate*2.8),ir=ac.createBuffer(2,n,ac.sampleRate);
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=((Math.random()*2-1)-y)*.22;d[i]=y*(1-i/n)**3*Math.min(1,i/600)}}
-    r.buffer=ir;w.gain.value=.55;lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.2;
+    r.buffer=ir;m.gain.value=1.8;w.gain.value=.55;lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.2;
     f.gain.setValueAtTime(0,t);f.gain.linearRampToValueAtTime(.12,t+2);f.gain.linearRampToValueAtTime(1,t+9);
     m.connect(lp);lp.connect(f);lp.connect(r).connect(w).connect(f);f.connect(ac.destination);return m};
   return{Q,beats,beat,output,lead};
