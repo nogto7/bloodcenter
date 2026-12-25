@@ -1,5 +1,5 @@
-{{-- Шинэ жилийн мэндчилгээний холбоос. 2027-01-16-наас өөрөө алга болно. --}}
-@if(now('Asia/Ulaanbaatar')->lt(\Illuminate\Support\Carbon::parse('2027-01-16', 'Asia/Ulaanbaatar')))
+{{-- Шинэ жилийн мэндчилгээний холбоос. 2027-01-01-нээс өөрөө алга болно. --}}
+@if(now('Asia/Ulaanbaatar')->lt(\Illuminate\Support\Carbon::parse('2027-01-01', 'Asia/Ulaanbaatar')))
 <style>
 /* Мэндчилгээний цастай хот, цөцгий, хөх, алтан өнгө: зураг хоёр захаасаа голын цайвар руу уусна */
 .greet_link{display:flex;align-items:center;justify-content:center;gap:10px 16px;min-height:58px;padding:8px 20px;border-top:1px solid #d9b46a;border-bottom:1px solid #d9b46a;text-decoration:none;
