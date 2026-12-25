@@ -12,7 +12,7 @@
 <meta property="og:title" content="Мэндчилгээ | Цус сэлбэлт судлалын үндэсний төв">
 <meta property="og:description" content="Цус сэлбэлт судлалын үндэсний төвийн захирал Б.Нарантуяагийн мэндчилгээ.">
 <meta property="og:url" content="https://bloodcenter.mn/shine-jil-2027/">
-<meta property="og:image" content="https://bloodcenter.mn/shine-jil-2027/og.jpg?v=9">
+<meta property="og:image" content="https://bloodcenter.mn/shine-jil-2027/og.jpg?v=10">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -30,8 +30,7 @@ main>:nth-child(2){animation-delay:.35s}main>:nth-child(3){animation-delay:.7s}m
 @keyframes in{from{opacity:0;transform:translateY(16px)}}
 .logo{display:block;width:clamp(96px,min(9.8vw,17.4vh),190px);height:auto;padding:.45vw;border-radius:50%;background:#fff;box-shadow:0 .25vw 1vw #7855204d}
 h1{margin:min(2.2vw,3.9vh) 0 min(2vw,3.5vh);font:700 clamp(32px,min(3.6vw,6.4vh),71px)/1.1 "Playfair Display",Georgia,serif;text-transform:uppercase;background:linear-gradient(100deg,#8c5f1f,#c0903a 30%,#e6c67c 48%,#b07f33 66%,#94661f) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin:0 0 .72em;max-width:39em;text-wrap:balance}
-p:nth-of-type(1){max-width:36.5em}
+p{margin:0 0 .72em;max-width:36em;font-size:1.12em;text-wrap:balance}
 /* Нээх дэлгэц: JavaScript-гүй үед гарахгүй, мэндчилгээ шууд харагдана */
 #cover{display:none}.cover main,.cover #music,.cover #go{display:none}
 .cover #cover{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.4vh,34px);padding:20px;text-align:center;cursor:pointer}
@@ -39,12 +38,12 @@ p:nth-of-type(1){max-width:36.5em}
 #cover .logo{width:clamp(120px,min(13vw,22vh),240px)}
 #open{min-height:56px;padding:0 32px;border:2px solid #b98a3c;border-radius:28px;background:#14224a;color:#fff6df;font:700 19px/1 Roboto,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 26px #14224a55;transition:background .2s}
 #open:hover{background:#20336a}
-.dear{font-weight:700;font-size:1.12em}
-.sign{margin:.45em 0 0;font-weight:700;color:#74490f}.sign span{display:block;margin-bottom:.25em;font-weight:500}
+.dear{font-weight:700;font-size:1.26em}
+.sign{margin:.7em 0 0;font-size:max(13px,.76em);font-weight:700;color:#643c08}.sign span{display:block;margin-bottom:.2em;font-weight:400}
 #music{position:fixed;left:50%;bottom:max(10px,1.6vh);translate:-50% 0;min-height:44px;padding:0 20px;border:1.5px solid #b98a3c;border-radius:22px;background:#fffaf0;color:#6d4715;font:700 16px/1 Roboto,sans-serif;cursor:pointer}
 main:focus{outline:0}
 :focus-visible{outline:3px solid #b98a3c;outline-offset:3px}
-@media(max-width:700px){main{padding:26px 24px 120px}h1{margin:26px 0 24px}p{margin-bottom:.8em;line-height:1.38}.sign{margin-top:.4em}}
+@media(max-width:700px){main{padding:26px 24px 120px}h1{margin:26px 0 24px}p{margin-bottom:.8em;line-height:1.38}.sign{margin-top:0;padding:1em 2.4em;white-space:nowrap;background:radial-gradient(closest-side,#fffaf0f2 45%,#fffaf000)}}
 @media(min-width:701px){#music{bottom:9px}}
 h1{animation:in 1s .35s both ease-out,shine 7s 2s ease-in-out infinite alternate!important}
 @keyframes shine{to{background-position:100% 0}}
@@ -61,9 +60,9 @@ h1{animation:in 1s .35s both ease-out,shine 7s 2s ease-in-out infinite alternate
 <main tabindex="-1">
 <img class="logo" src="logo.png" width="400" height="400" alt="Цус сэлбэлт судлалын үндэсний төвийн лого">
 <h1>Мэндчилгээ</h1>
-<p class="dear">Эрхэм хүндэт танаа,</p>
+<p class="dear">Эрхэм хүндэт танаа</p>
 <p>Угтан ирж буй шинэ ондоо ажил үйлс тань өөдрөг бүтэмжтэй, амжилт ололтоор арвин байж, амьдралын тань хором мөч бүхэн эрүүл энх, аз жаргал, баяр баяслаар дүүрэн байхыг хүсэн ерөөе!</p>
-<p class="sign"><span>Хүндэтгэсэн,</span>ЦССҮТ-ИЙН ЗАХИРАЛ Б.НАРАНТУЯА</p>
+<p class="sign"><span>Хүндэтгэсэн</span>ЦССҮТ-ИЙН ЗАХИРАЛ Б.НАРАНТУЯА</p>
 </main>
 <button id="go" type="button" hidden>Хөдөлгөөнийг эхлүүлэх</button>
 <button id="music" type="button" aria-pressed="false">Хөгжим</button>
