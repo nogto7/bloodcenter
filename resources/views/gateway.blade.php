@@ -40,6 +40,7 @@
                     <div class="guide_logo"><span></span></div>
                     <div class="slogan"><p>Цус сэлбэлт судлалын <br>үндэсний төв</p></div>
                 </div>
+                @include('components.new_year_link')
                 <div class="guide_items">
                     <a href="{{ route('home') }}" class="guide_item">
                         <div class="guide_icon home"><span></span></div>
