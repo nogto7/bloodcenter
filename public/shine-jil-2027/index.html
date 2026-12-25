@@ -311,15 +311,15 @@ let mx=null;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&mx!==
 // Хөгжим: энэ мэндчилгээнд зориулж шинээр зохиосон «цасан ширхэг» ая.
 // Төгөлдөр хуурын аялгуу, цас шиг буух хонх, чарганы хонх. Бичлэг ашиглаагүй, хөтөч өөрөө тоглоно.
 const Song=(()=>{
-  const Q=.58,hz=s=>392*2**(s/12);
+  const Q=.43,hz=s=>392*2**(s/12);
   // [хагас өнгө, цохилт]; 0 = соль. Нэг хэмжээ = 4 цохилт
   const a1=[[4,.5],[5,.5],[7,1],[12,1],[7,1],[11,1.5],[9,.5],[7,2],[9,.5],[11,.5],[12,1],[16,1],[12,1],[14,1.5],[12,.5],[9,2],[7,1],[12,1],[11,.5],[12,.5],[14,1]];
   const a2=[[12,1],[9,1],[5,2],[7,.5],[9,.5],[11,1],[14,1],[11,1],[7,4]],a3=[[12,1],[9,1],[14,2],[11,1],[14,1],[11,1],[9,1],[12,4]];
   const B=[[16,2],[14,1],[12,1],[11,3],[7,1],[9,1],[12,1],[17,1],[16,1],[12,1],[14,1],[16,2],[16,2],[14,1],[12,1],[11,1],[14,1],[19,2],[17,1],[16,1],[14,1],[12,1],[14,4]];
   const I=[0,4,7,12],ii=[2,5,9,14],iii=[4,7,11,16],IV=[5,9,12,17],V=[-5,2,7,11],vi=[-3,4,9,12];
-  const bars=[I,vi,IV,V, I,V,vi,IV,I,ii,V,V, I,V,vi,IV,I,ii,V,I, vi,iii,IV,I,vi,iii,IV,V, I,V,vi,IV,I,ii,V,I, IV,I,IV,I],beats=bars.length*4;
+  const bars=[IV,V, I,V,vi,IV,I,ii,V,V, I,V,vi,IV,I,ii,V,I, vi,iii,IV,I,vi,iii,IV,V, I,V,vi,IV,I,ii,V,I, IV,V],beats=bars.length*4;
   const lead=Array(beats).fill().map(()=>[]);
-  let b=16;for(const[n,l]of[...a1,...a2,...a1,...a3,...B,...a1,...a3]){lead[Math.floor(b)].push([n,l,b%1]);b+=l}
+  let b=8;for(const[n,l]of[...a1,...a2,...a1,...a3,...B,...a1,...a3]){lead[Math.floor(b)].push([n,l,b%1]);b+=l}
   const tone=(ac,o,f,t,v,a,len)=>{const s=ac.createOscillator(),g=ac.createGain();s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(o);s.start(t);s.stop(t+len+.02)};
   // Төгөлдөр хуур: дээд өнгө бүр түрүүлж замхарна
   const piano=(ac,o,n,t,v,len)=>{const f=hz(n);[[1,1,1],[2.001,.34,.7],[3.004,.14,.45],[4.01,.07,.3]].slice(0,v>.05?4:2).forEach(([k,g,l])=>tone(ac,o,f*k,t,v*g,.008,len*l))};
@@ -330,24 +330,25 @@ const Song=(()=>{
   const pad=(ac,o,n,t,len)=>{const s=ac.createOscillator(),g=ac.createGain();s.type='triangle';s.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.011,t+len*.5);g.gain.linearRampToValueAtTime(0,t+len*1.3);s.connect(g).connect(o);s.start(t);s.stop(t+len*1.3+.02)};
   // Нэг цохилтыг t агшинд товлоно
   const beat=(ac,o,k,t)=>{
-    k%=beats;const bar=k>>2,c=bars[bar],q=k%4,edge=bar<4||bar>35,mid=bar>19&&bar<28;
+    k%=beats;const bar=k>>2,up=bar>25?2:0,c=bars[bar].map(x=>x+up),q=k%4,edge=bar<2,mid=bar>17&&bar<26; // сүүлийн хэсэг нэг өнгөөр өргөгдөнө
     // Зүүн гар
     if(q===0)for(const n of c.slice(1))pad(ac,o,n-12,t,4*Q);
-    if(q===0)piano(ac,o,c[0]-(c[0]>3?24:12),t,.07,3.4);
-    if(!edge||bar>1){if(q)piano(ac,o,c[[0,2,3,2][q]]-12,t,.032,2);piano(ac,o,c[[1,3,2,1][q]]-12,t+Q/2,.024,1.8)}
+    if(q%2===0&&(q===0||!edge))piano(ac,o,(q?c[2]-12:c[0])-(q||c[0]<=3?12:24),t,q?.055:.075,1.3);
+    if(q%2)for(const n of c.slice(1))piano(ac,o,n-12,t,.03,.55);
+    piano(ac,o,c[[1,3,2,3][q]]-12,t+Q/2,.022,.7);
     // Дээрээс буух цас: хэмжээ бүр өндрөөс эхэлж доошилно
     const v=edge?.034:.019;
     flake(ac,o,c[3-q]+24,t+Math.random()*.02,v);flake(ac,o,c[(5-q)%4]+(q<2?24:12),t+Q/2+Math.random()*.03,v*.75);
     if(q%2)flake(ac,o,c[(bar+q)%4]+36,t+Q*(.25+Math.random()*.5),v*.32);
-    if(!edge){jingle(ac,o,t,q%2?.0042:.0065);jingle(ac,o,t+Q/2,.0028)}
-    for(const[n,l,d]of lead[k]){const x=t+d*Q+.01,g=l<1?.8:1;piano(ac,o,n,x,(mid?.115:.1)*g,1.5+l*.8);if(mid||bar>27)flake(ac,o,n+12,x,.026*g)}
+    if(!edge){jingle(ac,o,t,q%2?.0085:.006);jingle(ac,o,t+Q/2,.0035)}
+    for(const[m,l,d]of lead[k]){const n=m+up,x=t+d*Q+.01,g=l<1?.8:1;if(l>=2)for(const h of[0,1,2])piano(ac,o,c[1+h]+12,t+(l-1+h/3)*Q,.04,.6);piano(ac,o,n,x,(mid?.115:.1)*g,1+l*.6);if(mid||up)flake(ac,o,n+12,x,.026*g)}
   };
-  // Танхимын зөөлөн цуурай; эхний 6 секундэд намуухнаас аажмаар тодорно
+  // Танхимын зөөлөн цуурай; эхний 2.5 секундэд намуухнаас тодорно
   const output=(ac,t=ac.currentTime)=>{
     const m=ac.createGain(),f=ac.createGain(),lp=ac.createBiquadFilter(),r=ac.createConvolver(),w=ac.createGain(),n=Math.floor(ac.sampleRate*2.8),ir=ac.createBuffer(2,n,ac.sampleRate);
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=((Math.random()*2-1)-y)*.45;d[i]=y*(1-i/n)**3*Math.min(1,i/600)}}
     r.buffer=ir;m.gain.value=1.7;w.gain.value=.55;lp.type='lowpass';lp.frequency.value=7500;lp.Q.value=.2;
-    f.gain.setValueAtTime(.1,t);f.gain.linearRampToValueAtTime(.5,t+3);f.gain.linearRampToValueAtTime(1,t+6);
+    f.gain.setValueAtTime(.3,t);f.gain.linearRampToValueAtTime(1,t+2.5);
     m.connect(lp);lp.connect(f);lp.connect(r).connect(w).connect(f);f.connect(ac.destination);return m};
   return{Q,beats,beat,output,lead,end:b};
 })();
